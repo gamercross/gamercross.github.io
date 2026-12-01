@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>knowledge-engine · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="knowledge-engine: eight Claude skills that turn records (thoughts, work, schedule) into knowledge. Built solo by Jae Yeup Lee (gamercross), open source under MIT.">
+<link rel="canonical" href="https://gamercross.github.io/en/work/knowledge-engine/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/work/knowledge-engine/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/work/knowledge-engine/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/work/knowledge-engine/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="knowledge-engine · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="Eight Claude skills that turn records (thoughts, work, schedule) from information into knowledge. The skills only propose, and a person decides.">
+<meta property="og:url" content="https://gamercross.github.io/en/work/knowledge-engine/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-ke-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="First screen of the knowledge-engine page: the name and a one-line summary, with the dark structure board on the right">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="work">
+<a class="skip" href="#glance">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/#about" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/work/knowledge-engine/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero" aria-labelledby="h-name">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-name">knowledge-engine</h1>
+      <p class="what">Eight Claude skills that turn records (thoughts, work, schedule) from information into knowledge</p>
+      <blockquote class="say-q"><p>My thoughts, my work (GitHub) and my schedule (Google Calendar) come together. For one purpose, the schedule and the seven alignment questions get filled in exactly, and when I press yes it becomes knowledge. That engine is this one.</p><p class="orig" lang="ko">내 생각 작업(깃허브) 일정 (구글 캘린더) 가 모여서 하나의 목적에 일정들이나 기대정렬 7단계가 정확하게 다 채워지고 내가 예를 누르면 지식으로 되는 엔진이 여기야</p><footer>Jae Yeup Lee</footer></blockquote>
+      <div class="acts"><a class="btn" href="https://github.com/gamercross/knowledge-engine" rel="noopener" hreflang="ko">Open the repository (Korean)</a><a class="go" href="#flow">See how it runs</a></div>
+    </div>
+    <figure class="pic">
+      <div class="plate dark"><img src="/assets/img/ke-board-1600.webp" srcset="/assets/img/ke-board-960.webp 960w, /assets/img/ke-board-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 56vw" width="1600" height="712" fetchpriority="high" alt="Front of the knowledge-engine structure board, in Korean. Five layers: who uses it, what gets done, what the program does, programs, and what remains. The work layer runs in six boxes from “records pile up” to “one confirmation sheet,” and below it first-things, wants, routine, digest, check-in, card, map and confirm are linked by lines."></div>
+      <figcaption class="cap"><b>The engine on one page</b>From records to lasting knowledge, and where each of the eight skills sits.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="glance" aria-labelledby="h-glance">
+  <div class="wrap glance" data-reveal>
+    <h2 id="h-glance">At a glance</h2>
+    <dl class="kv cue">
+      <div><dt>What</dt><dd>Built and released eight skills, a small ontology of agreed words, made-up examples and test cases on my own. The repository holds only the method. The data stays in a folder that one config file points to.</dd></div>
+      <div><dt>When</dt><dd>Nov 2026</dd></div>
+      <div><dt>My role</dt><dd>Solo. Skills, docs, examples, tests</dd></div>
+      <div><dt>Why it matters</dt><dd>My thoughts, work and schedule come together in one place, and only what I say yes to stays as knowledge.</dd></div>
+      <div><dt>Standard</dt><dd>Skills only propose and a person decides · No guesses written down · No scores · Data stays out of the repository</dd></div>
+      <div><dt>Output</dt><dd>Open-source skill set (MIT), eight skills, 17 test cases, version 0.9.0</dd></div>
+      <div><dt>Status</dt><dd>Released</dd></div>
+    </dl>
+    <div class="proof">
+      <p class="big">From records to knowledge, in eight skills</p>
+      <p class="sub">The skills only propose. A person decides, in one place, on the confirmation sheet · Open-source skills (MIT)</p>
+      <ul class="facts-line">
+        <li><b>8</b> skills <span>each does its own job and hands on</span></li>
+        <li><b>5</b> steps <span>receive · write · sort · send · wrap up</span></li>
+        <li><b>1</b> place <span>deciding happens on one confirmation sheet</span></li>
+        <li><b>2</b> yeses <span>the first makes knowledge, the second wisdom</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why" aria-labelledby="h-why">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-why">Why I built it</h2>
+      <p>It began as a single skill for setting priorities and tidying my routine. Each time I got stuck using it, I split off one more skill, and it became eight.</p>
+      <blockquote class="say-q"><p>It’s an engine, and it’s a skill. I don’t think the things I actually use should go inside it. What do you think? I could probably share it with people too.</p><p class="orig" lang="ko">엔진이잖아 그리고 스킬이잖아 내 사용하는 내용들이 들어가면 안될거 같은데 어떻게 생각해? 사람들에게 배포도 할 수 있을거 같은데</p><footer>Jae Yeup Lee</footer></blockquote>
+      <p class="note">The version rows carry over the reasons written in the public repository’s changelog.</p>
+    </div>
+    <ol class="rows" role="list" aria-label="What was stuck and what changed, by version" data-reveal>
+      <li><span class="n">0.1</span><b>Priorities and routine first</b><p>It started as one skill that places requirement cards on a four-box grid and a ladder, and writes them in only after a yes</p></li>
+      <li><span class="n">0.2</span><b>Engine apart from data</b><p>I took out the examples from real use and replaced them with made-up ones. My own data stays in the folder the config points to</p></li>
+      <li><span class="n">0.3</span><b>Check-ins that only piled up</b><p>Stacking seven answers did not protect the purpose. I built check-in to compare against the last answers and ask what turned out differently</p></li>
+      <li><span class="n">0.5</span><b>Zero cards</b><p>There was a standard, but no cards got written. I built card: it hands me a blank card to write in my own words, then brings it back at spaced intervals</p></li>
+      <li><span class="n">0.6</span><b>A confusing name</b><p>I renamed it knowledge-engine and added digest, map and routine. It became an engine that turns records into checked information, and then into lasting knowledge</p></li>
+      <li><span class="n">0.7</span><b>Too many places to say yes</b><p>Every skill asked for its own yes, so deciding was scattered. I built confirm to gather every proposal on one confirmation sheet, and wants to split mixed talk</p></li>
+      <li><span class="n">0.8</span><b>The bar for knowledge and wisdom</b><p>A level only rises on two yeses. The first makes knowledge. The second, after the schedule is done and three mirror checks are filled, makes wisdom</p></li>
+      <li><span class="n">0.9</span><b>First public release</b><p>I added a quarterly rhythm and released it under the MIT license</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="flow" aria-labelledby="h-flow">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-flow">How it runs</h2>
+      <p>A task passes through five steps from arrival to done, and each step has a skill in charge. A skill only produces what it hands to the next one. Nothing is written in until its line gets a Go on the confirmation sheet.</p>
+      <div class="acts"><a class="btn" href="/en/how-i-work/skills/#engine">See each skill’s rules</a><a class="go" href="/en/how-i-work/ontology-kms/#flow">More on how a task comes in</a></div>
+    </div>
+    <ol class="rows" role="list" aria-label="The order the eight skills run in" data-reveal>
+      <li><span class="n">Write</span><b><a href="/en/how-i-work/skills/#wants">wants</a></b><p>Splits mixed talk into wants, decisions, questions and things that already exist, and hands requirement cards to the next skill</p></li>
+      <li><span class="n">Sort</span><b><a href="/en/how-i-work/skills/#first-things">first-things</a></b><p>Places the cards on an urgent × important grid and a ladder, and proposes entries for the ranking, the deadline list and the calendar</p></li>
+      <li><span class="n">Send</span><b><a href="/en/how-i-work/skills/#confirm">confirm</a></b><p>Gathers every skill’s proposals on one confirmation sheet. Only the lines I mark Go are written in</p></li>
+      <li><span class="n">Wrap up</span><b><a href="/en/how-i-work/skills/#digest">digest</a></b><p>Cross-checks a period’s work, thoughts and schedule, and hands on knowledge candidates and project signals</p></li>
+      <li><span class="n">Wrap up</span><b><a href="/en/how-i-work/skills/#check-in">check-in</a></b><p>Writes one project down as seven questions and compares with the last answers to find what turned out differently</p></li>
+      <li><span class="n">Wrap up</span><b><a href="/en/how-i-work/skills/#card">card</a></b><p>Hands me a blank card, and I write the meaning. It comes back after 1, 2, 4 and 8 weeks</p></li>
+      <li><span class="n">Wrap up</span><b><a href="/en/how-i-work/skills/#map-skill">map</a></b><p>Bundles cards, principles and verdicts into one page per topic and one volume per year</p></li>
+      <li><span class="n">Whole path</span><b><a href="/en/how-i-work/skills/#routine">routine</a></b><p>Calls the skills above in order on the morning, evening, weekly, monthly, quarterly and yearly rhythm. Every rhythm ends with confirm</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="made" aria-labelledby="h-made">
+  <div class="wrap views">
+    <h2 id="h-made" data-reveal>What I made</h2>
+    <figure class="s-full" data-reveal>
+      <a class="plate dark" href="/assets/img/ke-rhythm-1600.webp"><img src="/assets/img/ke-rhythm-960.webp" srcset="/assets/img/ke-rhythm-960.webp 960w, /assets/img/ke-rhythm-1600.webp 1600w" sizes="(max-width: 1440px) 94vw, 1360px" width="1600" height="740" loading="lazy" decoding="async" alt="The rhythm panel of the structure board, in Korean. Under the user sit four boxes: morning (one to three must-dos and time blocks), evening (done and not done), week (review, recall, cards) and month (verdicts, topic page, rules). Below them are the first-things, routine, card and check-in skills, and at the bottom what remains: today’s page, knowledge notes, knowledge cards and verdicts."><span class="vh"> Open larger</span></a>
+      <figcaption><b>Rhythm</b>Which skills run each morning, evening, week and month, and what each leaves behind.</figcaption>
+    </figure>
+    <figure class="s-full" data-reveal>
+      <a class="plate dark" href="/assets/img/ke-wants-1600.webp"><img src="/assets/img/ke-wants-960.webp" srcset="/assets/img/ke-wants-960.webp 960w, /assets/img/ke-wants-1600.webp 1600w" sizes="(max-width: 1440px) 94vw, 1360px" width="1600" height="470" loading="lazy" decoding="async" alt="The daily panel of the structure board, in Korean: “until one request goes in.” Saying what I want leads through five boxes in order: turn it into a card, four boxes and ladder, refine with knowledge, review the proposal, and write it in on a yes."><span class="vh"> Open larger</span></a>
+      <figcaption><b>Every day</b>The order from the moment I say what I want to writing it in after a yes.</figcaption>
+    </figure>
+    <figure class="s-full" data-reveal>
+      <a class="plate dark" href="/assets/img/ke-card-1600.webp"><img src="/assets/img/ke-card-960.webp" srcset="/assets/img/ke-card-960.webp 960w, /assets/img/ke-card-1600.webp 1600w" sizes="(max-width: 1440px) 94vw, 1360px" width="1600" height="470" loading="lazy" decoding="async" alt="The review-time panel of the structure board, in Korean: “until one knowledge note becomes a card.” Five boxes in order: pick two or three lines, blank card, write in my own words, three mirror checks, keep after a yes. From the next week it is recalled at 1, 2, 4 and 8 week intervals."><span class="vh"> Open larger</span></a>
+      <figcaption><b>Review time</b>How one knowledge note becomes a card in my own words. All three pictures are this repository’s structure board, drawn with <a href="/en/work/archi-board/">archi-board</a>.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="proof" aria-labelledby="h-open">
+  <div class="wrap">
+    <div class="open" data-reveal>
+      <div class="l">
+        <h2 id="h-open">Try it yourself</h2>
+        <p>I built it alone and released it under the MIT license so anyone can use it. It installs as a plugin in Claude Code.</p>
+        <p class="note">Only public links here. The documents are in Korean, and the README ends with an English summary.</p>
+      </div>
+      <ul class="cue">
+        <li><a href="https://github.com/gamercross/knowledge-engine" rel="noopener" hreflang="ko"><b>Repository</b><span>github.com/gamercross/knowledge-engine · MIT (Korean)</span></a></li>
+        <li><a href="https://github.com/gamercross/knowledge-engine/blob/main/docs/skills.md" rel="noopener" hreflang="ko"><b>The eight skills, documented</b><span>What, when and an example for each (Korean)</span></a></li>
+        <li><a href="https://github.com/gamercross/knowledge-engine/blob/main/docs/engine.md" rel="noopener" hreflang="ko"><b>How the engine runs</b><span>Rhythms, hand-offs and the level router (Korean)</span></a></li>
+        <li><a href="https://github.com/gamercross/knowledge-engine/tree/main/docs/board" rel="noopener" hreflang="ko"><b>Structure board files</b><span>The board data behind the pictures above (Korean)</span></a></li>
+        <li><a href="https://github.com/gamercross/knowledge-engine/blob/main/CHANGELOG.md" rel="noopener" hreflang="ko"><b>Changelog</b><span>What changed in each version, and why (Korean)</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="Next project">
+  <div class="wrap">
+    <a class="next" href="/en/work/floe/" data-reveal>
+      <span class="w"><b>Next: Floe</b><span>A desktop app that helps people who code with AI see it through to the end</span></span>
+      <span class="pic plate"><img src="/assets/img/floe-workspace-800.webp" width="800" height="478" loading="lazy" decoding="async" alt=""></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/leejaeyeub/" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/jaeyeob98/" rel="me noopener">Instagram @jaeyeob98</a><a href="https://x.com/gamercross98" rel="me noopener">X @gamercross98</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

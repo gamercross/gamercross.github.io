@@ -106,6 +106,14 @@ const award = {
       if (r) lis.slice(-r).forEach(li => li.classList.add(`fill-${r}`));
     });
   }
+  // 첫 장: 작품 쪽이 있는 영상(그림 없음) 앞의 칸이 반 줄만 차 있으면 그 옆 반 줄에 놓는다(빈 반 줄이 남지 않게).
+  // 넓은 화면은 개발 6칸 · 나머지 3칸, 1080px 아래는 모두 6칸이라 따로 센다
+  if (scope === 'home') {
+    const own = list.querySelector('.work.k-video.own');
+    const before = items.slice(0, items.findIndex(w => w.kind === 'video' && w.href));
+    if (own && before.reduce((n, w) => n + (w.kind === 'dev' ? 6 : 3), 0) % 12 === 6) own.classList.add('half');
+    if (own && before.length % 2 === 1) own.classList.add('half-m');
+  }
   // 그려진 뒤 옛 주소의 # 자리로 옮겨 간다
   if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t && list.contains(t)) requestAnimationFrame(() => t.scrollIntoView()); }
 

@@ -632,10 +632,10 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 .state.wide li { grid-template-columns: 12em minmax(0, 1fr); }
 @media (max-width: 760px) { .state.wide li { grid-template-columns: minmax(0, 1fr); } }
 /* 스킬 여덟은 두 줄로(이름 위 · 줄 아래), 보드 그림은 화면 너비로, archi-board 그림 셋은 세 칸 */
-.skills.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 80px) calc(var(--gutter) * 3); }
+.skills.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px calc(var(--gutter) * 3); }
 .skills.two .skill { display: block; }
 .skills.two .skill .kv { margin-top: 16px; }
-.way-board.ke { margin-bottom: clamp(56px, 6vw, 80px); }
+.way-board.ke { margin-bottom: 96px; }
 .shots { margin-top: clamp(48px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gutter); align-items: start; }
 .shots figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); text-wrap: pretty; }
 .shots figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
@@ -650,3 +650,37 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 @media (max-width: 1080px) { .way.has-side > .fig, .way > .side { grid-column: 1 / -1; grid-row: auto; } .way > .side { margin-top: 0; } }
 /* 글 안의 링크도 누르는 곳은 44px(줄 높이는 그대로, 위아래로 닿는 곳만 넓힌다) */
 .way .state a, .way-board figcaption a { padding-block: 14px; }
+
+/* ── 작품 쪽 knowledge-engine (/work/knowledge-engine/) ─────────
+   '왜 만들었나' · '어떻게 도나'는 진행표 줄: 차례 · 이름 · 한 일이 같은 세 자리에서 시작한다. 왼쪽에 글, 오른쪽에 줄.
+   카드 · 테 · 칩 없이 간격으로만 나눈다 */
+.story { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px var(--gutter); align-items: start; }
+.story .l { grid-column: 1 / span 4; }
+.story h2 { font-size: var(--t-l); line-height: 1.2; letter-spacing: -0.03em; }
+.story .l > p { margin-top: 20px; text-wrap: pretty; }
+.story .l > .note { margin-top: 24px; color: var(--muted); font-size: var(--t-s); }
+.story .l .acts { margin-top: 32px; }
+.rows { grid-column: 6 / -1; }
+.rows > li { display: grid; grid-template-columns: 5em 11em minmax(0, 1fr); gap: 4px var(--gutter); padding: 12px 0; align-items: baseline; }
+.rows > li:first-child { padding-top: 4px; }
+.rows .n { color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+.rows b { font-weight: 600; }
+.rows p { color: var(--muted); text-wrap: pretty; }
+.rows b a, .views figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.rows b a:hover, .views figcaption a:hover { text-decoration-color: var(--ink); }
+@media (max-width: 1080px) { .story .l, .rows { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .rows > li { grid-template-columns: 5em minmax(0, 1fr); } .rows p { grid-column: 2; } }
+
+/* 어두운 결로 찍은 보드 그림: 흰 화면을 누르려고 건 어둡게 하기(.92)를 풀어 그림의 글과 선이 제 밝기로 보이게 한다 */
+.plate.dark img, .clip.dark video, .board.dark img { filter: none; }
+
+/* 스킬 쪽 '여덟이 같이 지키는 것': 제목이 문장이라 어느 너비에서나 제목 위 · 설명 아래로 쌓는다 */
+.state.rule li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+.state.rule li:first-child { padding-top: 0; }
+.state.rule span { font-size: var(--t-b); }
+/* 넓은 보드 그림은 눌러서 크게 본다(폰에서 글씨가 작다) */
+a.plate { display: block; cursor: zoom-in; }
+.views figcaption { text-wrap: pretty; }
+/* 첫 장: 앞 줄이 반만 찼으면 작품 쪽이 있는 영상(코리밍)을 그 옆 반 줄에 둔다(site.js가 half · half-m을 붙인다) */
+@media (min-width: 1081px) { .works:not(.wide) .work.k-video.own.half { grid-column: span 6; display: block; margin-top: 0; } .works:not(.wide) .work.k-video.own.half > .value { margin-top: 8px; } .works:not(.wide) .work.k-video.own.half > .meta { margin-top: 4px; } }
+@media (min-width: 761px) and (max-width: 1080px) { .works:not(.wide) .work.k-video.own.half-m { grid-column: span 6; display: block; margin-top: 0; } .works:not(.wide) .work.k-video.own.half-m > .value { margin-top: 8px; } .works:not(.wide) .work.k-video.own.half-m > .meta { margin-top: 4px; } }
