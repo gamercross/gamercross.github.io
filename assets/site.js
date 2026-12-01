@@ -152,10 +152,10 @@ const award = {
   });
 })();
 
-// 첫 장 "수상": 교내상 · 대외수상 두 목록 (<ul data-awards="in|out">). 줄마다 날짜 · 등위 · 대회 · 주최 · 쓴 작품
+// 첫 장 "수상": 교내상 · 대외수상 두 목록 (<ul data-awards="in|out">), 이른 날짜부터. 줄마다 날짜 · 등위 · 대회 · 주최 · 쓴 작품
 (() => {
   document.querySelectorAll('[data-awards]').forEach(ul => {
-    const items = (window.AWARDS || []).filter(a => a.scope === ul.dataset.awards).sort((x, y) => y.date.localeCompare(x.date));
+    const items = (window.AWARDS || []).filter(a => a.scope === ul.dataset.awards).sort((x, y) => x.date.localeCompare(y.date));
     if (!items.length) { const g = ul.closest('.aw-group'); if (g) g.hidden = true; return; }
     ul.replaceChildren(...items.map(a => {
       const w = (window.WORKS || []).find(x => x.id === a.work);
