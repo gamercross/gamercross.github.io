@@ -400,6 +400,9 @@ table.tools.pair tbody td:last-child { color: var(--ink); font-size: inherit; }
 .boards .b-a, .boards .b-b, .boards .b-c { grid-column: span 4; }
 .boards figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); }
 .boards figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.way-board figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); }
+.way-board figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.way-board figcaption a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
 
 /* ── 404 ─────────────────────────────────── */
 .lost .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 32px; align-items: end; padding-top: clamp(48px, 8vw, 128px); }
