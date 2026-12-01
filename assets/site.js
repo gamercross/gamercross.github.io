@@ -167,7 +167,7 @@ const award = {
       d.append(b, s);
       const m = document.createElement('p'); m.className = 'm'; m.append(`${a.host} · `);
       if (w && w.href) { const l = document.createElement('a'); l.href = w.href; l.textContent = w.title; l.setAttribute('aria-label', L.work(w.title)); m.append(l); }
-      else m.append(w ? w.title : '');
+      else m.append(w ? w.title : (a.title || ''));
       li.append(t, d, m);
       return li;
     }));
