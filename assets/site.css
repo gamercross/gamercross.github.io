@@ -529,8 +529,8 @@ table.tools.pair tbody td:last-child { color: var(--ink); font-size: inherit; }
    밖에서 볼 수 없는 화면은 그림 칸(.ui) 위에 다시 그린다. 고른 답은 채운 단추 꼴, 노랑은 네 칸의 1칸 하나 */
 .loop { display: grid; gap: clamp(64px, 6vw, 80px); }
 .way .words > p.aside { color: var(--muted); font-size: var(--t-s); }
-.who { color: var(--faint); font-size: var(--t-s); white-space: nowrap; }
-.who.me { color: var(--ink); font-weight: 600; }
+.loop .who { color: var(--faint); font-size: var(--t-s); white-space: nowrap; }
+.loop .who.me { color: var(--ink); font-weight: 600; }
 .run { counter-reset: run; max-width: 30em; }
 .run a { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; align-content: center; min-height: 44px; text-decoration: none; }
 .run a::before { counter-increment: run; content: counter(run); content: counter(run) / ""; color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
