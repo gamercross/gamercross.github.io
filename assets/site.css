@@ -370,7 +370,7 @@ input, textarea { caret-color: var(--accent); }
 .toc b { font-size: var(--t-m); line-height: 1.35; font-weight: 600; }
 .toc a > span { color: var(--faint); font-size: var(--t-s); text-align: right; }
 .toc a:hover b { text-decoration: underline; }
-/* 목차의 딸린 줄: 바로 위 틀을 자세히 푼 쪽으로 간다. 이 쪽 밖으로 나가는 줄이라 한 칸 들여 쓰고 밑줄을 둔다 */
+/* 목차의 딸린 줄: 바로 위 틀을 자세히 푼 쪽이나, 그 틀이 실제로 돈 예(실제 한 바퀴)로 간다. 한 칸 들여 쓰고 밑줄을 둔다 */
 .toc a.sub { min-height: 44px; padding: 0 0 12px var(--gutter); }
 .toc a.sub b { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
 .toc a.sub:hover b { text-decoration-color: var(--ink); }
@@ -380,6 +380,7 @@ table.grid4 th, table.grid4 td { text-align: left; vertical-align: top; padding:
 table.grid4 thead th { color: var(--muted); font-size: var(--t-s); padding-bottom: 4px; }
 table.grid4 tbody th { color: var(--muted); font-size: var(--t-s); width: 4.5em; }
 table.grid4 td { background: var(--surface-2); font-weight: 600; }
+table.grid4 thead td { background: none; }
 table.grid4 td span { display: block; margin-top: 4px; font-weight: 400; color: var(--muted); font-size: var(--t-s); }
 table.grid4 td.q1 { background: var(--accent); color: var(--on-accent); }
 table.grid4 td.q1 span { color: var(--on-accent); }
@@ -522,6 +523,53 @@ table.tools.pair tbody td:last-child { color: var(--ink); font-size: inherit; }
 .way .fig-svg.ladder, .way .fig-svg.onto { max-width: none; }
 .way .state b, .way table.tools tbody th { font-size: var(--t-b); }
 .ways { gap: clamp(96px, 9vw, 128px); }
+
+/* ── 실제 한 바퀴 (온톨로지와 KMS 쪽) ─────────────
+   단계는 진행표 줄(차례 · 이름 · 누가)로 세우고, 단계마다 실제 물건을 오른쪽에 둔다.
+   밖에서 볼 수 없는 화면은 그림 칸(.ui) 위에 다시 그린다. 고른 답은 채운 단추 꼴, 노랑은 네 칸의 1칸 하나 */
+.loop { display: grid; gap: clamp(64px, 6vw, 80px); }
+.way .words > p.aside { color: var(--muted); font-size: var(--t-s); }
+.who { color: var(--faint); font-size: var(--t-s); white-space: nowrap; }
+.who.me { color: var(--ink); font-weight: 600; }
+.run { counter-reset: run; max-width: 30em; }
+.run a { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; align-content: center; min-height: 44px; text-decoration: none; }
+.run a::before { counter-increment: run; content: counter(run); content: counter(run) / ""; color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+.run .nx { margin-top: 12px; }
+.run .nx a::before { counter-increment: none; content: ""; }
+.run b { font-weight: 600; }
+.run a:hover b { text-decoration: underline; }
+.steps { counter-reset: step; display: grid; gap: clamp(64px, 6vw, 80px); }
+.step { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px var(--gutter); align-items: start; }
+.step .words { grid-column: 1 / span 5; position: relative; padding-left: 40px; }
+.steps .step .words::before { counter-increment: step; content: counter(step); content: counter(step) / ""; position: absolute; left: 0; top: 0; font-size: var(--t-m); line-height: 1.35; color: var(--faint); font-variant-numeric: tabular-nums; }
+.step .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.step h3 { font-size: var(--t-m); line-height: 1.35; }
+.step .words > p { margin-top: 12px; }
+.step .words > p a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.step .words > .acts { margin-top: 8px; }
+.step .made { grid-column: 7 / -1; }
+.step.wide .made { grid-column: 1 / -1; }
+.made figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); text-wrap: pretty; }
+.made figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.ui { background: var(--surface); padding: 24px; display: grid; gap: 16px; }
+.ui-name, .ui-note { color: var(--faint); font-size: var(--t-s); }
+.ui-say::before { content: "“"; }
+.ui-say::after { content: "”"; }
+.ui-q { display: grid; gap: 4px; }
+.ui-orig { color: var(--muted); font-size: var(--t-s); line-height: 1.7; }
+.ui-box { background: var(--surface-2); padding: 16px; display: grid; gap: 8px; }
+.kv > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 4px 16px; padding: 8px 0; align-items: baseline; }
+.kv dt { color: var(--faint); font-size: var(--t-s); }
+.kv b { font-weight: 600; }
+.qa { display: grid; gap: 4px; }
+.qa > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 16px; background: var(--surface-2); }
+.pick { display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; background: var(--ink); color: var(--on-ink); font-size: var(--t-s); font-weight: 600; white-space: nowrap; }
+table.tools.kv tbody td:last-child { color: var(--ink); font-size: inherit; }
+table.grid4.one td { color: var(--faint); font-weight: 400; }
+table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
+.loop > .floor { margin-top: 0; max-width: 46ch; }
+@media (max-width: 1080px) { .step .words, .step .made { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .ui { padding: 16px; } }
 
 /* 그림 없는 영상(디자인 쪽): 빈 재생 칸 없이 글 한 줄 */
 .works .work.noimg { grid-column: span 6; }
