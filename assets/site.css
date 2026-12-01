@@ -529,8 +529,8 @@ table.tools.pair tbody td:last-child { color: var(--ink); font-size: inherit; }
    밖에서 볼 수 없는 화면은 그림 칸(.ui) 위에 다시 그린다. 고른 답은 채운 단추 꼴, 노랑은 네 칸의 1칸 하나 */
 .loop { display: grid; gap: clamp(64px, 6vw, 80px); }
 .way .words > p.aside { color: var(--muted); font-size: var(--t-s); }
-.who { color: var(--faint); font-size: var(--t-s); white-space: nowrap; }
-.who.me { color: var(--ink); font-weight: 600; }
+.loop .who { color: var(--faint); font-size: var(--t-s); white-space: nowrap; }
+.loop .who.me { color: var(--ink); font-weight: 600; }
 .run { counter-reset: run; max-width: 30em; }
 .run a { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; align-content: center; min-height: 44px; text-decoration: none; }
 .run a::before { counter-increment: run; content: counter(run); content: counter(run) / ""; color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
@@ -604,7 +604,6 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 /* ── 내가 만든 스킬 (/how-i-work/skills/) ─────────
    스킬 한 벌 = 진행표 한 꼭지. 왼쪽에 이름과 구실, 오른쪽에 무엇 · 언제 · 기준 · 닿는 곳 · 저장소 줄(작품 쪽 "한눈에"와 같은 꼴).
    카드 · 테 · 칩 없이 간격으로만 나눈다. 노랑은 지도 그림의 시작 칸 하나 */
-.skmap { max-width: 560px; }
 .skills { display: grid; gap: clamp(56px, 6vw, 80px); }
 .skill { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px var(--gutter); align-items: start; scroll-margin-top: 88px; }
 .skill .name { grid-column: 1 / span 4; }
@@ -615,7 +614,7 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 .skill .kv > div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 12px 0; }
 .skill .kv > div:first-child { padding-top: 4px; }
 .skill .kv .rules { margin-top: 0; }
-.skill .kv a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.skill .kv a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
 .skill .kv a:hover { text-decoration-color: var(--ink); }
 @media (max-width: 1080px) { .skill .name, .skill .kv { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .skill .kv > div { grid-template-columns: minmax(0, 1fr); } .skill .kv .rules { margin-top: 4px; } }
@@ -638,9 +637,16 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 .skills.two .skill .kv { margin-top: 16px; }
 .way-board.ke { margin-bottom: clamp(56px, 6vw, 80px); }
 .shots { margin-top: clamp(48px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gutter); align-items: start; }
-.shots figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); }
+.shots figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); text-wrap: pretty; }
 .shots figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
-@media (max-width: 1080px) { .skills.two { grid-template-columns: minmax(0, 1fr); } .shots { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1080px) { .skills.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .shots { grid-template-columns: minmax(0, 1fr); } }
 .shots .plate img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
 .way figure.panel .plate img { filter: none; }
 .state.wide span { font-size: var(--t-b); }
+/* 지도 절: 같이 지키는 것은 글 아래 왼쪽에, 지도는 오른쪽에서 두 줄을 차지한다(한 열만 길어지지 않게) */
+.way.has-side > .fig { grid-row: 1 / span 2; }
+.way > .side { grid-column: 1 / span 5; grid-row: 2; margin-top: 24px; }
+@media (max-width: 1080px) { .way.has-side > .fig, .way > .side { grid-column: 1 / -1; grid-row: auto; } .way > .side { margin-top: 0; } }
+/* 글 안의 링크도 누르는 곳은 44px(줄 높이는 그대로, 위아래로 닿는 곳만 넓힌다) */
+.way .state a, .way-board figcaption a { padding-block: 14px; }
