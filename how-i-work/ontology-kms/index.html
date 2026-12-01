@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온톨로지와 KMS · 일하는 법 · 이재엽 (gamercross)</title>
+<meta name="description" content="이재엽(gamercross)이 할 일과 아는 것을 나눠 두는 법: 일이 오는 길(온톨로지), 문서에서 지식까지(KMS), 둘의 경계와 잇는 줄, 토큰을 아끼는 수준 라우터 L0 ~ L4.">
+<link rel="canonical" href="https://gamercross.github.io/how-i-work/ontology-kms/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/ontology-kms/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/ontology-kms/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/how-i-work/ontology-kms/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="온톨로지와 KMS · 이재엽 (gamercross)">
+<meta property="og:description" content="할 일은 온톨로지로, 아는 것은 KMS로 따로 짓고, 일이 근거 문서를 가리키게 잇습니다. AI에게는 싼 수준부터 맡깁니다.">
+<meta property="og:url" content="https://gamercross.github.io/how-i-work/ontology-kms/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-onto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="온톨로지와 KMS 쪽 첫 화면. 제목과 네 가지 절의 목록">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="how">
+<a class="skip" href="#flow">첫째 절로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/#about" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/how-i-work/ontology-kms/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-onto">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-onto">온톨로지와 KMS</h1>
+      <p class="what">할 일은 온톨로지로, 아는 것은 KMS로 나눠 둡니다. 둘은 따로 짓고, 일이 근거 문서를 가리키게 잇습니다.</p>
+      <p class="note">일하는 법 쪽의 낱말 넷과 네 칸을 더 자세히 풀었습니다.</p>
+      <div class="acts"><a class="btn" href="#flow">일이 오는 길부터</a><a class="go" href="/how-i-work/">일하는 법으로</a></div>
+    </div>
+    <nav class="toc cue" aria-label="네 절">
+      <a href="#flow"><b>일이 오는 길</b><span>온톨로지 v0.2</span></a>
+      <a href="#kms"><b>문서에서 지식까지</b><span>KMS</span></a>
+      <a href="#edge"><b>둘의 경계와 잇는 줄</b><span>근거 문서</span></a>
+      <a href="#router"><b>싼 수준부터 맡기기</b><span>L0 ~ L4</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap ways sec">
+
+<section class="way" id="flow" aria-labelledby="h-flow">
+  <div class="words" data-reveal>
+    <h2 id="h-flow">일이 오는 길</h2>
+    <p class="doc">온톨로지 v0.2 · 무엇이 있고 어떻게 잇나</p>
+    <p>매뉴얼이 '어떻게 하나'라면, 온톨로지는 '무엇이 있고 어떻게 잇나'를 정한 낱말 약속입니다. 제 말 한 줄은 다섯 단계를 지나 일 하나가 됩니다.</p>
+    <ul class="rules">
+      <li>받기: 제 말은 한 곳에서만 받습니다.</li>
+      <li>적기: 들은 말을 고치지 않고 그대로 한 줄 적습니다.</li>
+      <li>나누기: 일 · 맡은이 · 마감 · 줄기를 붙이고, <a href="/how-i-work/#four">급함 × 중요함 네 칸</a>으로 거릅니다.</li>
+      <li>보내기: 코드 · 문서는 Orca 일꾼에게, 로그인한 웹 · 메일 · 캘린더는 Aside에게(읽기만), 결정 · 배우는 일은 제게.</li>
+      <li>정리: 1칸은 오늘 1 ~ 3개, 2칸은 날짜 잡기, 3칸은 맡기기, 4칸은 버리기 후보.</li>
+    </ul>
+    <blockquote><p>온톨리지 시스템을 내 세컨드 브레인에 넣고 싶어</p><footer>이재엽</footer></blockquote>
+    <div class="acts"><a class="go" href="https://github.com/gamercross/knowledge-engine/blob/main/docs/ontology.md" rel="noopener">온톨로지, 저장소에서 더 보기</a><a class="go" href="https://github.com/gamercross/knowledge-engine/blob/main/docs/engine.md" rel="noopener">엔진이 도는 법 보기</a></div>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>다섯 단계</h3>
+      <svg class="fig-svg" viewBox="0 0 400 320" role="img" aria-labelledby="ok-flow-t ok-flow-d">
+  <title id="ok-flow-t">일이 오는 길 다섯 단계</title>
+  <desc id="ok-flow-d">위에서 아래로 다섯 칸: 받기(말하는 곳 하나), 적기(들은 그대로 한 줄), 나누기(일 · 맡은이 · 마감 · 줄기), 보내기(Orca · Aside · 나), 정리(네 칸으로 거르기). 칸마다 아래 칸으로 화살표가 이어진다.</desc>
+  <defs><marker id="ok-flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box-a" x="0" y="0" width="400" height="48"/><text class="lg on-a" x="16" y="31">받기</text><text class="sm on-a" x="384" y="30" text-anchor="end">말하는 곳 하나</text>
+  <rect class="box" x="0" y="68" width="400" height="48"/><text class="lg" x="16" y="99">적기</text><text class="sm" x="384" y="98" text-anchor="end">들은 그대로 한 줄</text>
+  <rect class="box" x="0" y="136" width="400" height="48"/><text class="lg" x="16" y="167">나누기</text><text class="sm" x="384" y="166" text-anchor="end">일 · 맡은이 · 마감 · 줄기</text>
+  <rect class="box" x="0" y="204" width="400" height="48"/><text class="lg" x="16" y="235">보내기</text><text class="sm" x="384" y="234" text-anchor="end">Orca · Aside · 나</text>
+  <rect class="box" x="0" y="272" width="400" height="48"/><text class="lg" x="16" y="303">정리</text><text class="sm" x="384" y="302" text-anchor="end">네 칸으로 거르기</text>
+  <path class="ln" d="M32 48v16" marker-end="url(#ok-flow-ar)"/>
+  <path class="ln" d="M32 116v16" marker-end="url(#ok-flow-ar)"/>
+  <path class="ln" d="M32 184v16" marker-end="url(#ok-flow-ar)"/>
+  <path class="ln" d="M32 252v16" marker-end="url(#ok-flow-ar)"/>
+</svg>
+    </div>
+    <div class="panel">
+      <h3>일 하나에 붙는 다섯</h3>
+      <ul class="state">
+        <li><b>일</b><span>누가 끝낼 수 있는 할 일 하나</span></li>
+        <li><b>맡은이</b><span>나 · AI · 남 가운데 하나. 둘이면 일을 쪼갭니다</span></li>
+        <li><b>마감</b><span>이때까지 끝낸다. 없어도 됩니다</span></li>
+        <li><b>줄기</b><span>일이 속한 큰 일, 곧 프로젝트</span></li>
+        <li><b>상태</b><span>해야 함 · 하는 중 · 기다림 · 끝 가운데 하나</span></li>
+      </ul>
+      <p class="floor">예: '포트폴리오 영어판 짓기'는 맡은이 AI, 줄기 포트폴리오. 병합 '예'는 제 결정입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="way flip" id="kms" aria-labelledby="h-kms">
+  <div class="words" data-reveal>
+    <h2 id="h-kms">문서에서 지식까지</h2>
+    <p class="doc">KMS · 지식 관리 시스템</p>
+    <p>멘토(박사)님의 멘토링에서 배운 틀입니다. 문서를 쌓기만 하지 않고, 머리(메타)를 붙여 정보로 묶고, 지식으로 올립니다. 여기서 지식은 경험을 체계화한 실행 계획입니다.</p>
+    <ul class="rules">
+      <li>받은 녹음 · 자료는 원문 그대로 넣고, 정보 · 지식으로 올리는 차례를 지킵니다.</li>
+      <li>문서마다 어디서 나왔는지 적습니다. 지식에서 원문까지 거슬러 갈 수 있게(문서 계보).</li>
+      <li>AI는 정리를 제안하고, 사람이 승인한 것만 자산이 됩니다.</li>
+    </ul>
+    <p>까닭은 '인지 부채'입니다. AI가 만든 것을 제가 설명하지 못하면, 저는 그것을 이해하지 못한 것입니다.</p>
+    <blockquote><p>설명할 수 없다라고 하면 이해하지 못하고 있는 상태가 되죠. 그걸 바로 인지 부채라고 합니다</p><footer>멘토(박사)</footer></blockquote>
+    <div class="acts"><a class="go" href="https://github.com/gamercross/knowledge-engine/blob/main/docs/skills.md" rel="noopener">이 차례를 돕는 스킬 여덟 보기</a></div>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>KMS 사다리</h3>
+      <svg class="fig-svg" viewBox="0 0 368 236" role="img" aria-labelledby="ok-kms-t ok-kms-d">
+  <title id="ok-kms-t">문서에서 지식까지 네 칸</title>
+  <desc id="ok-kms-d">아래에서 위로 네 칸: 문서(원문 그대로), 메타(제목 · 요약 · 출처), 정보(여럿을 한 장으로), 지식(실행 계획). 칸마다 바로 위 칸으로 선이 이어진다.</desc>
+  <defs><marker id="ok-kms-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box" x="150" y="0" width="218" height="48"/><text class="lg" x="166" y="31">지식</text><text class="sm" x="352" y="30" text-anchor="end">실행 계획</text>
+  <rect class="box" x="100" y="62" width="218" height="48"/><text class="lg" x="116" y="93">정보</text><text class="sm" x="302" y="92" text-anchor="end">여럿을 한 장으로</text>
+  <rect class="box" x="50" y="124" width="218" height="48"/><text class="lg" x="66" y="155">메타</text><text class="sm" x="252" y="154" text-anchor="end">제목 · 요약 · 출처</text>
+  <rect class="box" x="0" y="186" width="218" height="48"/><text class="lg" x="16" y="217">문서</text><text class="sm" x="202" y="216" text-anchor="end">원문 그대로</text>
+  <path class="ln" d="M318 86h22V52" marker-end="url(#ok-kms-ar)"/>
+  <path class="ln" d="M268 148h22v-34" marker-end="url(#ok-kms-ar)"/>
+  <path class="ln" d="M218 210h22v-34" marker-end="url(#ok-kms-ar)"/>
+</svg>
+    </div>
+    <div class="panel">
+      <h3>자산이 되기까지</h3>
+      <ol class="state" aria-label="차례대로">
+        <li><b>제안</b><span>AI가 메타 · 요약 · 정리안을 냅니다</span></li>
+        <li><b>승인</b><span>사람이 읽고 고릅니다</span></li>
+        <li><b>자산</b><span>승인한 것만 지식으로 남습니다</span></li>
+      </ol>
+      <p class="floor">지식마다 원문까지 거슬러 갈 수 있어야 합니다</p>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="edge" aria-labelledby="h-edge">
+  <div class="words" data-reveal>
+    <h2 id="h-edge">둘의 경계와 잇는 줄</h2>
+    <p class="doc">무엇을 아나 · 무엇을 하나</p>
+    <p>둘은 묻는 것이 다릅니다. KMS는 '무엇을 아나, 근거는 어디 있나'를 묻고, 온톨로지는 '지금 무엇을 하나, 누가 쥐고 있나, 왜'를 묻습니다. 그래서 둘을 따로 짓기로 정했습니다.</p>
+    <ul class="rules">
+      <li>KMS는 아래에서 위로 쌓습니다: 원문 → 정보 → 지식.</li>
+      <li>온톨로지는 위에서 아래로 내립니다: 목표 → 줄기 → 일 → 맡은이.</li>
+      <li>잇는 줄은 하나입니다. 일이 근거 문서를 가리킵니다.</li>
+    </ul>
+    <blockquote><p>그리고 내 온톨로지가 kms랑 다른게 뭔지 생각하고 다르면 둘다 만들어야할지 생각해야할거 같아</p><footer>이재엽</footer></blockquote>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>두 쪽과 근거 줄</h3>
+      <svg class="fig-svg" viewBox="0 0 400 280" role="img" aria-labelledby="ok-edge-t ok-edge-d">
+  <title id="ok-edge-t">KMS와 온톨로지의 경계</title>
+  <desc id="ok-edge-d">왼쪽 KMS는 아래에서 위로 문서, 정보, 지식이 쌓인다. 오른쪽 온톨로지는 위에서 아래로 목표, 줄기, 일, 맡은이로 내려간다. 오른쪽의 일에서 왼쪽의 문서로 '근거' 화살표가 하나 이어진다.</desc>
+  <defs><marker id="ok-edge-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
+  <text class="sm" x="0" y="16">KMS · 무엇을 아나</text>
+  <text class="sm" x="400" y="16" text-anchor="end">온톨로지 · 무엇을 하나</text>
+  <rect class="box" x="0" y="32" width="150" height="44"/><text class="md" x="75" y="59" text-anchor="middle">지식</text>
+  <rect class="box" x="0" y="100" width="150" height="44"/><text class="md" x="75" y="127" text-anchor="middle">정보</text>
+  <rect class="box" x="0" y="168" width="150" height="44"/><text class="md" x="75" y="195" text-anchor="middle">문서</text>
+  <path class="ln" d="M75 168v-20" marker-end="url(#ok-edge-ar)"/>
+  <path class="ln" d="M75 100v-20" marker-end="url(#ok-edge-ar)"/>
+  <rect class="box" x="250" y="32" width="150" height="44"/><text class="md" x="325" y="59" text-anchor="middle">목표</text>
+  <rect class="box" x="250" y="100" width="150" height="44"/><text class="md" x="325" y="127" text-anchor="middle">줄기</text>
+  <rect class="box" x="250" y="168" width="150" height="44"/><text class="md" x="325" y="195" text-anchor="middle">일</text>
+  <rect class="box" x="250" y="236" width="150" height="44"/><text class="md" x="325" y="263" text-anchor="middle">맡은이</text>
+  <path class="ln" d="M325 76v20" marker-end="url(#ok-edge-ar)"/>
+  <path class="ln" d="M325 144v20" marker-end="url(#ok-edge-ar)"/>
+  <path class="ln" d="M325 212v20" marker-end="url(#ok-edge-ar)"/>
+  <path class="ln" d="M250 190h-96" marker-end="url(#ok-edge-ar)"/>
+  <text class="sm" x="202" y="180" text-anchor="middle">근거</text>
+</svg>
+    </div>
+    <div class="panel">
+      <h3>무엇이 다른가</h3>
+      <table class="tools pair">
+        <caption class="vh">KMS와 온톨로지를 견준 표</caption>
+        <thead><tr><td></td><th scope="col">KMS</th><th scope="col">온톨로지</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">단위</th><td data-h="KMS">문서</td><td data-h="온톨로지">일 · 맡은이 · 마감 · 줄기 · 상태</td></tr>
+          <tr><th scope="row">묻는 것</th><td data-h="KMS">무엇을 아나 · 근거는 어디</td><td data-h="온톨로지">무엇을 하나 · 누가 · 왜</td></tr>
+          <tr><th scope="row">방향</th><td data-h="KMS">아래에서 위로</td><td data-h="온톨로지">위에서 아래로</td></tr>
+          <tr><th scope="row">쓰는 곳</th><td data-h="KMS">근거 있는 답 · 설명 · 자산</td><td data-h="온톨로지">일 고르기 · 넘기기 · AI가 내 생각을 이해하기</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<figure class="way-board" data-reveal>
+  <div class="plate"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1440px) 94vw, 1360px" width="1400" height="874" loading="lazy" decoding="async" alt="archi-board 예시 보드의 앞면. 목표 · 원칙 아래로 유저층 · 사용자 인터페이스 · 기능(BPMN) · 인프라 · 엔진 네 층에 상자가 놓이고 화살표로 이어진다"></div>
+  <figcaption><b>archi-board</b>이 틀을 보드 한 장으로 그립니다 · <a href="/work/archi-board/">작품 보기</a></figcaption>
+</figure>
+
+<section class="way flip" id="router" aria-labelledby="h-router">
+  <div class="words" data-reveal>
+    <h2 id="h-router">싼 수준부터 맡기기</h2>
+    <p class="doc">수준 라우터 · 토큰 아끼기</p>
+    <p>AI 일꾼을 많이 띄우면 토큰이 빨리 닳습니다. 그래서 일을 받을 때 수준을 고릅니다. 가장 싼 수준에서 먼저 하고, 안 되면 한 칸만 올립니다.</p>
+    <ul class="rules">
+      <li>막히면 한 칸만 올립니다. 되도록 같은 일꾼에게 이어서 시킵니다.</li>
+      <li>이어지는 말은 새 일꾼 대신 같은 일꾼에게. 처음부터 다시 읽는 토큰을 아낍니다.</li>
+      <li>동시에 도는 일꾼은 넷까지.</li>
+      <li>스펙은 짧게. 읽을 파일을 콕 집어 주고, 넓게 찾지 않게 합니다.</li>
+      <li>L4는 제가 '예'한 뒤에만.</li>
+    </ul>
+    <blockquote><p>너가 작업하는공간들이 있잖아 너무 토큰을 쓰는게 심하거든 스위치인가 라우터를 이용한 토큰을 절약하는 방법론을 이용해서 작업들을 실행하는 수준들을 정리해야할거 같아</p><footer>이재엽</footer></blockquote>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>수준 다섯</h3>
+      <svg class="fig-svg" viewBox="0 0 400 296" role="img" aria-labelledby="ok-rt-t ok-rt-d">
+  <title id="ok-rt-t">수준 라우터 L0 ~ L4</title>
+  <desc id="ok-rt-d">아래에서 위로 다섯 칸: L0 직접(일꾼 없음), L1 가벼운 일꾼(Sonnet), L2 보통 일꾼(Opus), L3 센 일꾼(Fable · Opus high), L4 일꾼 여럿(예 뒤에만). 아래 칸에서 시작하고, 막히면 바로 위 칸으로 올린다.</desc>
+  <defs><marker id="ok-rt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box" x="140" y="0" width="236" height="48"/><text class="lg" x="156" y="31">L4</text><text class="sm" x="360" y="30" text-anchor="end">일꾼 여럿 · '예' 뒤에만</text>
+  <rect class="box" x="105" y="62" width="236" height="48"/><text class="lg" x="121" y="93">L3</text><text class="sm" x="325" y="92" text-anchor="end">Fable · Opus high</text>
+  <rect class="box" x="70" y="124" width="236" height="48"/><text class="lg" x="86" y="155">L2</text><text class="sm" x="290" y="154" text-anchor="end">Opus</text>
+  <rect class="box" x="35" y="186" width="236" height="48"/><text class="lg" x="51" y="217">L1</text><text class="sm" x="255" y="216" text-anchor="end">Sonnet</text>
+  <rect class="box" x="0" y="248" width="236" height="48"/><text class="lg" x="16" y="279">L0</text><text class="sm" x="220" y="278" text-anchor="end">직접 · 일꾼 없음</text>
+  <path class="ln" d="M341 86h22V52" marker-end="url(#ok-rt-ar)"/>
+  <path class="ln" d="M306 148h22v-34" marker-end="url(#ok-rt-ar)"/>
+  <path class="ln" d="M271 210h22v-34" marker-end="url(#ok-rt-ar)"/>
+  <path class="ln" d="M236 272h22v-34" marker-end="url(#ok-rt-ar)"/>
+  <text class="sm" x="268" y="290">막히면 한 칸 위로</text>
+</svg>
+    </div>
+    <div class="panel">
+      <h3>수준마다 맡는 일</h3>
+      <table class="tools">
+        <caption class="vh">수준마다 누가 어떤 일을 맡는지</caption>
+        <thead><tr><th scope="col">수준</th><th scope="col">누가</th><th scope="col">이런 일</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">L0</th><td>비서가 직접</td><td>묻는 말 답 · 찾아보기 · 작은 고침</td></tr>
+          <tr><th scope="row">L1</th><td>가벼운 일꾼</td><td>읽고 모으기 · 요약 · 점검</td></tr>
+          <tr><th scope="row">L2</th><td>보통 일꾼</td><td>글 짓기 · 판단이 드는 초안</td></tr>
+          <tr><th scope="row">L3</th><td>센 일꾼</td><td>코드 · 공개 화면 · 발표 덱</td></tr>
+          <tr><th scope="row">L4</th><td>일꾼 여럿</td><td>큰 병렬 · 하루 넘는 일</td></tr>
+        </tbody>
+      </table>
+      <p class="floor">이 쪽은 L3에서 일꾼 하나로 지었습니다</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="sec" aria-labelledby="h-after">
+  <div class="wrap">
+    <div class="contact" data-reveal>
+      <div class="l">
+        <h2 id="h-after">이어서 볼 곳</h2>
+        <nav class="big-links" aria-label="이어서 볼 곳">
+          <a href="https://github.com/gamercross/knowledge-engine" rel="noopener">knowledge-engine <span>이 틀을 Claude 스킬로, 저장소에서 더 보기</span></a>
+          <a href="/how-i-work/">일하는 법 <span>목표 사다리 · 네 칸 · 도구 지도</span></a>
+          <a href="/work/archi-board/">archi-board <span>틀을 보드 한 장으로 그리는 스킬</span></a>
+          <a href="/career-roadmap/">커리어 로드맵 <span>진로 계획 자세히</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/leejaeyeub/" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/jaeyeob98/" rel="me noopener">Instagram @jaeyeob98</a><a href="https://x.com/gamercross98" rel="me noopener">X @gamercross98</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

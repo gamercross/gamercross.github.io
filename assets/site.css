@@ -386,6 +386,8 @@ table.tools thead th { color: var(--faint); font-size: var(--t-s); }
 table.tools tbody th { font-weight: 600; }
 table.tools tbody td:last-child { color: var(--muted); font-size: var(--t-s); }
 .floor { margin-top: 24px; font-weight: 600; }
+table.tools.pair tbody td:last-child { color: var(--ink); font-size: inherit; }
+.way .words > p a, .rules a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
 .state li { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 4px var(--gutter); padding: 8px 0; align-items: baseline; }
 .state b { font-weight: 600; }
 .state span { color: var(--muted); font-size: var(--t-s); }
@@ -398,6 +400,9 @@ table.tools tbody td:last-child { color: var(--muted); font-size: var(--t-s); }
 .boards .b-a, .boards .b-b, .boards .b-c { grid-column: span 4; }
 .boards figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); }
 .boards figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.way-board figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); }
+.way-board figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+.way-board figcaption a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
 
 /* ── 404 ─────────────────────────────────── */
 .lost .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: 32px; align-items: end; padding-top: clamp(48px, 8vw, 128px); }
@@ -501,6 +506,8 @@ table.tools tbody td:last-child { color: var(--muted); font-size: var(--t-s); }
   table.tools, table.tools tbody, table.tools tr, table.tools th, table.tools td { display: block; width: 100%; }
   table.tools th, table.tools td { border: 0; padding: 0; }
   table.tools tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  table.tools.pair td { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: var(--gutter); }
+  table.tools.pair td::before { content: attr(data-h); color: var(--faint); font-size: var(--t-s); }
   .foot .small { flex-direction: column; align-items: flex-start; gap: 0; }
 }
 
