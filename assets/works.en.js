@@ -1,5 +1,5 @@
 // 작품 목록의 영어 글 — 영어판(/en/)만 works.js 다음에 불러온다. 한 줄이 작품 하나(works.js의 id와 짝).
-// 그림 · 주소 · 갈래는 works.js 한 곳에 두고, 여기에는 보이는 글(title · line · value · meta · award · alt · pair · links)만 둔다.
+// 그림 · 주소 · 갈래는 works.js 한 곳에 두고, 여기에는 보이는 글(title · line · value · basis · meta · award · alt · pair · links)만 둔다.
 // 여기에 없는 작품이나 칸은 works.js의 한국어 글을 그대로 쓴다.
 window.WORKS_EN = {
   archi: { line: 'A Claude Code skill that reads your code and docs and draws one architecture board', value: 'Now I can lay out a system plan as one picture.', meta: 'Solo · Open-source skill (MIT) · Engine v1.6', href: '/en/work/archi-board/', alt: 'Back of the archi-board sample board: object maps and flowcharts linked across several panels' },
@@ -16,7 +16,7 @@ window.WORKS_EN = {
   'v-2021': { title: '2021 Gyeongsang LoL Cup opening video' },
   'v-switch': { title: 'Gyeongsang LoL Cup transition video for middle schoolers' },
   'v-2020': { title: '2020 Gyeongsang LoL Cup opening video' },
-  'v-koreaming': { title: 'Editing for the gaming channel Koreaming', line: "Edited a friend's gaming videos and ran two channels, YouTube and Instagram", value: 'For six months I tested whether my editing and planning worked on real viewers.', meta: 'Editing · Channel management · Feb – Aug 2026', href: '/en/work/koreaming/', links: [{ name: 'YouTube channel', label: 'Koreaming · youtube.com/@koreaming', url: 'https://www.youtube.com/@koreaming' }, { name: 'Instagram', label: 'Koreaming', url: '' }] },
+  'v-koreaming': { title: 'Editing for the gaming channel Koreaming', line: "Edited a friend's gaming videos and ran two channels, YouTube and Instagram", value: 'For six months I tested whether my editing and planning worked on real viewers.', basis: 'Set a Shorts strategy and measure it by views · Pick upload days and times, and keep them', meta: 'Editing · Channel management · Feb – Aug 2026', href: '/en/work/koreaming/', links: [{ name: 'YouTube channel', label: 'Koreaming · youtube.com/@koreaming', url: 'https://www.youtube.com/@koreaming' }, { name: 'Instagram', label: 'Koreaming', url: '' }] },
   'v-exam': { title: 'Good-luck video for the college entrance exam' },
   'v-grad': { title: 'Graduation video' },
 };

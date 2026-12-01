@@ -600,3 +600,53 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 .say-q .orig::before, .say-q .orig::after, .way blockquote .orig::before, .way blockquote .orig::after { content: none; }
 .lost .en-half { margin-top: 56px; }
 .lost .en-half h2 { font-size: var(--t-l); line-height: 1.2; letter-spacing: -0.03em; }
+
+/* ── 내가 만든 스킬 (/how-i-work/skills/) ─────────
+   스킬 한 벌 = 진행표 한 꼭지. 왼쪽에 이름과 구실, 오른쪽에 무엇 · 언제 · 기준 · 닿는 곳 · 저장소 줄(작품 쪽 "한눈에"와 같은 꼴).
+   카드 · 테 · 칩 없이 간격으로만 나눈다. 노랑은 지도 그림의 시작 칸 하나 */
+.skills { display: grid; gap: clamp(56px, 6vw, 80px); }
+.skill { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px var(--gutter); align-items: start; scroll-margin-top: 88px; }
+.skill .name { grid-column: 1 / span 4; }
+.skill h3 { font-size: clamp(22px, 2vw, 28px); line-height: 1.3; letter-spacing: -0.02em; }
+.skill .name > p { margin-top: 4px; color: var(--muted); }
+.skill .name .acts { margin-top: 24px; }
+.skill .kv { grid-column: 5 / -1; max-width: 46em; }
+.skill .kv > div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 12px 0; }
+.skill .kv > div:first-child { padding-top: 4px; }
+.skill .kv .rules { margin-top: 0; }
+.skill .kv a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.skill .kv a:hover { text-decoration-color: var(--ink); }
+@media (max-width: 1080px) { .skill .name, .skill .kv { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .skill .kv > div { grid-template-columns: minmax(0, 1fr); } .skill .kv .rules { margin-top: 4px; } }
+
+/* ── 디자인 쪽: 작업의 기준 ───────────────────
+   작품 칸의 가치 · 기준 두 줄(works.js의 basis가 있는 작품만), 머리의 기준 절 링크, 기준 절의 색 견본 */
+.work .crit { margin-top: 8px; max-width: 44em; }
+.work .crit > div { grid-template-columns: 5.5em minmax(0, 1fr); padding: 4px 0; }
+.work .crit dd { color: var(--muted); }
+.d-hero p.lol { margin-top: 8px; }
+.way .state a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.way blockquote + blockquote { margin-top: 24px; }
+.swatch { max-width: 560px; }
+.swatch .sw-bg { stroke: var(--line); }
+.state.wide li { grid-template-columns: 12em minmax(0, 1fr); }
+@media (max-width: 760px) { .state.wide li { grid-template-columns: minmax(0, 1fr); } }
+/* 스킬 여덟은 두 줄로(이름 위 · 줄 아래), 보드 그림은 화면 너비로, archi-board 그림 셋은 세 칸 */
+.skills.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(56px, 6vw, 80px) calc(var(--gutter) * 3); }
+.skills.two .skill { display: block; }
+.skills.two .skill .kv { margin-top: 16px; }
+.way-board.ke { margin-bottom: clamp(56px, 6vw, 80px); }
+.shots { margin-top: clamp(48px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px var(--gutter); align-items: start; }
+.shots figcaption { margin-top: 12px; color: var(--muted); font-size: var(--t-s); text-wrap: pretty; }
+.shots figcaption b { color: var(--ink); font-weight: 600; margin-right: 8px; }
+@media (max-width: 1080px) { .skills.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .shots { grid-template-columns: minmax(0, 1fr); } }
+.shots .plate img { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.way figure.panel .plate img { filter: none; }
+.state.wide span { font-size: var(--t-b); }
+/* 지도 절: 같이 지키는 것은 글 아래 왼쪽에, 지도는 오른쪽에서 두 줄을 차지한다(한 열만 길어지지 않게) */
+.way.has-side > .fig { grid-row: 1 / span 2; }
+.way > .side { grid-column: 1 / span 5; grid-row: 2; margin-top: 24px; }
+@media (max-width: 1080px) { .way.has-side > .fig, .way > .side { grid-column: 1 / -1; grid-row: auto; } .way > .side { margin-top: 0; } }
+/* 글 안의 링크도 누르는 곳은 44px(줄 높이는 그대로, 위아래로 닿는 곳만 넓힌다) */
+.way .state a, .way-board figcaption a { padding-block: 14px; }

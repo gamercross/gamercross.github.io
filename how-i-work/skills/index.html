@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내가 만든 스킬 · 일하는 법 · 이재엽 (gamercross)</title>
+<meta name="description" content="이재엽(gamercross)이 만든 Claude 스킬 아홉의 기준. knowledge-engine 여덟과 archi-board가 무엇을 하고, 언제 쓰고, 무엇을 지키는지 적었습니다.">
+<link rel="canonical" href="https://gamercross.github.io/how-i-work/skills/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/skills/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/skills/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/how-i-work/skills/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="내가 만든 스킬 · 이재엽 (gamercross)">
+<meta property="og:description" content="일을 받아 끝내는 차례를 Claude 스킬 아홉으로 만들었습니다. 스킬마다 무엇을 하고, 언제 쓰고, 무엇을 지키는지 적었습니다.">
+<meta property="og:url" content="https://gamercross.github.io/how-i-work/skills/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-skills.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내가 만든 스킬 쪽 첫 화면. 제목과 네 절의 목록">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="how">
+<a class="skip" href="#map">지도로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/#about" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/how-i-work/skills/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-skills">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-skills">내가 만든 스킬</h1>
+      <p class="what">일을 받아 끝내는 차례를 Claude 스킬 아홉으로 만들었습니다. 스킬은 안만 내고, 정하는 것은 제가 합니다.</p>
+      <p class="note">기준은 공개 저장소의 스킬 문서에서 뜻 그대로 옮겼습니다.</p>
+      <div class="acts"><a class="btn" href="#map">지도부터 보기</a><a class="go" href="/how-i-work/">일하는 법으로</a></div>
+    </div>
+    <nav class="toc cue" aria-label="네 절">
+      <a href="#map"><b>일이 오는 길과 스킬</b><span>지도</span></a>
+      <a href="#common"><b>여덟이 같이 지키는 것</b><span>여섯 줄</span></a>
+      <a href="#engine"><b><span lang="en">knowledge-engine</span></b><span>스킬 여덟</span></a>
+      <a href="#board"><b><span lang="en">archi-board</span></b><span>보드 한 장</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap ways sec">
+
+<section class="way has-side" id="map" aria-labelledby="h-map">
+  <div class="words" data-reveal>
+    <h2 id="h-map">일이 오는 길과 스킬</h2>
+    <p class="doc"><span lang="en">knowledge-engine</span> · 스킬 여덟 벌</p>
+    <p>제 기록(생각 · 작업 · 일정)을 정보에서 지식으로 올리는 스킬 묶음입니다. 일 하나가 들어와 끝날 때까지 다섯 단계를 지나고, 단계마다 맡는 스킬이 정해져 있습니다.</p>
+    <ul class="rules">
+      <li>받기에는 스킬이 없습니다. 말 · 메일 · 공지를 그대로 받습니다.</li>
+      <li>적기는 <span lang="en">wants</span>, 나누기는 <span lang="en">first-things</span>, 보내기는 <span lang="en">confirm</span>이 맡습니다.</li>
+      <li>정리는 넷이 나눠 맡습니다: <span lang="en">digest · check-in · card · map</span>.</li>
+      <li>이 길을 날마다 · 주마다 돌리는 것이 <span lang="en">routine</span>이고, 박자의 끝은 늘 <span lang="en">confirm</span>입니다.</li>
+    </ul>
+    <blockquote><p>내가 만든 스킬들이잖아 그 스킬들을 정리하고 내가 어떻게 사용하는지 온톨로지는 그리고 내 엔진들은 어떻게 이용하는지 까지 깃허브에 공개해줘</p><footer>이재엽</footer></blockquote>
+    <div class="acts"><a class="go" href="https://github.com/gamercross/knowledge-engine" rel="noopener"><span>저장소에서 <span lang="en">knowledge-engine</span> 보기</span></a><a class="go" href="/how-i-work/ontology-kms/#flow">일이 오는 길 자세히</a></div>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>단계마다 맡는 스킬</h3>
+      <svg class="fig-svg skmap" viewBox="0 0 400 440" role="img" aria-labelledby="sk-map-t sk-map-d">
+  <title id="sk-map-t">일이 오는 길과 스킬 지도</title>
+  <desc id="sk-map-d">위에서 아래로 다섯 단계. 받기에는 스킬이 없고 원문을 그대로 받는다. 적기에는 wants, 나누기에는 first-things, 보내기에는 confirm, 정리에는 digest · check-in · card · map 넷이 붙는다. 맨 아래 routine에서 나온 선이 오른쪽을 따라 올라가 받기로 돌아온다. 박자마다 이 길을 다시 돈다는 뜻이다.</desc>
+  <defs><marker id="sk-map-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
+  <rect class="box-a" x="0" y="0" width="360" height="48"/><text class="lg on-a" x="16" y="31">받기</text><text class="sm on-a" x="344" y="30" text-anchor="end">원문 그대로 · 스킬 없음</text>
+  <rect class="box" x="0" y="68" width="112" height="48"/><text class="lg" x="16" y="99">적기</text>
+  <rect class="box" x="140" y="68" width="220" height="48"/><text class="md" x="156" y="98">wants</text><text class="sm" x="344" y="98" text-anchor="end">말 → 요구사항</text>
+  <rect class="box" x="0" y="136" width="112" height="48"/><text class="lg" x="16" y="167">나누기</text>
+  <rect class="box" x="140" y="136" width="220" height="48"/><text class="md" x="156" y="166">first-things</text><text class="sm" x="344" y="166" text-anchor="end">무엇을 먼저</text>
+  <rect class="box" x="0" y="204" width="112" height="48"/><text class="lg" x="16" y="235">보내기</text>
+  <rect class="box" x="140" y="204" width="220" height="48"/><text class="md" x="156" y="234">confirm</text><text class="sm" x="344" y="234" text-anchor="end">최종 확인</text>
+  <rect class="box" x="0" y="272" width="112" height="100"/><text class="lg" x="16" y="329">정리</text>
+  <rect class="box" x="140" y="272" width="106" height="46"/><text class="md" x="156" y="301">digest</text>
+  <rect class="box" x="254" y="272" width="106" height="46"/><text class="md" x="270" y="301">check-in</text>
+  <rect class="box" x="140" y="326" width="106" height="46"/><text class="md" x="156" y="355">card</text>
+  <rect class="box" x="254" y="326" width="106" height="46"/><text class="md" x="270" y="355">map</text>
+  <rect class="box" x="0" y="392" width="360" height="48"/><text class="md" x="16" y="422">routine</text><text class="sm" x="344" y="422" text-anchor="end">박자마다 이 길을 다시 돈다</text>
+  <path class="ln" d="M32 48v16" marker-end="url(#sk-map-ar)"/>
+  <path class="ln" d="M32 116v16" marker-end="url(#sk-map-ar)"/>
+  <path class="ln" d="M32 184v16" marker-end="url(#sk-map-ar)"/>
+  <path class="ln" d="M32 252v16" marker-end="url(#sk-map-ar)"/>
+  <path class="ln" d="M112 92h28M112 160h28M112 228h28M112 322h28"/>
+  <path class="ln" d="M360 416h24V24h-20" marker-end="url(#sk-map-ar)"/>
+</svg>
+      <p class="floor"><span lang="en">archi-board</span>는 이 길 밖에 있습니다. 그림이 필요할 때 부릅니다</p>
+    </div>
+  </div>
+  <div class="panel side" id="common" data-reveal>
+    <h3>여덟이 같이 지키는 것</h3>
+    <ul class="state">
+      <li><b>설정 먼저</b><span>설정 파일 하나로 제 자료 폴더를 읽습니다. 설정에 없는 칸은 지어내지 않고 '설정에 없음'이라고 말합니다</span></li>
+      <li><b>안만 낸다</b><span>스킬은 '예면 넣을 것'을 내고, 정하는 곳은 확정 장 한 곳입니다</span></li>
+      <li><b>사람의 말</b><span>해석 · 까닭 · 원칙은 사람이 씁니다. 스킬은 빈칸과 질문만 줍니다</span></li>
+      <li><b>짐작 없음</b><span>짐작은 적지 않습니다. 모르는 것은 '확인 필요'로 둡니다</span></li>
+      <li><b>점수 없음</b><span>점수 · 진척률을 매기지 않습니다</span></li>
+      <li><b>자료는 밖에</b><span>제 자료는 저장소에 넣지 않습니다. 저장소의 예시는 지어낸 것뿐입니다</span></li>
+    </ul>
+  </div>
+</section>
+
+</div>
+
+<section class="sec" id="engine" aria-labelledby="h-engine">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-engine"><span lang="en">knowledge-engine</span> 스킬 여덟</h2>
+      <p>길의 차례대로 놓았습니다. 스킬마다 무엇 · 언제 · 기준 · 닿는 곳을 적고, 끝에 저장소의 그 문서를 붙였습니다.</p>
+    </div>
+    <figure class="way-board ke" data-reveal>
+      <div class="plate"><img src="/assets/img/ke-board-1600.webp" srcset="/assets/img/ke-board-960.webp 960w, /assets/img/ke-board-1600.webp 1600w" sizes="(max-width: 1440px) 94vw, 1360px" width="1600" height="712" loading="lazy" decoding="async" alt="knowledge-engine 구조 보드의 앞면. 누가 쓰나, 하는 일, 프로그램이 하는 일, 프로그램, 남는 것 다섯 층. 하는 일 층에는 기록이 쌓인다에서 확정 장 한 장까지 여섯 칸이 놓이고, 그 아래에 first-things · wants · routine · digest · check-in · card · map · confirm이 선으로 이어진다"></div>
+      <figcaption><b>구조 보드</b>여덟이 기록을 큰 지식으로 올리는 차례입니다. 이 그림도 <span lang="en">archi-board</span>로 그렸습니다 · <a href="https://github.com/gamercross/knowledge-engine/tree/main/docs/board" rel="noopener">보드 파일 보기</a></figcaption>
+    </figure>
+    <div class="skills two">
+
+      <article class="skill" id="wants" aria-labelledby="s-wants" data-reveal>
+        <div class="name">
+          <h3 id="s-wants" lang="en">wants</h3>
+          <p>말 → 요구사항</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>섞여 나온 말을 한 줄씩 쪼개 원함 · 정함 · 물음 · 있음으로 가르고, 원함마다 요구사항 카드를 만듭니다.</dd></div>
+          <div><dt>언제</dt><dd>생각 · 원하는 것 · 정한 것 · 물음이 한꺼번에 나왔을 때. “요구사항 정리해줘”, “내 생각 정리해줘”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>원문은 고치지 않습니다. 오타 · 띄어쓰기도 그대로 두고, 이해한 것은 따로 적습니다.</li>
+            <li>왜 · 목표 · 이름은 제 말로만 씁니다. 마감을 모르면 '확인 필요'로 두고 날짜를 지어내지 않습니다.</li>
+            <li>되물음은 한 번에 하나만 합니다.</li>
+            <li>만든 카드는 정보까지입니다. 우선순위는 정하지 않습니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>적기. 섞인 말을 가르고 장부에 넣을 줄을 냅니다. 카드는 <span lang="en">first-things</span>로 넘깁니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/wants/SKILL.md" rel="noopener" lang="en">skills/wants/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="first-things" aria-labelledby="s-first" data-reveal>
+        <div class="name">
+          <h3 id="s-first" lang="en">first-things</h3>
+          <p>무엇을 먼저</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>요구사항 카드를 급함 × 중요함 네 칸과 사다리에 놓고, 순위표 · 마감 목록 · 캘린더에 넣을 안을 냅니다.</dd></div>
+          <div><dt>언제</dt><dd>새 일을 순위에 넣을 때, 아침 루틴. “뭐부터 해야 해?”, “캘린더에 잡아줘”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>급한 일은 7일 안에 마감이 있거나 오늘 시각이 정해진 일입니다.</li>
+            <li>돈 · 서류 · 신청처럼 놓치면 되돌릴 수 없는 일은 순위표에 없어도 중요합니다.</li>
+            <li>하루에 꼭 할 일은 1 ~ 3개, 넓히기는 동시에 둘까지.</li>
+            <li>캘린더 · 마감 · 순위표에 넣는 것은 '예' 뒤에만 합니다. 넣은 뒤 다시 읽어 확인합니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>나누기. <a href="/how-i-work/#four">네 칸</a>과 사다리로 일의 자리를 정합니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/first-things/SKILL.md" rel="noopener" lang="en">skills/first-things/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="confirm" aria-labelledby="s-confirm" data-reveal>
+        <div class="name">
+          <h3 id="s-confirm" lang="en">confirm</h3>
+          <p>최종 확인</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>모든 스킬이 낸 '예면 넣을 것'을 확정 장 한 장에 모읍니다. 저는 줄마다 <span lang="en">Go</span> · 고침 · <span lang="en">Hold</span> · 그만 · ? 가운데 하나를 고릅니다.</dd></div>
+          <div><dt>언제</dt><dd>박자 끝마다. “확정하자”, “오늘 정할 것”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>정하는 것은 사람만 합니다. 스킬은 모으고, 묻고, 확정된 것만 보냅니다.</li>
+            <li>같은 것을 두 곳에서 묻지 않습니다.</li>
+            <li>확정 안 된 안은 다른 스킬의 근거로 쓰지 않습니다.</li>
+            <li>답이 없는 줄은 고르지 않은 채로 둡니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>보내기. 맡을 이(나 · AI 일꾼 · 남)를 정하는 자리입니다. 확정된 줄만 제자리에 넣습니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/confirm/SKILL.md" rel="noopener" lang="en">skills/confirm/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="digest" aria-labelledby="s-digest" data-reveal>
+        <div class="name">
+          <h3 id="s-digest" lang="en">digest</h3>
+          <p>기록 → 정리 한 장</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>한 기간의 작업 · 생각 · 일정 기록을 서로 맞춰 보고 정리 한 장으로 만듭니다.</dd></div>
+          <div><dt>언제</dt><dd>한 주 · 한 기간을 정리할 때. “이번 주 정리해줘”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>출처가 있고 서로 맞는 것만 '확인됨'입니다. 안 맞으면 '어긋남'으로 두 쪽을 다 적고, 출처가 없으면 '확인 필요'.</li>
+            <li>제 생각은 제 말 그대로만 적습니다. 짐작한 생각 · 기분 · 까닭은 넣지 않습니다.</li>
+            <li>숫자는 센 것만 적습니다.</li>
+            <li>어긋남을 고치는 일은 이 스킬이 하지 않습니다. '예' 뒤에 따로 합니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>정리. 끝난 일을 정리 한 장으로 남깁니다. 지식 후보는 <span lang="en">card</span>로, 줄기 신호는 <span lang="en">check-in</span>으로 넘깁니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/digest/SKILL.md" rel="noopener" lang="en">skills/digest/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="check-in" aria-labelledby="s-checkin" data-reveal>
+        <div class="name">
+          <h3 id="s-checkin" lang="en">check-in</h3>
+          <p>기대정렬 체크인</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>줄기(프로젝트 · 목표) 하나를 일곱 질문으로 적습니다: 뭘 하고 있지 · 왜 하지 · 언제까지 · 어떤 목표 · 어떤 전략 · 구체적으로 뭘 · 어떤 상태. 다시 볼 때는 지난 답과 견줘 기대와 달랐던 것을 찾습니다.</dd></div>
+          <div><dt>언제</dt><dd>프로젝트 · 목표 하나를 점검할 때. “체크인”, “이 프로젝트 점검해줘”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>점수 · 진척률 · 완성도를 매기지 않습니다. 기대와 실제를 맞대 봅니다.</li>
+            <li>한 번에 줄기 하나만 봅니다.</li>
+            <li>왜 · 목표 · 까닭은 제 말로 씁니다. 자료로 만든 초안에는 '초안'이라고 표시합니다.</li>
+            <li>넷 중 하나로 닫습니다: <span lang="en">Go · Hold · Recycle</span> · 그만.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>정리. 줄기를 돌아봅니다. 판정이 순위표를 바꾸면 <span lang="en">first-things</span>로 넘겨 '예' 뒤에 넣습니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/check-in/SKILL.md" rel="noopener" lang="en">skills/check-in/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="card" aria-labelledby="s-card" data-reveal>
+        <div class="name">
+          <h3 id="s-card" lang="en">card</h3>
+          <p>지식 카드</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>지식 후보 두세 줄에 관찰 · 출처 · 연결만 채운 빈 카드를 줍니다. 해석과 행동은 제가 쓰고, 1주 → 2주 → 4주 → 8주 간격으로 다시 꺼내 봅니다.</dd></div>
+          <div><dt>언제</dt><dd>정리 시간, 되살려 보기. “지식 카드 쓰자”, “복습하자”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>해석 · 행동은 대신 쓰지 않습니다. '써 줘'라고 해도 질문으로 돕습니다.</li>
+            <li>한 장에 한 생각. 한 번에 두세 줄만 고릅니다.</li>
+            <li>되살려 볼 때는 제목과 해석을 가리고 먼저 묻습니다. 힌트를 주지 않습니다.</li>
+            <li>카드 수를 목표로 삼지 않습니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>정리. 배운 것을 제 말로 다듬습니다. 카드가 쌓인 주제는 <span lang="en">map</span>이 묶습니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/card/SKILL.md" rel="noopener" lang="en">skills/card/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="map-skill" aria-labelledby="s-map" data-reveal>
+        <div class="name">
+          <h3 id="s-map" lang="en">map</h3>
+          <p>지식 지도</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>쌓인 카드 · 원칙 · 판정을 주제마다 한 장으로, 한 해를 한 권으로 묶습니다.</dd></div>
+          <div><dt>언제</dt><dd>주제를 묶을 때, 한 해를 마칠 때. “주제 한 장 만들어줘”, “올해 알게 된 것”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>이미 있는 지식만 묶습니다. 새 지식을 지어내지 않습니다.</li>
+            <li>빈 곳은 '아직 모르는 것'으로 남깁니다. 감추지 않습니다.</li>
+            <li>원문까지 거슬러 갈 수 있게 계보를 붙입니다.</li>
+            <li>주제의 한 줄과 한 권의 머리말은 제가 씁니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>정리. 지식을 큰 지식으로 묶는 마지막 차례입니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/map/SKILL.md" rel="noopener" lang="en">skills/map/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="routine" aria-labelledby="s-routine" data-reveal>
+        <div class="name">
+          <h3 id="s-routine" lang="en">routine</h3>
+          <p>박자</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>아침 · 저녁 · 주 · 달 · 분기 · 해의 박자에 맞춰 다른 스킬을 차례대로 부릅니다. 박자 끝은 늘 <span lang="en">confirm</span>입니다.</dd></div>
+          <div><dt>언제</dt><dd>“아침 루틴”, “주간 정리”, “이번 달 점검”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>새 판단을 하지 않습니다. 판단은 다른 스킬의 몫입니다.</li>
+            <li>빠진 날은 몰아서 채우지 않습니다. 건너뛰고 오늘부터 합니다.</li>
+            <li>그사이 지나간 돈 · 서류 · 신청 마감은 끝났는지 먼저 묻습니다. 짐작하지 않습니다.</li>
+            <li>점수 · 진척률 · 연속 기록을 매기지 않습니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>길 전체. 다섯 단계를 박자마다 다시 돌립니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/routine/SKILL.md" rel="noopener" lang="en">skills/routine/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="board" aria-labelledby="h-board">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-board">보드 한 장을 그리는 스킬</h2>
+      <p>코드와 문서를 읽어 구조를 그림 한 장으로 놓습니다. 위의 여덟과 따로, 혼자 만들어 공개했습니다.</p>
+    </div>
+    <div class="skills">
+      <article class="skill" aria-labelledby="s-board" data-reveal>
+        <div class="name">
+          <h3 id="s-board" lang="en">archi-board</h3>
+          <p>코드 → 보드 한 장</p>
+          <div class="acts"><a class="btn" href="/work/archi-board/">archi-board 자세히</a><a class="go" href="https://gamercross.github.io/archi-board/">예시 보드 열기</a></div>
+        </div>
+        <dl class="kv cue">
+          <div><dt>무엇</dt><dd>프로젝트의 코드와 문서를 읽어 무한 보드 한 장을 그립니다. 앞면은 처음 보는 사람이, 뒷면은 만드는 사람이 봅니다.</dd></div>
+          <div><dt>언제</dt><dd>“아키텍처 보드 만들어줘”, “구조를 한 장으로 그려줘”, “보드 업데이트해줘”</dd></div>
+          <div><dt>기준</dt><dd><ul class="rules">
+            <li>앞면부터 만듭니다. 쉬운 말로, 한 장에 상자 25개 안쪽, 코드 이름 없이.</li>
+            <li>코드에서 확인되는 것만 씁니다. 모르는 칸은 비워 둡니다.</li>
+            <li>판단해서 매긴 값에는 기준을 먼저 쓰고, 값마다 근거를 답니다.</li>
+            <li>키 · 토큰 · 비밀번호 · 서버 주소 · 사람 이름은 보드에 쓰지 않습니다.</li>
+          </ul></dd></div>
+          <div><dt>닿는 곳</dt><dd>길 밖. 가른 말의 상관관계나 일정 × 작업을 그림으로 볼 때, 그리고 시스템을 기획할 때 부릅니다.</dd></div>
+          <div><dt>저장소</dt><dd><a href="https://github.com/gamercross/archi-board/blob/main/skills/archi-board/SKILL.md" rel="noopener" lang="en">skills/archi-board/SKILL.md</a></dd></div>
+        </dl>
+      </article>
+    </div>
+    <div class="shots">
+      <figure data-reveal>
+        <div class="clip" data-clip><video muted loop playsinline preload="none" loading="lazy" poster="/assets/img/archi-clip.webp" width="800" height="450" aria-label="archi-board 예시 보드를 아래로 내려가다 확대하는 화면 녹화. 소리 없이 되풀이된다."><source src="/assets/img/archi-clip.mp4" type="video/mp4"></video><button class="pp" type="button" aria-label="영상 멈추기"><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg></button></div>
+        <figcaption><b>앞면</b>처음 보는 사람이 보는 한 장. 소리는 없습니다</figcaption>
+      </figure>
+      <figure data-reveal>
+        <div class="plate"><img src="/assets/img/archi-memo-960.webp" srcset="/assets/img/archi-memo-960.webp 960w, /assets/img/archi-memo-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 30vw" width="1600" height="1000" loading="lazy" decoding="async" alt="작은 메모 앱을 읽어 그린 예시 보드. 누가 쓰나, 받는 도움, 하는 일, 프로그램, 남는 것이 층으로 놓여 있다."></div>
+        <figcaption><b>쉬운 말</b>코드 이름 없이 층으로 나눈 예시 보드</figcaption>
+      </figure>
+      <figure data-reveal>
+        <div class="plate"><img src="/assets/img/archi-back-960.webp" srcset="/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 30vw" width="1600" height="1000" loading="lazy" decoding="async" alt="archi-board 예시 보드의 뒷면. 객체 지도와 순서도가 여러 창으로 이어져 있다."></div>
+        <figcaption><b>뒷면</b>만드는 사람이 보는 객체 지도와 순서도</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-after">
+  <div class="wrap">
+    <div class="contact" data-reveal>
+      <div class="l">
+        <h2 id="h-after">이어서 볼 곳</h2>
+        <nav class="big-links" aria-label="이어서 볼 곳">
+          <a href="https://github.com/gamercross/knowledge-engine" rel="noopener" lang="en">knowledge-engine <span lang="ko">스킬 여덟의 문서 · 예시 · 설치하는 법</span></a>
+          <a href="/work/archi-board/" lang="en">archi-board <span lang="ko">보드 한 장으로 그린 것들</span></a>
+          <a href="/how-i-work/ontology-kms/">온톨로지와 KMS <span>이 스킬들이 쓰는 낱말 약속</span></a>
+          <a href="/how-i-work/">일하는 법 <span>목표 사다리 · 네 칸 · 도구 지도</span></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/leejaeyeub/" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/jaeyeob98/" rel="me noopener">Instagram @jaeyeob98</a><a href="https://x.com/gamercross98" rel="me noopener">X @gamercross98</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

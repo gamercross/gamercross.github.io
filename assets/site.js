@@ -5,8 +5,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 영어판(<html lang="en">)이 쓰는 글. 한국어 쪽은 그대로, 영어 쪽만 이 낱말을 쓴다.
 const EN = document.documentElement.lang === 'en';
 const L = EN
-  ? { menu: 'Menu', close: 'Close', all: 'All', n: (name, n) => `${name}, ${n}`, allN: n => `All ${n} works`, kindN: (k, n) => `${k}: ${n}`, yt: t => `${t}, watch on YouTube`, zoom: t => `${t}, view larger`, open: name => `Open ${name}`, work: t => `${t} project page`, play: 'Play video', pause: 'Pause video', swap: ['a dream', 'a star'], metaCut: /^Gyeongsang LoL Cup #1 · / }
-  : { menu: '메뉴', close: '닫기', all: '전체', n: (name, n) => `${name} ${n}개`, allN: n => `작품 ${n}개 모두`, kindN: (k, n) => `${k} ${n}개`, yt: t => `${t}, 유튜브에서 보기`, zoom: t => `${t}, 크게 보기`, open: name => `${name} 열기`, work: t => `${t} 작품 쪽`, play: '영상 재생', pause: '영상 멈추기', swap: ['하나의 꿈이', '하나의 별이'], metaCut: /^경상롤드컵 제1회 · / };
+  ? { menu: 'Menu', close: 'Close', all: 'All', n: (name, n) => `${name}, ${n}`, allN: n => `All ${n} works`, kindN: (k, n) => `${k}: ${n}`, yt: t => `${t}, watch on YouTube`, zoom: t => `${t}, view larger`, open: name => `Open ${name}`, work: t => `${t} project page`, play: 'Play video', pause: 'Pause video', swap: ['a dream', 'a star'], metaCut: /^Gyeongsang LoL Cup #1 · /, value: 'Why it matters', basis: 'Standard' }
+  : { menu: '메뉴', close: '닫기', all: '전체', n: (name, n) => `${name} ${n}개`, allN: n => `작품 ${n}개 모두`, kindN: (k, n) => `${k} ${n}개`, yt: t => `${t}, 유튜브에서 보기`, zoom: t => `${t}, 크게 보기`, open: name => `${name} 열기`, work: t => `${t} 작품 쪽`, play: '영상 재생', pause: '영상 멈추기', swap: ['하나의 꿈이', '하나의 별이'], metaCut: /^경상롤드컵 제1회 · /, value: '가치', basis: '기준' };
 
 // 한국어 ↔ English: 지금 쪽의 다른 말 판으로 간다. /x/ ↔ /en/x/, 로드맵은 /career-roadmap/x/ ↔ /career-roadmap/en/x/
 // (header의 <a data-lang-link>. 로드맵도 같은 header를 쓰면 이 규칙을 그대로 따른다)
@@ -74,7 +74,12 @@ const award = {
     if (hasPic(w)) { pa.append(pic(w)); li.append(pa); }
     h.append(a); li.append(h);
     if (w.line) li.append(el('p', 'line', w.line));
-    if (w.value) li.append(el('p', 'value', w.value));
+    // 디자인 쪽: 기준이 적힌 작품은 가치 · 기준을 진행표 두 줄로(작품 쪽 "한눈에"와 같은 꼴). 기준이 없으면 가치 한 줄 그대로
+    if (scope === 'design' && w.basis) {
+      const dl = el('dl', 'kv cue crit');
+      [[L.value, w.value], [L.basis, w.basis]].forEach(([k, t]) => { if (!t) return; const d = el('div'); d.append(el('dt', null, k), el('dd', null, t)); dl.append(d); });
+      li.append(dl);
+    } else if (w.value) li.append(el('p', 'value', w.value));
     // 메타는 한 줄: 해 · 맡은 일만. 어디로 가는지는 링크 이름(화면 읽기 도구)에 둔다
     if (w.kind === 'video' && !w.href) a.setAttribute('aria-label', L.yt(w.title));
     if (w.kind === 'graphic') a.setAttribute('aria-label', L.zoom(w.title));

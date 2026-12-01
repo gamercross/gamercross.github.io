@@ -3,6 +3,7 @@
 // design: false면 디자인 쪽 격자에서 뺀다(그 쪽 첫 그림과 같을 때). 상은 아래 AWARDS에서 work로 이어 작품 칸에 한 줄 더 적는다.
 // kind: dev(개발) · graphic(그래픽) · video(영상). 그림 길은 사이트 뿌리(/)에서 본 길.
 // value: 그 작품의 가치 한 줄(첫 장 · 디자인 쪽 카드에 line 아래로). 영상에 href가 있으면 유튜브 대신 그 작품 쪽으로 간다.
+// basis: 그 작품의 기준 한 줄. 디자인 쪽 카드에서만 가치 · 기준 두 줄(진행표 꼴)로 보인다. 원천(주인 말 · 기록)에 기준이 있는 작품에만 적고, 없으면 칸을 두지 않는다.
 // 영상 제목은 해만 적고 회차는 적지 않는다(2026-11-26 주인 고름). 그래픽은 모두 경상롤드컵 제1회(2022).
 window.WORKS = [
   { id: 'archi', kind: 'dev', home: true, title: 'archi-board', line: '코드와 문서를 읽어 아키텍처 보드 한 장을 그리는 Claude Code 스킬', value: '내 시스템의 기획을 그림 한 장으로 정리할 수 있게 됐습니다', meta: '혼자 · 공개 스킬 (MIT) · 엔진 1.6', href: '/work/archi-board/', img: '/assets/img/archi-back-960.webp', srcset: '/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w', w: 1600, h: 1000, alt: 'archi-board 예시 보드의 뒷면. 객체 지도와 순서도가 여러 창으로 이어져 있다' },
@@ -21,7 +22,7 @@ window.WORKS = [
   { id: 'v-2020', kind: 'video', home: false, title: '2020 경상롤드컵 오프닝 영상', yt: '6teR3wVCxOE', img: '/assets/img/v-2020.webp', w: 480, h: 270 },
   // 게임 채널 편집(2026.02 – 08): 작품 쪽이 있는 영상. 그림은 없다(친구 얼굴이 나오는 썸네일은 쓰지 않는다).
   // links: 작품 쪽 "직접 열어 보기"가 이 한 곳에서 그린다. 빈 주소는 화면에 내보내지 않는다(인스타그램 주소는 아직 없음).
-  { id: 'v-koreaming', kind: 'video', home: true, title: '게임 채널 코리밍 편집', line: '친구의 게임 영상을 받아 편집하고 유튜브 · 인스타그램 두 채널을 운영', value: '내 편집과 기획이 실제 시청자에게 통하는지 6개월 동안 재 봤습니다', meta: '편집 · 채널 운영 · 2026.02 – 08', href: '/work/koreaming/', links: [{ name: '유튜브 채널', label: '코리밍 · youtube.com/@koreaming', url: 'https://www.youtube.com/@koreaming' }, { name: '인스타그램', label: '코리밍', url: '' }] },
+  { id: 'v-koreaming', kind: 'video', home: true, title: '게임 채널 코리밍 편집', line: '친구의 게임 영상을 받아 편집하고 유튜브 · 인스타그램 두 채널을 운영', value: '내 편집과 기획이 실제 시청자에게 통하는지 6개월 동안 재 봤습니다', basis: '숏츠 전략을 세우고 조회수로 결과를 잰다 · 업로드 요일과 시간을 정해 지킨다', meta: '편집 · 채널 운영 · 2026.02 – 08', href: '/work/koreaming/', links: [{ name: '유튜브 채널', label: '코리밍 · youtube.com/@koreaming', url: 'https://www.youtube.com/@koreaming' }, { name: '인스타그램', label: '코리밍', url: '' }] },
   // 썸네일에 사람 얼굴이 또렷해 재생 표시 판으로 둔다
   { id: 'v-exam', kind: 'video', home: false, title: '수능응원 영상', yt: 'ze45Ppr12w0' },
   { id: 'v-grad', kind: 'video', home: false, title: '졸업영상', yt: 'Wp5Izk2OVQ8' },
