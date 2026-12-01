@@ -370,6 +370,10 @@ input, textarea { caret-color: var(--accent); }
 .toc b { font-size: var(--t-m); line-height: 1.35; font-weight: 600; }
 .toc a > span { color: var(--faint); font-size: var(--t-s); text-align: right; }
 .toc a:hover b { text-decoration: underline; }
+/* 목차의 딸린 줄: 바로 위 틀을 자세히 푼 쪽으로 간다. 이 쪽 밖으로 나가는 줄이라 한 칸 들여 쓰고 밑줄을 둔다 */
+.toc a.sub { min-height: 44px; padding: 0 0 12px var(--gutter); }
+.toc a.sub b { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.toc a.sub:hover b { text-decoration-color: var(--ink); }
 /* 네 칸: 칸 자체가 그림이라 면을 둔다 */
 table.grid4 { border-collapse: separate; border-spacing: 4px; margin: -4px; width: calc(100% + 8px); }
 table.grid4 th, table.grid4 td { text-align: left; vertical-align: top; padding: 16px; font-weight: 400; }
