@@ -152,10 +152,10 @@ const award = {
   });
 })();
 
-// 첫 장 "수상": 교내상 · 대외수상 두 목록 (<ul data-awards="in|out">). 줄마다 날짜 · 등위 · 대회 · 주최 · 쓴 작품
+// 첫 장 "수상": 교내상 · 대외수상 두 목록 (<ul data-awards="in|out">), 이른 날짜부터. 줄마다 날짜 · 등위 · 대회 · 주최 · 쓴 작품
 (() => {
   document.querySelectorAll('[data-awards]').forEach(ul => {
-    const items = (window.AWARDS || []).filter(a => a.scope === ul.dataset.awards).sort((x, y) => y.date.localeCompare(x.date));
+    const items = (window.AWARDS || []).filter(a => a.scope === ul.dataset.awards).sort((x, y) => x.date.localeCompare(y.date));
     if (!items.length) { const g = ul.closest('.aw-group'); if (g) g.hidden = true; return; }
     ul.replaceChildren(...items.map(a => {
       const w = (window.WORKS || []).find(x => x.id === a.work);
@@ -167,7 +167,7 @@ const award = {
       d.append(b, s);
       const m = document.createElement('p'); m.className = 'm'; m.append(`${a.host} · `);
       if (w && w.href) { const l = document.createElement('a'); l.href = w.href; l.textContent = w.title; l.setAttribute('aria-label', L.work(w.title)); m.append(l); }
-      else m.append(w ? w.title : '');
+      else m.append(w ? w.title : (a.title || ''));
       li.append(t, d, m);
       return li;
     }));

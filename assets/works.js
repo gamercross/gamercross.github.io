@@ -29,10 +29,11 @@ window.WORKS = [
 window.KINDS = { dev: '개발', graphic: '그래픽', video: '영상' };
 
 // 수상 목록 — 한 줄이 상 하나. 첫 장의 "수상"과 작품 쪽(상태 칸 · 결과 머리)이 이 한 곳에서 그린다.
-// scope: in = 교내상(우송대학교가 연 대회) · out = 대외수상(다른 기관 · 지역 · 대학이 연 대회). work는 위 WORKS의 id.
+// scope: in = 교내상(우송대학교가 연 대회) · out = 대외수상(다른 기관 · 지역 · 대학이 연 대회). work는 위 WORKS의 id(작품 쪽이 없는 프로젝트는 title로 이름만 적는다).
 // 결과가 나오지 않은 대회는 넣지 않는다. 상장 그림은 싣지 않는다(개인 정보가 있을 수 있음).
 window.AWARDS = [
   { scope: 'in', rank: '1위', name: '2026 비교과 연계 창의융합 협력학습 경진대회', host: '우송대학교', date: '2026-11-06', work: 'dotci' },
+  { scope: 'in', rank: '2위', name: '2026년도 제2회 AI·SW 창업아이디어 경진대회', host: '우송대학교', date: '2026-11-27', work: 'pelova', title: 'PELOVA' },
   { scope: 'out', rank: '본선 우수상(한남대 HUSS 사업단장상)', name: '2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회', host: '한남대학교 HUSS 사업단', date: '2026-11-12', work: 'floe' },
 ];
 window.AWARD_SCOPES = { in: '교내상', out: '대외수상' };
