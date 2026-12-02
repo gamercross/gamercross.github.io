@@ -120,7 +120,7 @@
     <ul class="state rule">
       <li><b>Reads the config first</b><span>One config file says where the data folder is. If a field is not in the config, the skill says “not in config” and makes nothing up</span></li>
       <li><b>Proposes, and a person decides</b><span>A skill only proposes what would go in on a yes. Deciding happens in one place, the confirmation sheet</span></li>
-      <li><b>Meaning and reasons are written by a person</b><span>Interpretation, reasons, and principles are a person’s words. The skill gives blanks and questions</span></li>
+      <li><b>AI drafts, a person judges</b><span>AI drafts the organized information and the meaning and action on each knowledge card. A person judges each draft: right, fix, or drop. A draft is not counted as knowledge until it is judged. Only cards meant for a talk or an explanation get one line in the person’s own words</span></li>
       <li><b>Writes down no guesses</b><span>What is unknown stays “needs checking”</span></li>
       <li><b>Gives no scores</b><span>No scores and no progress percentages. Only what is checked counts as information, and only what gets a yes becomes knowledge</span></li>
       <li><b>Keeps data out of the repo</b><span>The user’s own data never goes into the repository. Every example there is made up</span></li>
@@ -243,15 +243,16 @@
           <p>Knowledge card</p>
         </div>
         <dl class="kv cue">
-          <div><dt>What</dt><dd>For two or three knowledge candidates it hands me a blank card with only the observation, source, and links filled in. I write the meaning and the action, and recall the card at 1, 2, 4, and 8 weeks.</dd></div>
+          <div><dt>What</dt><dd>For two or three knowledge candidates it hands me a card with the observation, source, and links filled in and the meaning and action drafted. I judge it, and the card comes back at 1, 2, 4, and 8 weeks.</dd></div>
           <div><dt>When</dt><dd>During review time and recall. “Let’s write knowledge cards,” “Let’s review”</dd></div>
           <div><dt>Rules</dt><dd><ul class="rules">
-            <li>It never writes the meaning or the action for me. Even if I say “write it,” it helps with questions.</li>
+            <li>It writes the meaning and the action only as a draft. I judge it (right, fix, or drop), and a draft is not counted as knowledge until then.</li>
+            <li>Only cards meant for a talk or an explanation get one line in my own words.</li>
             <li>One idea per card, and only two or three lines per session.</li>
             <li>At recall it hides the title and the meaning and asks first. No hints.</li>
             <li>The number of cards is never a goal.</li>
           </ul></dd></div>
-          <div><dt>Touches</dt><dd>Settle. What I learned gets shaped in my own words. Topics with enough cards are bundled by map.</dd></div>
+          <div><dt>Touches</dt><dd>Settle. What I learned is judged, then kept as knowledge. Topics with enough cards are bundled by map.</dd></div>
           <div><dt>Repo</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/card/SKILL.md" rel="noopener">skills/card/SKILL.md (Korean)</a></dd></div>
         </dl>
       </article>
@@ -268,7 +269,7 @@
             <li>It bundles only knowledge that already exists. It invents none.</li>
             <li>Gaps stay as “not known yet.” They are not hidden.</li>
             <li>It attaches a lineage that leads back to the original record.</li>
-            <li>I write the one-line summary of a topic and the preface of a volume.</li>
+            <li>The one-line summary of a topic and the preface of a volume are drafted too, and I judge them.</li>
           </ul></dd></div>
           <div><dt>Touches</dt><dd>Settle. The last turn, where knowledge is bundled into larger knowledge.</dd></div>
           <div><dt>Repo</dt><dd><a href="https://github.com/gamercross/knowledge-engine/blob/main/skills/map/SKILL.md" rel="noopener">skills/map/SKILL.md (Korean)</a></dd></div>
