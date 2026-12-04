@@ -19,7 +19,8 @@ const L = EN
 
 // 수상: works.js의 AWARDS 한 곳에서 말을 만든다. 첫 장 작품 칸 · 수상 구역 · 작품 쪽이 같은 말을 쓴다
 const award = {
-  of: id => (window.AWARDS || []).find(a => a.work === id),
+  all: id => (window.AWARDS || []).filter(a => a.work === id),
+  of: (id, n = 0) => award.all(id)[n],
   day: d => d.replace(/-/g, '.'),
   head: a => `${AWARD_SCOPES[a.scope]} · ${a.rank}`,
   where: a => `${a.name}${EN ? ' ' : ''}(${a.host}, ${award.day(a.date)})`,
@@ -83,8 +84,7 @@ const award = {
     // 메타는 한 줄: 해 · 맡은 일만. 어디로 가는지는 링크 이름(화면 읽기 도구)에 둔다
     if (w.kind === 'video' && !w.href) a.setAttribute('aria-label', L.yt(w.title));
     if (w.kind === 'graphic') a.setAttribute('aria-label', L.zoom(w.title));
-    const aw = award.of(w.id);
-    if (aw) li.append(el('p', 'award', award.head(aw)));
+    award.all(w.id).forEach(aw => li.append(el('p', 'award', award.head(aw))));
     const metaText = w.kind === 'video' && !w.href ? '' : (w.meta || '').replace(L.metaCut, '');
     if (metaText) li.append(el('p', 'meta', metaText));
     list.append(li);
@@ -187,10 +187,10 @@ const award = {
   });
 })();
 
-// 작품 쪽: [data-award="dotci"]의 칸을 같은 말로 채운다. data-part = head | where | line, data-pre는 앞에 붙일 말
+// 작품 쪽: [data-award="dotci"]의 칸을 같은 말로 채운다. data-part = head | where | line, data-pre는 앞에 붙일 말, data-nth는 그 작품의 몇째 상인지(0부터, 없으면 첫 상)
 (() => {
   document.querySelectorAll('[data-award]').forEach(n => {
-    const a = award.of(n.dataset.award);
+    const a = award.of(n.dataset.award, +(n.dataset.nth || 0));
     if (a) n.textContent = (n.dataset.pre || '') + award[n.dataset.part || 'line'](a);
   });
 })();
