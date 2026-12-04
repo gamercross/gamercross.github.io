@@ -25,6 +25,7 @@ window.KINDS_EN = { dev: 'Development', graphic: 'Graphics', video: 'Video' };
 window.AWARDS_EN = {
   dotci: { rank: '1st place', name: '2026 Creative Convergence Collaborative Learning Competition', host: 'Woosong University' },
   pelova: { rank: '2nd place', name: '2nd Woosong University AI·SW Startup Idea Competition (2026)', host: 'Woosong University' },
+  'dotci-oss': { rank: '2nd place', name: 'Woosong University Open-Source AI·SW Competition (Fall 2026)', host: 'Woosong University' },
   floe: { rank: 'Excellence Award, finals (Hannam Univ. HUSS Director’s Award)', name: '2026 Daejeon Startup One Club AI Vibe Coding Idea Competition', host: 'Hannam University HUSS' },
 };
 window.AWARD_SCOPES_EN = { in: 'On-campus', out: 'External' };
@@ -36,5 +37,5 @@ WORKS.forEach(w => {
   Object.assign(w, e, { links });
 });
 Object.assign(KINDS, KINDS_EN);
-(window.AWARDS || []).forEach(a => Object.assign(a, AWARDS_EN[a.work]));
+(window.AWARDS || []).forEach(a => Object.assign(a, AWARDS_EN[a.id || a.work]));
 if (window.AWARD_SCOPES) Object.assign(AWARD_SCOPES, AWARD_SCOPES_EN);
