@@ -61,7 +61,7 @@
       <div class="acts"><a class="btn" href="https://gamercross.github.io/archi-board/">예시 보드 열기</a><a class="go" href="#proof">근거 보기</a></div>
     </div>
     <figure class="pic">
-      <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1080px) 94vw, 56vw" width="1400" height="874" fetchpriority="high" alt="archi-board 예시 보드의 앞면 전체. 목표 · 원칙 아래로 유저층 · 사용자 인터페이스 · 기능(BPMN) · 인프라 · 엔진 네 층에 상자가 놓이고 화살표로 이어진다"></div>
+      <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1080px) 94vw, 56vw" width="1400" height="874" fetchpriority="high" alt="archi-board 예시 보드의 앞면 '아키보드 한눈에 보기'. 지키는 것 아래로 누가 쓰나, 무엇을 보나, 어떤 차례로 만드나, 무엇이 받쳐 주나 다섯 띠에 상자 넷씩 놓이고 화살표로 이어진다"></div>
       <figcaption class="cap"><b>앞면</b>처음 보는 사람이 보는 쪽, 네 층이 한 장에.</figcaption>
     </figure>
   </div>
@@ -71,12 +71,12 @@
   <div class="wrap glance" data-reveal>
     <h2 id="h-glance">한눈에</h2>
     <dl class="kv cue">
-      <div><dt>무엇</dt><dd>엔진 · 보드 데이터 형식 · Claude Code 스킬을 혼자 만들어 공개. 프로젝트를 읽어 무한 보드 한 장을 그리고, 엔진은 1.2에서 1.6까지</dd></div>
-      <div><dt>언제</dt><dd>2026.10 – 11</dd></div>
-      <div><dt>내 몫</dt><dd>혼자. 엔진 · 스킬 · 예시 보드</dd></div>
+      <div><dt>무엇</dt><dd>엔진 · 보드 데이터 형식 · Claude Code 스킬 · Rust 도구 ab를 혼자 만들어 공개. 프로젝트를 읽어 무한 보드 한 장을 그리고, 엔진은 1.2에서 1.8까지</dd></div>
+      <div><dt>언제</dt><dd>2026.10 – 12</dd></div>
+      <div><dt>내 몫</dt><dd>혼자. 엔진 · 스킬 · 예시 보드 · Rust 도구</dd></div>
       <div><dt>가치</dt><dd>내 시스템의 기획을 그림으로 정리할 수 있게 됐다. 사용자가 쓰는 시스템을 기획하는 도구다</dd></div>
       <div><dt>기준</dt><dd>네 층이 한 장에서 이어진다 · 처음 보는 사람과 만드는 사람 둘 다 읽는다 · 엔진과 데이터를 나눈다</dd></div>
-      <div><dt>결과물</dt><dd>공개 스킬 (MIT) · 예시 보드 · 엔진 1.6</dd></div>
+      <div><dt>결과물</dt><dd>공개 스킬 (MIT) · 예시 보드(한국어 · English) · 엔진 1.8 · ab v0.3.0</dd></div>
       <div><dt>상태</dt><dd>공개함</dd></div>
     </dl>
     <div class="proof">
@@ -86,9 +86,25 @@
         <li><b>1</b> 장 <span>프로젝트 하나에 보드 한 장</span></li>
         <li><b>2</b> 면 <span>처음 보는 사람 · 만드는 사람</span></li>
         <li><b>4</b> 층 <span>사용자 · 화면 · 기능 · 인프라</span></li>
-        <li><b>1.6</b> 엔진 버전 <span>보드 데이터와 따로 올라감</span></li>
+        <li><b>1.8</b> 엔진 버전 <span>보드 데이터와 따로 올라감</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="recent" aria-labelledby="h-recent">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-recent">더한 것</h2>
+      <p>처음에는 네 층 보드 한 장을 그리는 엔진으로 시작했습니다. 그 뒤로 표준 다이어그램 열네 종류, 한국어 · 영어 전환과 네 귀퉁이 배치, 가벼운 공개 페이지, <span lang="en">Node</span> 없이 도는 <span lang="en">Rust</span> 명령 도구 <span lang="en">ab</span>를 차례로 더했습니다.</p>
+      <p class="note">숫자와 기능 이름은 공개 저장소의 PR과 릴리스 기록에서 옮겼습니다.</p>
+    </div>
+    <ol class="rows" role="list" aria-label="최근에 공개한 네 가지" data-reveal>
+      <li><span class="n">다이어그램</span><b><a href="https://github.com/gamercross/archi-board/pull/47" rel="noopener">표준 그림 열네 장</a></b><p>패키지 · 배치 · 커뮤니케이션을 더해 열네 종류를 엔진이 표준 표기로 그립니다. 손으로 넣던 사진 대신 엔진이 직접 그려 <span lang="en">index.html</span>이 3.7MB에서 2.1MB로 줄었고, 어두운 화면의 작은 글 대비를 2.63에서 4.60으로 올렸습니다</p></li>
+      <li><span class="n">엔진 1.8</span><b><a href="https://github.com/gamercross/archi-board/pull/48" rel="noopener">한국어 / English · 네 귀퉁이</a></b><p>위 띠와 칩 줄을 없애고 단추를 네 귀퉁이에 두었습니다. 늘 보이는 단추가 1440 너비에서 24개 → 7개, 390 너비에서 4개로 줄었고 44px 미만 단추는 0개입니다. <span lang="en">?lang=en</span>으로 영어를 열면 아키보드 1,704화면과 메모 앱 403화면에서 한글 0자 · 잘린 글 0곳입니다</p></li>
+      <li><span class="n">가볍게</span><b><a href="https://github.com/gamercross/archi-board/pull/49" rel="noopener">3초 안 공개 페이지</a></b><p>공개 첫 쪽에는 엔진과 첫 보드만 두고(압축 1,056KB → 219KB, 첫 화면 글꼴 568KB → 42KB), 사진 · 그리개 · 메모 앱 · 영어 글은 쓸 때 받습니다. 느린 폰 조건에서 보드가 눌리는 때가 6.8초에서 1.8초로 줄었고, 한 파일 사본(2,411KB)은 더 보기에서 내려받습니다</p></li>
+      <li><span class="n" lang="en">ab 0.3.0</span><b><a href="https://github.com/gamercross/archi-board/releases/tag/ab-v0.3.0" rel="noopener">Rust 도구 ab</a></b><p><span lang="en">hook · export · import · inline · unpack</span>을 의존성 없는 단일 실행 파일에 넣었습니다. <span lang="en">Node</span> 없이 옛 스크립트와 바이트까지 같은 파일을 만들고(훅 117ms → 9ms, 큰 보드 묶기 122.5ms → 16.2ms), 맥 · 리눅스 · 윈도우 다섯 벌을 <span lang="en">SHA256SUMS</span> 확인값과 함께 배포합니다</p></li>
+    </ol>
   </div>
 </section>
 
@@ -104,7 +120,7 @@
       <figcaption><b>예시</b>작은 메모 앱을 읽어 그린 보드입니다. 누가 쓰고 무엇이 남는지 한 장에.</figcaption>
     </figure>
     <figure class="s-7" data-reveal>
-      <div class="plate dark"><img src="/assets/img/archi-back-960.webp" srcset="/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 56vw" width="1600" height="1000" loading="lazy" decoding="async" alt="archi-board 예시 보드의 뒷면. 가운데 객체 지도에 유저층 · 사용자 인터페이스 · 기능 · 인프라 네 층의 부품 카드가 놓이고, 둘레에 순서도 · 상세 구조 · 방법론 창이 이어져 있다."></div>
+      <div class="plate dark"><img src="/assets/img/archi-back-960.webp" srcset="/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 56vw" width="1600" height="1000" loading="lazy" decoding="async" alt="archi-board 예시 보드의 뒷면. 가운데 객체 지도에 쓰는 사람 · 보는 화면 · 만드는 도구 부품 카드가 놓이고, 둘레에 데이터 흐름 · 시퀀스 · 요구 분석 창이 이어져 있다."></div>
       <figcaption><b>뒷면</b>만드는 사람이 보는 쪽입니다. 객체 지도 · 데이터 지도 · 순서도가 한 보드에 이어집니다.</figcaption>
     </figure>
     <figure class="s-5r" data-reveal>
@@ -118,10 +134,10 @@
   <div class="wrap bits" data-reveal>
     <h2 id="h-bits">가까이 본 보드</h2>
     <div class="row">
-      <figure><div><img src="/assets/img/a-goal.webp" width="290" height="110" loading="lazy" decoding="async" alt="보드의 목표 상자"></div><figcaption>목표 상자</figcaption></figure>
-      <figure><div><img src="/assets/img/a-ui.webp" width="580" height="200" loading="lazy" decoding="async" alt="보드의 사용자 인터페이스 층"></div><figcaption>화면 층</figcaption></figure>
-      <figure><div><img src="/assets/img/a-infra.webp" width="580" height="130" loading="lazy" decoding="async" alt="보드의 인프라 · 엔진 층"></div><figcaption>인프라 · 엔진 층</figcaption></figure>
-      <figure><div><img src="/assets/img/a-map.webp" width="176" height="118" loading="lazy" decoding="async" alt="보드의 작은 지도"></div><figcaption>작은 지도</figcaption></figure>
+      <figure><div><img src="/assets/img/a-goal.webp" width="290" height="110" loading="lazy" decoding="async" alt="보드의 지키는 것 상자: 다시 만들지 않아도 좋아진다"></div><figcaption>지키는 것 상자</figcaption></figure>
+      <figure><div><img src="/assets/img/a-ui.webp" width="580" height="200" loading="lazy" decoding="async" alt="보드의 무엇을 보나 층: 눌러서 자세히 보기 · 발표하며 보여 주기"></div><figcaption>화면 층</figcaption></figure>
+      <figure><div><img src="/assets/img/a-infra.webp" width="580" height="130" loading="lazy" decoding="async" alt="보드의 무엇이 받쳐 주나 층: 보드 그리는 절차서 · 틀린 곳 찾는 도구"></div><figcaption>절차 · 점검 도구 층</figcaption></figure>
+      <figure><div><img src="/assets/img/a-map.webp" width="176" height="118" loading="lazy" decoding="async" alt="보드의 창 고르기 작은 지도. 번호와 창 이름이 실제 자리대로 놓여 있다"></div><figcaption>작은 지도</figcaption></figure>
     </div>
   </div>
 </section>
@@ -135,8 +151,10 @@
         <p class="note">누구나 열어 볼 수 있는 주소만 놓았습니다.</p>
       </div>
       <ul class="cue">
-        <li><a href="https://gamercross.github.io/archi-board/"><b>예시 보드</b><span>gamercross.github.io/archi-board</span></a></li>
+        <li><a href="https://gamercross.github.io/archi-board/"><b>예시 보드 (한국어)</b><span>gamercross.github.io/archi-board</span></a></li>
+        <li><a href="https://gamercross.github.io/archi-board/en/" hreflang="en"><b>예시 보드 (<span lang="en">English</span>)</b><span>gamercross.github.io/archi-board/en</span></a></li>
         <li><a href="https://github.com/gamercross/archi-board"><b>저장소</b><span>github.com/gamercross/archi-board · MIT</span></a></li>
+        <li><a href="https://github.com/gamercross/archi-board/releases/tag/ab-v0.3.0"><b>릴리스 <span lang="en">ab-v0.3.0</span></b><span><span lang="en">Rust</span> 명령 도구 다섯 벌과 <span lang="en">SHA256SUMS</span></span></a></li>
       </ul>
     </div>
   </div>

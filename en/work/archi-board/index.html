@@ -58,10 +58,10 @@
       <h1 id="h-name">archi-board</h1>
       <p class="what">A Claude Code skill that reads your code and docs and draws one architecture board</p>
       <blockquote class="say-q"><p>I studied software engineering with a mentor. When I set out to plan a system, I turned the methods I learned, and my way of drawing the work, into a Claude skill. This is that process.</p><p class="orig" lang="ko">멘토링을 받으며 소프트웨어 공학에 대해서 공부하고 시스템을 기획할려고 할때 어떤 기법으로 공부를 했고 작업을 위해서 시각화된 자료를 만드는 방법을 클로드 스킬로 만들어본 과정이다</p><footer>Jae Yeup Lee</footer></blockquote>
-      <div class="acts"><a class="btn" href="https://gamercross.github.io/archi-board/">Open the sample board</a><a class="go" href="#proof">See the proof</a></div>
+      <div class="acts"><a class="btn" href="https://gamercross.github.io/archi-board/en/">Open the sample board</a><a class="go" href="#proof">See the proof</a></div>
     </div>
     <figure class="pic">
-      <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1080px) 94vw, 56vw" width="1400" height="874" fetchpriority="high" alt="The whole front of the archi-board sample board, in Korean. Under goals and principles, boxes sit in four layers (users, user interface, features in BPMN, infrastructure and engine) linked by arrows."></div>
+      <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1080px) 94vw, 56vw" width="1400" height="874" fetchpriority="high" alt="The whole front of the archi-board sample board, in Korean, titled archi-board at a glance. Five bands (what it keeps, who uses it, what they see, in what order it is made, and what supports it) hold four boxes each, linked by arrows."></div>
       <figcaption class="cap"><b>Front</b>The side for first-time readers: four layers on one page.</figcaption>
     </figure>
   </div>
@@ -71,12 +71,12 @@
   <div class="wrap glance" data-reveal>
     <h2 id="h-glance">At a glance</h2>
     <dl class="kv cue">
-      <div><dt>What</dt><dd>Built and released the engine, the board data format, and the Claude Code skill on my own. It reads a project and draws one infinite board. The engine went from v1.2 to v1.6.</dd></div>
-      <div><dt>When</dt><dd>Oct – Nov 2026</dd></div>
-      <div><dt>My role</dt><dd>Solo. Engine, skill, sample board</dd></div>
+      <div><dt>What</dt><dd>Built and released the engine, the board data format, the Claude Code skill, and the Rust CLI tool ab on my own. It reads a project and draws one infinite board. The engine went from v1.2 to v1.8.</dd></div>
+      <div><dt>When</dt><dd>Oct – Dec 2026</dd></div>
+      <div><dt>My role</dt><dd>Solo. Engine, skill, sample board, Rust CLI</dd></div>
       <div><dt>Why it matters</dt><dd>Now I can lay out a system plan as a picture. It's a tool for planning systems people actually use.</dd></div>
       <div><dt>Standard</dt><dd>All four layers connect on one page · Both newcomers and builders can read it · Engine and data stay separate</dd></div>
-      <div><dt>Output</dt><dd>Open-source skill (MIT), sample board, engine v1.6</dd></div>
+      <div><dt>Output</dt><dd>Open-source skill (MIT), sample board (Korean · English), engine v1.8, ab v0.3.0</dd></div>
       <div><dt>Status</dt><dd>Released</dd></div>
     </dl>
     <div class="proof">
@@ -86,9 +86,25 @@
         <li><b>1</b> board <span>one board per project</span></li>
         <li><b>2</b> sides <span>newcomers · builders</span></li>
         <li><b>4</b> layers <span>users · screens · features · infrastructure</span></li>
-        <li><b>1.6</b> engine <span>updates apart from board data</span></li>
+        <li><b>1.8</b> engine <span>updates apart from board data</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="sec" id="recent" aria-labelledby="h-recent">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-recent">What I added</h2>
+      <p>It started as an engine that drew one four-layer board. Since then I added fourteen standard diagram types, English support with a four-corner layout, a lighter public page, and <span class="nw">ab, a Rust CLI</span> that runs without Node.</p>
+      <p class="note">Numbers and feature names come directly from the public PRs and release notes.</p>
+    </div>
+    <ol class="rows" role="list" aria-label="Four recent additions" data-reveal>
+      <li><span class="n">Diagrams</span><b><a href="https://github.com/gamercross/archi-board/pull/47" hreflang="ko" rel="noopener">14 diagrams (Korean)</a></b><p>Added package, deployment, and communication diagrams so the engine draws fourteen kinds in standard notation. Replacing static pictures shrank index.html from 3.7MB to 2.1MB, and raised small-label contrast in dark mode from 2.63 to 4.60</p></li>
+      <li><span class="n">Engine 1.8</span><b><a href="https://github.com/gamercross/archi-board/pull/48" hreflang="ko" rel="noopener">EN / KO · 4 corners (Korean)</a></b><p>Removed the top bar and chip strip and moved controls to the four corners. Always-visible buttons dropped from 24 to 7 at 1440px and to 4 at 390px, with zero buttons under 44px. Opening ?lang=en checked 1,704 archi-board screens and 403 memo-board screens with 0 Korean characters left and 0 clipped labels</p></li>
+      <li><span class="n">Speed</span><b><a href="https://github.com/gamercross/archi-board/pull/49" hreflang="ko" rel="noopener">Under 3s load (Korean)</a></b><p>Kept only the engine and first board in the initial payload (1,056KB to 219KB compressed; initial fonts 568KB to 42KB) and loaded screenshots, diagram renderer, memo board, and English strings on demand. Under slow-phone throttling, time to interactive dropped from 6.8s to 1.8s, and a 2,411KB single-file copy downloads from More</p></li>
+      <li><span class="n">ab 0.3.0</span><b><a href="https://github.com/gamercross/archi-board/releases/tag/ab-v0.3.0" hreflang="ko" rel="noopener">Rust CLI ab (Korean)</a></b><p>Built hook, export, import, inline, and unpack into a dependency-free Rust binary. It produces byte-identical output without Node (hook 117ms to 9ms; bundling a large board 122.5ms to 16.2ms) and ships five binaries for macOS, Linux, and Windows verified against SHA256SUMS</p></li>
+    </ol>
   </div>
 </section>
 
@@ -104,7 +120,7 @@
       <figcaption><b>Example</b>A board drawn from a small memo app: who uses it and what's left, on one page.</figcaption>
     </figure>
     <figure class="s-7" data-reveal>
-      <div class="plate dark"><img src="/assets/img/archi-back-960.webp" srcset="/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 56vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Back of the archi-board sample board: an object map in the middle with part cards in four layers (users, user interface, features, infrastructure), and flowchart, detail and method panels around it."></div>
+      <div class="plate dark"><img src="/assets/img/archi-back-960.webp" srcset="/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 56vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Back of the archi-board sample board: an object map in the middle with part cards for users, screens, and tools, surrounded by data-flow, sequence, and requirements frames."></div>
       <figcaption><b>Back</b>The side for builders: object map, data map and flowcharts, linked on one board.</figcaption>
     </figure>
     <figure class="s-5r" data-reveal>
@@ -118,10 +134,10 @@
   <div class="wrap bits" data-reveal>
     <h2 id="h-bits">Up close</h2>
     <div class="row">
-      <figure><div><img src="/assets/img/a-goal.webp" width="290" height="110" loading="lazy" decoding="async" alt="The board's goal box"></div><figcaption>Goal box</figcaption></figure>
-      <figure><div><img src="/assets/img/a-ui.webp" width="580" height="200" loading="lazy" decoding="async" alt="The board's user interface layer"></div><figcaption>Screen layer</figcaption></figure>
-      <figure><div><img src="/assets/img/a-infra.webp" width="580" height="130" loading="lazy" decoding="async" alt="The board's infrastructure and engine layer"></div><figcaption>Infrastructure and engine layer</figcaption></figure>
-      <figure><div><img src="/assets/img/a-map.webp" width="176" height="118" loading="lazy" decoding="async" alt="The board's minimap"></div><figcaption>Minimap</figcaption></figure>
+      <figure><div><img src="/assets/img/a-goal.webp" width="290" height="110" loading="lazy" decoding="async" alt="A principle box on the board, in Korean: improves without remaking"></div><figcaption>Principle box</figcaption></figure>
+      <figure><div><img src="/assets/img/a-ui.webp" width="580" height="200" loading="lazy" decoding="async" alt="The what-you-see layer, in Korean: click for details and present step by step"></div><figcaption>Screen layer</figcaption></figure>
+      <figure><div><img src="/assets/img/a-infra.webp" width="580" height="130" loading="lazy" decoding="async" alt="The supporting layer, in Korean: procedure guide and static checker"></div><figcaption>Procedure and checker layer</figcaption></figure>
+      <figure><div><img src="/assets/img/a-map.webp" width="176" height="118" loading="lazy" decoding="async" alt="The frame-picker minimap, in Korean, showing numbered frames in their board positions"></div><figcaption>Minimap</figcaption></figure>
     </div>
   </div>
 </section>
@@ -135,8 +151,10 @@
         <p class="note">Only public links here.</p>
       </div>
       <ul class="cue">
-        <li><a href="https://gamercross.github.io/archi-board/"><b>Sample board</b><span>gamercross.github.io/archi-board</span></a></li>
-        <li><a href="https://github.com/gamercross/archi-board"><b>Repository</b><span>github.com/gamercross/archi-board · MIT</span></a></li>
+        <li><a href="https://gamercross.github.io/archi-board/en/"><b>Sample board (English)</b><span>gamercross.github.io/archi-board/en</span></a></li>
+        <li><a href="https://gamercross.github.io/archi-board/" hreflang="ko"><b>Sample board (Korean)</b><span>gamercross.github.io/archi-board</span></a></li>
+        <li><a href="https://github.com/gamercross/archi-board/blob/main/README.en.md"><b>Repository (English README)</b><span>github.com/gamercross/archi-board · MIT</span></a></li>
+        <li><a href="https://github.com/gamercross/archi-board/releases/tag/ab-v0.3.0" hreflang="ko"><b>Release ab-v0.3.0 (Korean)</b><span>Five Rust binaries and SHA256SUMS</span></a></li>
       </ul>
     </div>
   </div>
