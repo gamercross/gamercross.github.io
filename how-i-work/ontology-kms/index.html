@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>온톨로지와 KMS · 일하는 법 · 이재엽 (gamercross)</title>
-<meta name="description" content="이재엽(gamercross)이 할 일과 아는 것을 나눠 두는 법: 일이 오는 길(온톨로지), 문서에서 지식까지(KMS), 둘의 경계와 잇는 줄, 토큰을 아끼는 수준 라우터 L0 ~ L4, 그리고 말 한 줄이 공개 보드가 되기까지 실제로 돈 한 바퀴.">
+<meta name="description" content="이재엽(gamercross)이 일과 지식을 다루는 틀: 지식 증강과 낱말 다섯, 일이 오는 길과 실제 한 바퀴, 문서에서 지식 카드 판정(27장)까지, 일 보기와 KMS의 경계, 수준 라우터 L0 ~ L4, AI에게 맡기는 다섯 규칙과 지키는 선 셋.">
 <link rel="canonical" href="https://gamercross.github.io/how-i-work/ontology-kms/">
 <link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/ontology-kms/">
 <link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/ontology-kms/">
@@ -12,12 +12,12 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gamercross">
 <meta property="og:title" content="온톨로지와 KMS · 이재엽 (gamercross)">
-<meta property="og:description" content="할 일은 온톨로지로, 아는 것은 KMS로 따로 짓고, 일이 근거 문서를 가리키게 잇습니다. AI에게는 싼 수준부터 맡깁니다. 실제로 돈 한 바퀴도 차례대로 실었습니다.">
+<meta property="og:description" content="온톨로지 낱말 약속으로 일 보기와 KMS를 따로 짓고 근거 줄로 잇습니다. 초안은 AI가 쓰고 판정은 제가 하며, 맡기는 다섯 규칙과 지키는 선 셋을 둡니다.">
 <meta property="og:url" content="https://gamercross.github.io/how-i-work/ontology-kms/">
 <meta property="og:image" content="https://gamercross.github.io/assets/img/og-onto.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="온톨로지와 KMS 쪽 첫 화면. 제목과 절 넷, 실제 한 바퀴로 가는 목록">
+<meta property="og:image:alt" content="온톨로지와 KMS 쪽 첫 화면. 제목과 여섯 절, 실제 한 바퀴로 가는 목록">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,7 +32,7 @@
 <script src="/assets/site.js" defer></script>
 </head>
 <body data-page="how">
-<a class="skip" href="#flow">첫째 절로 건너뛰기</a>
+<a class="skip" href="#words">첫째 절로 건너뛰기</a>
 <header class="bar">
   <div class="wrap">
     <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
@@ -56,21 +56,44 @@
   <div class="wrap">
     <div class="words">
       <h1 id="h-onto">온톨로지와 KMS</h1>
-      <p class="what">할 일은 온톨로지로, 아는 것은 KMS로 나눠 둡니다. 둘은 따로 짓고, 일이 근거 문서를 가리키게 잇습니다.</p>
-      <p class="note">일하는 법 쪽의 낱말 넷과 네 칸을 더 자세히 풀고, 발표 전날 돈 한 바퀴를 실제 물건과 함께 실었습니다.</p>
-      <div class="acts"><a class="btn" href="#flow">일이 오는 길부터</a><a class="go" href="/how-i-work/">일하는 법으로</a></div>
+      <p class="what">온톨로지는 일과 지식을 같은 이름으로 적는 낱말 약속입니다. 그 약속으로 할 일을 보는 일 보기와 아는 것을 찾는 KMS를 따로 짓고, 일이 근거 문서를 가리키게 잇습니다.</p>
+      <p class="note">지식 증강을 공부하고 준비하는 단계입니다. 일 보기는 지금 쓰고 있고, KMS는 설계까지 해 두었습니다.</p>
+      <div class="acts"><a class="btn" href="#words">낱말 다섯부터</a><a class="go" href="/how-i-work/">일하는 법으로</a></div>
     </div>
-    <nav class="toc cue" aria-label="네 절과 실제 한 바퀴">
+    <nav class="toc cue" aria-label="여섯 절과 실제 한 바퀴">
+      <a href="#words"><b>낱말 다섯</b><span>지식 증강 · 바탕</span></a>
       <a href="#flow"><b>일이 오는 길</b><span>온톨로지 v0.2</span></a>
       <a class="sub" href="#loop"><b>실제 한 바퀴</b><span>말 한 줄에서 공개 보드까지</span></a>
-      <a href="#kms"><b>문서에서 지식까지</b><span>KMS</span></a>
-      <a href="#edge"><b>둘의 경계와 잇는 줄</b><span>근거 문서</span></a>
+      <a href="#kms"><b>문서에서 지식까지</b><span>KMS · 카드 판정</span></a>
+      <a href="#edge"><b>둘의 경계와 잇는 줄</b><span>일 보기와 KMS</span></a>
       <a href="#router"><b>싼 수준부터 맡기기</b><span>L0 ~ L4</span></a>
+      <a href="#rules"><b>맡기는 규칙과 지키는 선</b><span>다섯 규칙 · 선 셋</span></a>
     </nav>
   </div>
 </section>
 
 <div class="wrap ways sec">
+
+<section class="way" id="words" aria-labelledby="h-words">
+  <div class="words" data-reveal>
+    <h2 id="h-words">낱말 다섯</h2>
+    <p class="doc">지식 증강 · 내가 확인한 다섯 문장</p>
+    <p>쌓인 기록을 AI도 저도 쓸 수 있는 지식으로 만들려고, 제 문서 스물일곱 편과 바깥 논문 · 글 여섯 편을 맞춰 보며 다섯 낱말의 뜻을 먼저 고정했습니다.</p>
+    <p>지금은 지식 증강을 공부하고 준비하고 있습니다. 온톨로지는 낱말 약속과 앱의 일 보기 화면까지 쓰고 있고, KMS는 요구 · 구조 · 경계 설계까지 해 두었습니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>확인한 다섯 문장</h3>
+      <ul class="state rule">
+        <li><b>지식 증강</b><span>제 기록을 AI에게 근거로 주고, 저도 그 기록으로 더 잘 생각하려는 것입니다</span></li>
+        <li><b>지식</b><span>기록은 쌓는다고 지식이 되지 않습니다. 그것만 보고 실행할 수 있고 제가 맞다고 확인한 것만 지식이라고 부릅니다</span></li>
+        <li><b>온톨로지</b><span>저와 AI가 일과 지식을 같은 이름으로 적자는 낱말 약속입니다</span></li>
+        <li><b>일 보기와 KMS</b><span>그 약속으로 무엇을 할지 보는 일 보기와 무엇을 알고 근거가 어디 있는지 찾는 KMS를 따로 만들고, 근거 줄로 잇습니다</span></li>
+        <li><b>초안은 AI가 쓰고 판정은 내가 한다</b><span>맞는지는 제가 근거를 열어 보고 정합니다. 새로 배우는 것은 제 생각을 한 줄 먼저 적고, 제가 설명할 수 없으면 아직 제 지식이 아닙니다</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <section class="way" id="flow" aria-labelledby="h-flow">
   <div class="words" data-reveal>
@@ -348,14 +371,14 @@
 <section class="way flip" id="kms" aria-labelledby="h-kms">
   <div class="words" data-reveal>
     <h2 id="h-kms">문서에서 지식까지</h2>
-    <p class="doc">KMS · 지식 관리 시스템</p>
-    <p>멘토(박사)님의 멘토링에서 배운 틀입니다. 문서를 쌓기만 하지 않고, 머리(메타)를 붙여 정보로 묶고, 지식으로 올립니다. 여기서 지식은 경험을 체계화한 실행 계획입니다.</p>
+    <p class="doc">KMS 설계 · 지식 카드 판정</p>
+    <p>멘토(박사)님의 멘토링에서 배운 틀입니다. 문서를 그대로 쌓아 두는 대신 머리(메타)를 붙여 정보로 묶고, 실행할 수 있는 단위만 지식으로 올립니다. KMS는 설계 문서까지 마쳤고, 카드 판정은 먼저 돌리고 있습니다.</p>
     <ul class="rules">
       <li>받은 녹음 · 자료는 원문 그대로 넣고, 정보 · 지식으로 올리는 차례를 지킵니다.</li>
-      <li>문서마다 어디서 나왔는지 적습니다. 지식에서 원문까지 거슬러 갈 수 있게(문서 계보).</li>
-      <li>정리된 정보와 지식 카드는 AI가 초안을 쓰고, 사람이 판정한 것만 자산이 됩니다.</li>
+      <li>문서마다 어디서 나왔는지 적어 지식에서 원문까지 거슬러 올라갑니다(문서 계보).</li>
+      <li>새로 배우는 것은 제 생각을 한 줄 먼저 적고, 발표나 설명에 쓸 카드는 처음 보는 사람에게 할 제 말 한 줄을 직접 적습니다.</li>
     </ul>
-    <p>까닭은 '인지 부채'입니다. AI가 만든 것을 제가 설명하지 못하면, 저는 그것을 이해하지 못한 것입니다. 그래서 발표 · 설명에 쓸 카드만큼은 제 말로 한 줄 씁니다.</p>
+    <p>까닭은 '인지 부채'입니다. AI가 쓴 초안을 제가 설명하지 못하면 이해하지 못한 상태이므로, 판정을 통과하고 제 말로 설명할 수 있는 카드만 지식으로 셉니다.</p>
     <blockquote><p>설명할 수 없다라고 하면 이해하지 못하고 있는 상태가 되죠. 그걸 바로 인지 부채라고 합니다</p><footer>멘토(박사)</footer></blockquote>
     <div class="acts"><a class="go" href="/how-i-work/skills/">이 차례를 돕는 스킬과 그 기준</a><a class="go" href="https://github.com/gamercross/knowledge-engine/blob/main/docs/skills.md" rel="noopener">저장소에서 스킬 여덟 보기</a></div>
   </div>
@@ -376,13 +399,13 @@
 </svg>
     </div>
     <div class="panel">
-      <h3>자산이 되기까지</h3>
-      <ol class="state" aria-label="차례대로">
-        <li><b>초안</b><span>AI가 메타 · 요약 · 정리 · 카드 초안을 씁니다</span></li>
-        <li><b>판정</b><span>사람이 맞다 · 고침 · 버림 가운데 하나를 고릅니다</span></li>
-        <li><b>자산</b><span>판정한 것만 지식으로 셉니다. 초안은 세지 않습니다</span></li>
+      <h3>지식 카드 판정</h3>
+      <ol class="state" aria-label="차례와 결과">
+        <li><b>카드 꼴</b><span>주장 · 관찰과 출처 · 해석(초안) · 행동(초안) · 써 본 곳 · 내 말 한 줄</span></li>
+        <li><b>한 장씩 판정</b><span>한 화면에 한 장씩 띄우고 맞다 · 고칠래 · 버려 · 모르겠어 넷으로 고릅니다</span></li>
+        <li><b>지식 27장</b><span>확인한 37장 가운데 써 본 곳과 제 말 한 줄까지 적은 27장을 지식(K)으로 올렸습니다</span></li>
       </ol>
-      <p class="floor">지식마다 원문까지 거슬러 갈 수 있어야 합니다</p>
+      <p class="floor">판정 전 초안은 지식으로 세지 않으며, 카드 원문은 비공개로 둡니다</p>
     </div>
   </div>
 </section>
@@ -391,10 +414,10 @@
   <div class="words" data-reveal>
     <h2 id="h-edge">둘의 경계와 잇는 줄</h2>
     <p class="doc">무엇을 아나 · 무엇을 하나</p>
-    <p>둘은 묻는 것이 다릅니다. KMS는 '무엇을 아나, 근거는 어디 있나'를 묻고, 온톨로지는 '지금 무엇을 하나, 누가 쥐고 있나, 왜'를 묻습니다. 그래서 둘을 따로 짓기로 정했습니다.</p>
+    <p>온톨로지 낱말 약속 위에서 두 화면은 묻는 것이 다릅니다. KMS는 '무엇을 아나, 근거는 어디 있나'를 묻고, 일 보기는 '지금 무엇을 하나, 누가 쥐고 있나, 왜'를 묻습니다. 그래서 둘을 따로 짓기로 정했습니다.</p>
     <ul class="rules">
-      <li>KMS는 아래에서 위로 쌓습니다: 원문 → 정보 → 지식.</li>
-      <li>온톨로지는 위에서 아래로 내립니다: 목표 → 줄기 → 일 → 맡은이.</li>
+      <li>KMS는 아래에서 위로 쌓습니다: 원문 → 정보 → 지식. (설계까지)</li>
+      <li>일 보기는 위에서 아래로 내립니다: 목표 → 줄기 → 일 → 맡은이. (쓰는 중)</li>
       <li>잇는 줄은 하나입니다. 일이 근거 문서를 가리킵니다.</li>
     </ul>
     <blockquote><p>그리고 내 온톨로지가 kms랑 다른게 뭔지 생각하고 다르면 둘다 만들어야할지 생각해야할거 같아</p><footer>이재엽</footer></blockquote>
@@ -403,11 +426,11 @@
     <div class="panel">
       <h3>두 쪽과 근거 줄</h3>
       <svg class="fig-svg" viewBox="0 0 400 280" role="img" aria-labelledby="ok-edge-t ok-edge-d">
-  <title id="ok-edge-t">KMS와 온톨로지의 경계</title>
-  <desc id="ok-edge-d">왼쪽 KMS는 아래에서 위로 문서, 정보, 지식이 쌓인다. 오른쪽 온톨로지는 위에서 아래로 목표, 줄기, 일, 맡은이로 내려간다. 오른쪽의 일에서 왼쪽의 문서로 '근거' 화살표가 하나 이어진다.</desc>
+  <title id="ok-edge-t">KMS와 일 보기의 경계</title>
+  <desc id="ok-edge-d">왼쪽 KMS는 아래에서 위로 문서, 정보, 지식이 쌓인다. 오른쪽 일 보기는 위에서 아래로 목표, 줄기, 일, 맡은이로 내려간다. 오른쪽의 일에서 왼쪽의 문서로 '근거' 화살표가 하나 이어진다.</desc>
   <defs><marker id="ok-edge-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="ar" d="M0 0 10 5 0 10z"/></marker></defs>
   <text class="sm" x="0" y="16">KMS · 무엇을 아나</text>
-  <text class="sm" x="400" y="16" text-anchor="end">온톨로지 · 무엇을 하나</text>
+  <text class="sm" x="400" y="16" text-anchor="end">일 보기 · 무엇을 하나</text>
   <rect class="box" x="0" y="32" width="150" height="44"/><text class="md" x="75" y="59" text-anchor="middle">지식</text>
   <rect class="box" x="0" y="100" width="150" height="44"/><text class="md" x="75" y="127" text-anchor="middle">정보</text>
   <rect class="box" x="0" y="168" width="150" height="44"/><text class="md" x="75" y="195" text-anchor="middle">문서</text>
@@ -427,13 +450,14 @@
     <div class="panel">
       <h3>무엇이 다른가</h3>
       <table class="tools pair">
-        <caption class="vh">KMS와 온톨로지를 견준 표</caption>
-        <thead><tr><td></td><th scope="col">KMS</th><th scope="col">온톨로지</th></tr></thead>
+        <caption class="vh">KMS와 일 보기를 견준 표</caption>
+        <thead><tr><td></td><th scope="col">KMS</th><th scope="col">일 보기</th></tr></thead>
         <tbody>
-          <tr><th scope="row">단위</th><td data-h="KMS">문서</td><td data-h="온톨로지">일 · 맡은이 · 마감 · 줄기 · 상태</td></tr>
-          <tr><th scope="row">묻는 것</th><td data-h="KMS">무엇을 아나 · 근거는 어디</td><td data-h="온톨로지">무엇을 하나 · 누가 · 왜</td></tr>
-          <tr><th scope="row">방향</th><td data-h="KMS">아래에서 위로</td><td data-h="온톨로지">위에서 아래로</td></tr>
-          <tr><th scope="row">쓰는 곳</th><td data-h="KMS">근거 있는 답 · 설명 · 자산</td><td data-h="온톨로지">일 고르기 · 넘기기 · AI가 내 생각을 이해하기</td></tr>
+          <tr><th scope="row">단위</th><td data-h="KMS">문서</td><td data-h="일 보기">일 · 맡은이 · 마감 · 줄기 · 상태</td></tr>
+          <tr><th scope="row">묻는 것</th><td data-h="KMS">무엇을 아나 · 근거는 어디</td><td data-h="일 보기">무엇을 하나 · 누가 · 왜</td></tr>
+          <tr><th scope="row">방향</th><td data-h="KMS">아래에서 위로</td><td data-h="일 보기">위에서 아래로</td></tr>
+          <tr><th scope="row">쓰는 곳</th><td data-h="KMS">근거 있는 답 · 설명 · 자산</td><td data-h="일 보기">일 고르기 · 넘기기 · AI가 내 생각을 이해하기</td></tr>
+          <tr><th scope="row">지금</th><td data-h="KMS">설계까지</td><td data-h="일 보기">쓰는 중</td></tr>
         </tbody>
       </table>
     </div>
@@ -441,7 +465,7 @@
 </section>
 
 <figure class="way-board" data-reveal>
-  <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1440px) 94vw, 1360px" width="1400" height="874" loading="lazy" decoding="async" alt="archi-board 예시 보드의 앞면. 목표 · 원칙 아래로 유저층 · 사용자 인터페이스 · 기능(BPMN) · 인프라 · 엔진 네 층에 상자가 놓이고 화살표로 이어진다"></div>
+  <div class="plate dark"><img src="/assets/img/archi-cover-1400.webp" srcset="/assets/img/archi-cover-960.webp 960w, /assets/img/archi-cover-1400.webp 1400w, /assets/img/archi-cover-2752.webp 2752w" sizes="(max-width: 1440px) 94vw, 1360px" width="1400" height="874" loading="lazy" decoding="async" alt="archi-board 예시 보드의 앞면 '아키보드 한눈에 보기'. 지키는 것 아래로 누가 쓰나, 무엇을 보나, 어떤 차례로 만드나, 무엇이 받쳐 주나 다섯 띠에 상자 넷씩 놓이고 화살표로 이어진다"></div>
   <figcaption><b>archi-board</b>이 틀을 보드 한 장으로 그립니다 · <a href="/work/archi-board/">작품 보기</a></figcaption>
 </figure>
 
@@ -451,11 +475,11 @@
     <p class="doc">수준 라우터 · 토큰 아끼기</p>
     <p>AI 일꾼을 많이 띄우면 토큰이 빨리 닳습니다. 그래서 일을 받을 때 수준을 고릅니다. 가장 싼 수준에서 먼저 하고, 안 되면 한 칸만 올립니다.</p>
     <ul class="rules">
-      <li>막히면 한 칸만 올립니다. 되도록 같은 일꾼에게 이어서 시킵니다.</li>
-      <li>이어지는 말은 새 일꾼 대신 같은 일꾼에게. 처음부터 다시 읽는 토큰을 아낍니다.</li>
-      <li>동시에 도는 일꾼은 넷까지.</li>
-      <li>스펙은 짧게. 읽을 파일을 콕 집어 주고, 넓게 찾지 않게 합니다.</li>
-      <li>L4는 제가 '예'한 뒤에만.</li>
+      <li>막히면 한 칸만 올립니다.</li>
+      <li>같은 일은 같은 일꾼에게 이어서 주고, 일이 바뀌거나 길을 잃으면 요약 한 장을 남기고 새 대화로 갑니다.</li>
+      <li>동시에 도는 일꾼은 둘까지로 두고, 기다리는 일은 한 줄에 세웁니다.</li>
+      <li>스펙은 짧게 쓰고 읽을 파일을 콕 집어 줍니다.</li>
+      <li>L4는 제가 '예'한 뒤에만 띄웁니다.</li>
     </ul>
     <blockquote><p>너가 작업하는공간들이 있잖아 너무 토큰을 쓰는게 심하거든 스위치인가 라우터를 이용한 토큰을 절약하는 방법론을 이용해서 작업들을 실행하는 수준들을 정리해야할거 같아</p><footer>이재엽</footer></blockquote>
   </div>
@@ -492,6 +516,35 @@
         </tbody>
       </table>
       <p class="floor">이 쪽은 L3에서 일꾼 하나로 지었습니다</p>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="rules" aria-labelledby="h-rules">
+  <div class="words" data-reveal>
+    <h2 id="h-rules">맡기는 규칙과 지키는 선</h2>
+    <p class="doc">다섯 규칙 · 지키는 선 셋</p>
+    <p>말하는 곳이 흩어지거나 끝 기준이 흐렸을 때 일이 빠지고 다시 시키는 일이 생겼습니다. 잘된 하루와 안 된 일 여덟 건을 맞춰 보고 AI에게 일을 줄 때의 다섯 규칙을 세웠습니다.</p>
+    <p>여기에 바깥 코드 검사와 기록 보호를 위한 세 가지 선을 덧대어, 일꾼과 자동화가 모두 같은 경계 안에서만 돌게 합니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>AI에게 맡기는 다섯 규칙</h3>
+      <ol class="state rule" aria-label="맡기는 다섯 규칙">
+        <li><b>한 곳에서 받고 장부에 먼저 적는다</b><span>말하는 창구를 하나로 두고, 들은 말은 고치지 않고 원문 그대로 한 줄 먼저 적게 합니다</span></li>
+        <li><b>끝 기준과 하지 말 것을 준다</b><span>무엇이 되면 끝인지와 설치 · 병합 금지 같은 경계를 함께 적고, 끝났다고 하면 결과를 열어 그 기준으로 확인합니다</span></li>
+        <li><b>본보기 하나를 준다</b><span>화면이나 글의 결은 말로 길게 설명하는 대신 제가 좋다고 고른 실제 본보기 하나를 같이 줍니다</span></li>
+        <li><b>'예' 기록이 있을 때만 병합 · 제출한다</b><span>AI는 PR이나 초안 준비까지만 맡고, 합치거나 내는 일은 제가 확인한 기록이 남았을 때만 진행합니다</span></li>
+        <li><b>같은 일은 같은 일꾼에게 주고, 길을 잃으면 새 대화로 간다</b><span>이어지는 일은 같은 일꾼이 맡되, 주제가 바뀌거나 AI가 길을 잃으면 지금까지의 말을 한 장으로 모아 새 대화에서 잇습니다</span></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>지키는 선 셋</h3>
+      <ul class="state rule">
+        <li><b>바깥 코드는 관문 뒤에만</b><span>오픈소스 · 스킬 · MCP · 패키지 · 모델 파일은 빈 폴더에 따로 받아 기계 검사와 직접 읽기를 거치고, 초록 · 노랑 · 빨강 판정 뒤에만 들입니다</span></li>
+        <li><b>지식과 경험은 지우지 않는다</b><span>지식 카드 · 정리한 글 · 살아온 기록 · 작업 결과물은 지우지 않습니다. 낡은 글은 '옛 판' 표시를 달거나 보관 폴더로 옮깁니다</span></li>
+        <li><b>결제 · 병합 · 제출은 내 '예' 뒤에만</b><span>돈이 나가거나 바깥에 공개되거나 되돌리기 어려운 실행은 마지막에 제가 직접 승인한 뒤에만 실행합니다</span></li>
+      </ul>
     </div>
   </div>
 </section>
