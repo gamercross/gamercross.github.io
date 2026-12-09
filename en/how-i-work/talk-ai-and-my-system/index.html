@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and my system · 15-minute talk · How I work · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="A 15-minute talk by Jae Yeup Lee (gamercross), “My system for working with AI”: 30 slides that walk my AI work system through eight steps of system analysis (an extended version with requirements and system design added after the talk), plus a twelve-step story board.">
+<link rel="canonical" href="https://gamercross.github.io/en/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="AI and my system · 15-minute talk · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="My AI work system, walked through eight steps of system analysis in a 15-minute talk. 30 slides, extended with requirements and system design, and a twelve-step story board.">
+<meta property="og:url" content="https://gamercross.github.io/en/how-i-work/talk-ai-and-my-system/">
+<meta property="og:image" content="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/img/og-talk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The first slide of the talk: My system for working with AI (in Korean)">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/how-i-work/talk-ai-and-my-system/talk.css">
+<script src="/assets/site.js" defer></script>
+<script src="/how-i-work/talk-ai-and-my-system/talk.js" defer></script>
+</head>
+<body data-page="how">
+<a class="skip" href="#deck">Skip to the slides</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/#about" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/how-i-work/talk-ai-and-my-system/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-talk">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-talk">AI and my system</h1>
+      <p class="what">A 15-minute talk that walks my system for working with AI through the eight steps of system analysis. Here are the 30 slides, extended after the talk with requirements and system design, and the story board.</p>
+      <p class="note">I gave this talk in a class. The slides are in Korean: the 26 I presented, plus four added afterwards on functional and non-functional requirements and system design. Each one has an English description and caption. For the story board, I took out the quotes I had copied from my own notes before publishing.</p>
+      <div class="acts"><a class="btn" href="#deck">Flip through the slides</a><a class="go" href="/en/how-i-work/">Back to How I work</a></div>
+    </div>
+    <nav class="toc cue" aria-label="Slides, outline, story board">
+      <a href="#deck"><b>30 slides</b> <span>Flip through</span></a>
+      <a href="#outline"><b>The eight-step outline</b> <span>Slide numbers</span></a>
+      <a class="sub" href="/how-i-work/ontology-board/" hreflang="ko"><b>Ontology board</b> <span>The same drawings on one board (Korean)</span></a>
+      <a href="#story"><b>Story board</b> <span>Twelve steps</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap sec talk">
+
+<section class="deck" id="deck" aria-labelledby="h-deck" data-deck>
+  <div class="deck-head">
+    <h2 id="h-deck">30 slides</h2>
+    <p>Swipe sideways, or use the buttons below or the ← → keys. Tap a slide to open it large. Slides added or changed after the talk say so in their caption.</p>
+  </div>
+  <div class="deck-track" tabindex="0" role="region" aria-label="30 slides, scroll sideways">
+      <figure class="slide" id="s01">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s01-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s01-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s01-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s01-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" fetchpriority="high" decoding="async" alt="Cover. A strip of my board at the top, the big title below, with my name, school, and site address"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>01</b>My system for working with AI</figcaption>
+      </figure>
+      <figure class="slide" id="s02">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s02-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s02-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s02-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s02-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Me (yellow box: say and decide) → Orca assistant (record, sort) → Claude agents (one per room) → GitHub (source of record). Below: Aside (reads web and mail), skills and MCP (archi-board, kordoc, devtools, pelova), and a dashed box for Antigravity, a Gemini backup used only at usage limits"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>02</b>The AI tools that run this system</figcaption>
+      </figure>
+      <figure class="slide" id="s03">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s03-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s03-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s03-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s03-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Three rows: one-page report → ① only after I check → merge or send (6 Decide); skills and MCP → ② only past the gate → install (5 Check); work to hand off → ③ assistant bot → one agent at a time (4 Hand off). The middle column is the door"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>03</b>Three rules for using the tools</figcaption>
+      </figure>
+      <figure class="slide" id="s04">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s04-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s04-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s04-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s04-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Eight boxes in two rows: motive (yellow), requirements (grouping, table, FR, NFR), use cases, activity, class, dynamic, DFD, structured design (layer chart, components), each with what it produces"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>04</b>Eight steps and what each one produces <span class="nt">Updated after the talk: FR, NFR, and components added to steps 2 and 8</span></figcaption>
+      </figure>
+      <figure class="slide" id="s05">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s05-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s05-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s05-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s05-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Four boxes: problem (too much overlap; 387 documents, 0 confirmed knowledge) → motive (AI's share and mine; 1 of 35) → goal (yellow: words → tasks → knowledge) → scope (7 functions, 8 steps)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>05</b>Plan: problem, motive, goal, scope</figcaption>
+      </figure>
+      <figure class="slide" id="s06">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s06-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s06-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s06-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s06-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Table: for each of the seven functions, who does it, what comes in, and what goes out. For example, 1 Say: me, a passing thought → one line"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>06</b>Function table</figcaption>
+      </figure>
+      <figure class="slide" id="s07">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s07-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s07-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s07-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s07-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Table: FR-1 Say through FR-7 Promote to knowledge, each with input, processing, output, and an acceptance criterion. For example, FR-6 Decide takes the one-page report, asks with 2 to 4 buttons, and merges, submits, or sends only after a &quot;yes&quot;"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>07</b>Functional requirements FR-1 to 7 <span class="nt">Added after the talk</span></figcaption>
+      </figure>
+      <figure class="slide" id="s08">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s08-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s08-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s08-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s08-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Table: privacy, approval, reversibility, usage, availability and recovery, outside code, traceability, each with a measurable requirement, the value measured at talk time, and the record behind it. Values not yet measured say &quot;not measured yet&quot;. For example: 14 lines in the deletion ledger, at most 2 workers at once, a backup every day at 04:40"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>08</b>Non-functional requirements NFR-1 to 7 <span class="nt">Added after the talk</span></figcaption>
+      </figure>
+      <figure class="slide" id="s09">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s09-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s09-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s09-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s09-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Use case diagram: seven functions inside the system boundary, actors me, AI, and others outside. Me: 1, 6, 7. AI: 2, 3, 4, 5, 7. Others: 2"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>09</b>The functions become the use cases</figcaption>
+      </figure>
+      <figure class="slide" id="s10">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s10-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s10-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s10-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s10-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Two lanes, me and AI: think of it → say it in one place → [if mixed] split line by line → pass one line on. Below, three boxes: when, it moves, you see"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>10</b>Activity 1 of 7: Say</figcaption>
+      </figure>
+      <figure class="slide" id="s11">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s11-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s11-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s11-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s11-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Two lanes, others and AI: [my words] take my words, or [others'] a notice or reply → copy as is → number and record"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>11</b>Activity 2 of 7: Record</figcaption>
+      </figure>
+      <figure class="slide" id="s12">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s12-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s12-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s12-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s12-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Read a ledger line → owner and due date → four-box sort → three branches (mine, AI's, waiting on others)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>12</b>Activity 3 of 7: Sort</figcaption>
+      </figure>
+      <figure class="slide" id="s13">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s13-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s13-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s13-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s13-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Into the worker queue → [no tokens or slot] wait, [otherwise] start a worker → code or docs → result. The &quot;you see&quot; box holds a small merged-PR screenshot"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>13</b>Activity 4 of 7: Hand off</figcaption>
+      </figure>
+      <figure class="slide" id="s14">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s14-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s14-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s14-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s14-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Open the result → [outside code] gate check → check the done criteria → [pass] one-page report, [fail] hand it back"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>14</b>Activity 5 of 7: Check</figcaption>
+      </figure>
+      <figure class="slide" id="s15">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s15-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s15-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s15-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s15-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Two lanes, AI and me: button question → read the report → [&quot;yes&quot;] merge, submit, send; [hold] stop"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>15</b>Activity 6 of 7: Decide</figcaption>
+      </figure>
+      <figure class="slide" id="s16">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s16-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s16-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s16-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s16-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Two lanes, AI and me: draft card → I explain it in my own words → [if I can] promote to knowledge, [else] keep as information → link the evidence (dashed)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>16</b>Activity 7 of 7: Promote to knowledge</figcaption>
+      </figure>
+      <figure class="slide" id="s17">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s17-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s17-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s17-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s17-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Review-board screen: the card &quot;AI takes drafts and speed; people choose, check, and take responsibility&quot; with the buttons Right, Edit, Drop, Not sure, Merge. On the right: press → question → record (my knowledge)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>17</b>The real screen: decide and promote on the review board</figcaption>
+      </figure>
+      <figure class="slide" id="s18">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s18-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s18-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s18-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s18-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="The seven functions as one flow across three lanes (me, AI, others): 1 Say → 2 Record → 3 Sort → [AI's] 4 Hand off → 5 Check, or [mine] straight on → 6 Decide → 7 Promote to knowledge"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>18</b>All seven in one activity diagram</figcaption>
+      </figure>
+      <figure class="slide" id="s19">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s19-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s19-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s19-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s19-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Class diagram: Person (say(), decide()), Ledger line (record()), Task (sort(), handOff()), Result (check()), Stem, and Due date, with relations and multiplicities"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>19</b>Functions are class operations (1 of 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s20">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s20-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s20-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s20-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s20-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Second class diagram: Person → Decision (always chosen by me) → Task → Result → Knowledge card (promote()) → Source file"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>20</b>Functions are class operations (2 of 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s21">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s21-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s21-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s21-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s21-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Sequence: me, assistant AI, ledger, worker, GitHub. &quot;Design the next archi-board&quot; → ledger line 257 → AI's share → PR #55 → one wrong line fixed → &quot;As suggested, merge&quot; → merged"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>21</b>Sequence: one real loop</figcaption>
+      </figure>
+      <figure class="slide" id="s22">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s22-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s22-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s22-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s22-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="State diagram: to do → (4 Hand off) doing → (5 Check) [pass] done, [fail] again. If blocked, waiting (my choice or others' reply); 6 Decide brings it back to doing"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>22</b>State: four states of a task</figcaption>
+      </figure>
+      <figure class="slide" id="s23">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s23-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s23-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s23-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s23-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="DFD: me → 1 Say → 2 Record → D1 ledger → 3 Sort → D2 task list; others → 2 Record (notices, replies)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>23</b>Data flow: seven processes (1 of 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s24">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s24-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s24-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s24-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s24-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Second DFD: D2 task list → 4 Hand off → 5 Check → report → 6 Decide ↔ me; decision → D2; finished work → 7 Promote → D3 knowledge cards"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>24</b>Data flow: seven processes (2 of 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s25">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s25-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s25-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s25-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s25-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Structure chart: My system (yellow) → take in, work, decide → seven modules (1 Say, FR-1: assistant window; 2 Record, FR-2: ledger; 3 Sort, FR-3: assistant AI; 4 Hand off, FR-4: gatekeeper and workers; 5 Check, FR-5: gate; 6 Decide, FR-6: review board; 7 Promote, FR-7: knowledge cards)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>25</b>Top, middle, and bottom layers <span class="nt">Updated after the talk: FR numbers added to the seven modules</span></figcaption>
+      </figure>
+      <figure class="slide" id="s26">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s26-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s26-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s26-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s26-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Me (yellow) → Mulgae Home (assistant window, FR-1 to 3) → worker queue (gatekeeper every 15 minutes, FR-4, NFR-4) → Orca workers (task rooms and the gate, FR-4, FR-5, NFR-6) → GitHub (PR and merge, NFR-7). Home writes one ledger line into the my-os source (ledger, deadlines, decisions, knowledge cards; FR-2, FR-7, NFR-3), and workers post a one-page report to the review board (FR-6, FR-7, NFR-2). A &quot;yes&quot; on the board merges on GitHub; decisions and cards go back to the source, which is backed up every day at 04:40 (NFR-5) to a private GitHub"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>26</b>System components and flow <span class="nt">Added after the talk</span></figcaption>
+      </figure>
+      <figure class="slide" id="s27">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s27-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s27-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s27-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s27-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Large box on the left, this Mac: the my-os source (ledger, decisions, knowledge cards), Mulgae's home (worker queue, gatekeeper, deletion ledger), Orca task rooms, recordings and transcription (whisper.cpp, nothing sent out) — NFR-1, NFR-3. Arrows to three boxes on the right: a daily 04:40 backup → private GitHub (NFR-5); a PR after the publishing check → public GitHub (NFR-7); only the text in a handed-off task → outside AI, Claude and Gemini (NFR-1, NFR-6)"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>27</b>Where the data stays <span class="nt">Added after the talk</span></figcaption>
+      </figure>
+      <figure class="slide" id="s28">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s28-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s28-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s28-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s28-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Eight boxes with each step's output and slide numbers, all checked: step 1 slide 5, step 2 slides 6 to 8, step 3 slide 9, step 4 slides 10 to 18, step 5 slides 19 to 20, step 6 slides 21 to 22, step 7 slides 23 to 24, step 8 slides 25 to 27"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>28</b>What each of the eight steps produced <span class="nt">Updated after the talk: slide numbers match this deck</span></figcaption>
+      </figure>
+      <figure class="slide" id="s29">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s29-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s29-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s29-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s29-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="archi-board screen: the one-page overview (principles, users, views, build order, what supports it). On the right: press a card → it opens with text and a diagram"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>29</b>The tool that drew these: archi-board</figcaption>
+      </figure>
+      <figure class="slide" id="s30">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s30-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s30-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s30-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s30-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="Thank you, with my name and site address"><span class="vh"> (view larger)</span></a>
+        <figcaption><b>30</b>Thank you</figcaption>
+      </figure>
+  </div>
+  <div class="deck-ctl">
+    <button type="button" data-prev>Previous</button>
+    <button type="button" data-next>Next</button>
+    <p class="deck-now" aria-live="polite"><span class="vh">Slide </span><b data-now>01</b> / 30</p>
+  </div>
+</section>
+
+<section class="story" id="outline" aria-labelledby="h-outline">
+  <div class="l" data-reveal>
+    <h2 id="h-outline">The eight-step outline</h2>
+    <p>It starts from one line of motivation in the plan, settles on seven functions, and then draws use cases, activities, classes, sequences, DFDs and a structure chart, all with the same seven names. What each step produces becomes the material for the next.</p>
+    <p class="note">After the talk I added two requirement tables to step 2 (slides 7 and 8) and two system diagrams to step 8 (slides 26 and 27), and adjusted a few words on slides 4, 25 and 28 to match. Everything else is as presented.</p>
+    <div class="acts"><a class="btn" href="/how-i-work/ontology-board/" hreflang="ko">Open the ontology board (Korean)</a></div>
+  </div>
+  <ol class="rows" data-reveal>
+    <li><span class="n">Slides 1–4</span><b><a href="#s01">Opening</a></b><p>Cover, the AI tools that run this system, the three rules I set up to use them, and the eight-step outline</p></li>
+    <li><span class="n">Slide 5</span><b><a href="#s05">1 · Plan</a></b><p>Problem, motivation, goal and scope on one page</p></li>
+    <li><span class="n">Slides 6–8</span><b><a href="#s06">2 · Requirements</a></b><p>The function table, functional requirements FR-1 to 7 (input, processing, output, acceptance), and non-functional requirements NFR-1 to 7 (measurable form, measured value, evidence)</p></li>
+    <li><span class="n">Slide 9</span><b><a href="#s09">3 · Use cases</a></b><p>Three actors (me, AI, others) and the seven functions</p></li>
+    <li><span class="n">Slides 10–18</span><b><a href="#s10">4 · Activities</a></b><p>One diagram per function, the real review screen, and all seven joined into one</p></li>
+    <li><span class="n">Slides 19–20</span><b><a href="#s19">5 · Classes</a></b><p>The functions become operations of the classes</p></li>
+    <li><span class="n">Slides 21–22</span><b><a href="#s21">6 · Dynamics</a></b><p>The sequence of one real loop, and the four states of a task</p></li>
+    <li><span class="n">Slides 23–24</span><b><a href="#s23">7 · DFD</a></b><p>How data flows through the seven processes</p></li>
+    <li><span class="n">Slides 25–27</span><b><a href="#s25">8 · Structure and components</a></b><p>Upper, middle and lower layers (with FR numbers), components and flow, and where the data stays</p></li>
+    <li><span class="n">Slides 28–30</span><b><a href="#s28">Closing</a></b><p>What each step produced, archi-board (the tool that drew the diagrams), and thanks</p></li>
+  </ol>
+</section>
+
+<section class="boards" id="story" aria-labelledby="h-story">
+  <div class="words" data-reveal>
+    <h2 id="h-story">Story board</h2>
+    <p>Before making the slides, I drew the same talk as twelve steps (why, how, with what, so what) on one board. Click a step to open one diagram and its explanation, or follow the steps in talk order.</p>
+    <p class="note">Drawn with archi-board, in Korean. Before publishing, I removed the quotes copied from my notes, the counting dates and my personal plans.</p>
+    <div class="acts"><a class="btn" href="/how-i-work/talk-ai-and-my-system/board/" hreflang="ko">Open the story board</a><a class="go" href="/en/work/archi-board/">More on archi-board</a></div>
+  </div>
+  <figure class="b-main" data-reveal>
+    <a class="plate dark" href="/how-i-work/talk-ai-and-my-system/board/" hreflang="ko" aria-label="Open the story board (Korean)"><img src="/how-i-work/talk-ai-and-my-system/img/board-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/board-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/board-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 50vw" width="1600" height="1000" loading="lazy" decoding="async" alt="The story board's first screen: four rows (why, how, with what, so what) with three steps each, twelve cells in all."></a>
+    <figcaption><b>Story map</b>Click one of the twelve cells and its diagram and explanation open on the right</figcaption>
+  </figure>
+</section>
+
+<section class="sec" aria-labelledby="h-after">
+  <div class="contact" data-reveal>
+    <div class="l">
+      <h2 id="h-after">Where this talk leads</h2>
+      <nav class="big-links" aria-label="Read next">
+        <a href="/how-i-work/ontology-board/" hreflang="ko">Ontology board <span>The eight-step drawings and word rules on one board (Korean)</span></a>
+        <a href="/en/how-i-work/ontology-kms/">Ontology and KMS <span>How work comes in, one real loop, from documents to knowledge</span></a>
+        <a href="/en/work/archi-board/">archi-board <span>The tool that drew the slides’ diagrams</span></a>
+        <a href="/en/how-i-work/">How I work <span>Four frames, and which tool gets which job</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/leejaeyeub/" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/jaeyeob98/" rel="me noopener">Instagram @jaeyeob98</a><a href="https://x.com/gamercross98" rel="me noopener">X @gamercross98</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
