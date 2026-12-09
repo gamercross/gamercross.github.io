@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI와 나의 시스템 · 15분 발표 · 일하는 법 · 이재엽 (gamercross)</title>
+<meta name="description" content="이재엽(gamercross)의 15분 발표 「AI와 함께 일하는 나의 시스템」. AI와 일하는 제 시스템을 시스템 분석 여덟 단계로 푼 장표 30장(발표 뒤 요구사항 · 시스템 구성을 더한 보강판)과, 열두 걸음 이야기 보드.">
+<link rel="canonical" href="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/talk-ai-and-my-system/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="AI와 나의 시스템 · 15분 발표 · 이재엽 (gamercross)">
+<meta property="og:description" content="AI와 일하는 제 시스템을 시스템 분석 여덟 단계로 푼 15분 발표. 요구사항 · 시스템 구성을 더한 보강판 장표 30장과 열두 걸음 이야기 보드.">
+<meta property="og:url" content="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/">
+<meta property="og:image" content="https://gamercross.github.io/how-i-work/talk-ai-and-my-system/img/og-talk.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="발표 첫 장: AI와 함께 일하는 나의 시스템">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#0E1118">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/how-i-work/talk-ai-and-my-system/talk.css">
+<script src="/assets/site.js" defer></script>
+<script src="/how-i-work/talk-ai-and-my-system/talk.js" defer></script>
+</head>
+<body data-page="how">
+<a class="skip" href="#deck">장표로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/#about" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/how-i-work/talk-ai-and-my-system/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-talk">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-talk">AI와 나의 시스템</h1>
+      <p class="what">AI와 함께 일하는 제 시스템을 시스템 분석 여덟 단계로 풀어 본 15분 발표입니다. 발표 뒤 요구사항과 시스템 구성을 더한 보강판 장표 30장과 이야기 보드를 싣습니다.</p>
+      <p class="note">수업에서 한 발표입니다. 장표는 발표한 26장에 기능 · 비기능 요구사항과 시스템 구성 장 넷을 더한 보강판이고, 이야기 보드는 공개하며 제 기록에서 옮긴 인용을 뺐습니다.</p>
+      <div class="acts"><a class="btn" href="#deck">장표 넘겨 보기</a><a class="go" href="/how-i-work/">일하는 법으로</a></div>
+    </div>
+    <nav class="toc cue" aria-label="장표 · 차례 · 이야기 보드">
+      <a href="#deck"><b>장표 30장</b> <span>넘겨 보기</span></a>
+      <a href="#outline"><b>여덟 단계로 푼 차례</b> <span>장 번호</span></a>
+      <a class="sub" href="/how-i-work/ontology-board/"><b>온톨로지 보드</b> <span>같은 그림을 보드 한 장으로</span></a>
+      <a href="#story"><b>이야기 보드</b> <span>열두 걸음</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap sec talk">
+
+<section class="deck" id="deck" aria-labelledby="h-deck" data-deck>
+  <div class="deck-head">
+    <h2 id="h-deck">장표 30장</h2>
+    <p>가로로 밀거나, 아래 단추나 ← → 로 넘깁니다. 장을 누르면 크게 열립니다. 발표 뒤에 더하거나 고친 장은 장 아래에 적어 두었습니다.</p>
+  </div>
+  <div class="deck-track" tabindex="0" role="region" aria-label="장표 30장, 가로로 넘김">
+      <figure class="slide" id="s01">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s01-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s01-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s01-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s01-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" fetchpriority="high" decoding="async" alt="표지. 위에 제 보드 앞면 한 줄(하는 일 · 프로그램이 하는 일), 아래 큰 제목과 이름 · 학교 · 사이트 주소"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>01</b>AI와 함께 일하는 나의 시스템</figcaption>
+      </figure>
+      <figure class="slide" id="s02">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s02-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s02-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s02-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s02-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="나(노랑 칸, 말 · 고름) → Orca 비서(적기 · 나누기) → Claude 에이전트(방마다 하나) → GitHub(기록 원천). 아래에 Aside(웹 · 메일 읽기), 스킬 · MCP(아키보드 · kordoc · devtools · pelova), 한도 때만 쓰는 점선 칸 안티그래비티(Gemini 예비)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>02</b>이 시스템을 돌리는 AI 도구</figcaption>
+      </figure>
+      <figure class="slide" id="s03">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s03-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s03-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s03-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s03-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="세 줄. 보고 한 장 → ① 확인 뒤에만 → 병합 · 발송(6 고르기), 스킬 · MCP → ② 관문 뒤에만 → 설치(5 확인하기), 맡길 일 → ③ 비서 봇 → 에이전트 하나씩(4 맡기기). 가운데 칸이 문"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>03</b>도구를 쓰려고 갖춘 규칙 셋</figcaption>
+      </figure>
+      <figure class="slide" id="s04">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s04-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s04-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s04-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s04-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="두 줄의 여덟 칸: 동기(노랑) → 기능 · 요구사항(분류 · 표 · FR · NFR) → 유스케이스 → 액티비티 → 클래스 → 동적 → DFD → 구조적 설계(계층 구조도 · 구성), 칸마다 내는 것"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>04</b>8단계와 단계마다 내는 것 <span class="nt">보강판에서 2 · 8단계의 내는 것에 FR · NFR · 구성을 더함</span></figcaption>
+      </figure>
+      <figure class="slide" id="s05">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s05-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s05-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s05-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s05-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="네 칸: 문제(같은 것 많음 · 문서 387 · 확인된 지식 0) → 동기(AI 몫 · 내 몫, 35칸 중 1칸) → 목표(노랑, 말 → 일 → 지식) → 범위(기능 7 · 8단계)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>05</b>계획서: 문제 · 동기 · 목표 · 범위</figcaption>
+      </figure>
+      <figure class="slide" id="s06">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s06-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s06-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s06-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s06-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="표: 기능 일곱마다 누가 · 들어오는 것 · 나오는 것. 예: 1 말하기는 나, 떠오른 것 → 말 한 줄"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>06</b>기능 설명 표</figcaption>
+      </figure>
+      <figure class="slide" id="s07">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s07-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s07-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s07-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s07-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="표: FR-1 말하기부터 FR-7 지식으로 올리기까지, 기능마다 입력 · 처리 · 출력 · 받아들일 기준. 예: FR-6 고르기는 보고 한 장을 받아 고를 것 2 ~ 4개를 버튼으로 묻고, 병합 · 제출 · 발송은 「예」 뒤에만"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>07</b>기능 요구사항 FR-1 ~ 7 <span class="nt">발표 뒤 보강판에서 더한 장</span></figcaption>
+      </figure>
+      <figure class="slide" id="s08">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s08-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s08-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s08-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s08-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="표: 개인정보 · 승인 · 되돌림 · 쓰임 · 가용과 복구 · 바깥 코드 · 추적, 품질마다 재는 꼴의 요구 · 발표 때 잰 값 · 근거 기록. 잰 값이 없는 것은 「잼 전」. 예: 지운 것 장부 14줄, 같이 도는 일꾼 2 이하, 매일 04:40 백업"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>08</b>비기능 요구사항 NFR-1 ~ 7 <span class="nt">발표 뒤 보강판에서 더한 장</span></figcaption>
+      </figure>
+      <figure class="slide" id="s09">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s09-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s09-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s09-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s09-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="유스케이스 다이어그램: 나의 시스템 경계 안에 기능 일곱, 바깥에 행위자 나 · AI · 남. 나는 1 · 6 · 7, AI는 2 · 3 · 4 · 5 · 7, 남은 2"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>09</b>표의 기능이 곧 유스케이스입니다</figcaption>
+      </figure>
+      <figure class="slide" id="s10">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s10-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s10-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s10-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s10-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="나 · AI 두 줄: 떠올리기 → 한 곳에 말하기 → [섞였으면] 한 줄씩 가르기 → 말 한 줄 넘김. 아래에 하면 · 움직여 · 보임 세 칸"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>10</b>액티비티 1 / 7: 말하기</figcaption>
+      </figure>
+      <figure class="slide" id="s11">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s11-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s11-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s11-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s11-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="남 · AI 두 줄: [내 말] 내 말 받기, [남의 것] 공고 · 답장 → 그대로 옮김 → 번호 붙여 적기"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>11</b>액티비티 2 / 7: 적기</figcaption>
+      </figure>
+      <figure class="slide" id="s12">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s12-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s12-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s12-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s12-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="장부 줄 읽기 → 맡은이 · 마감 → 네 칸 거르기 → 세 갈래(내 할 일 · AI 몫 · 남 기다림)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>12</b>액티비티 3 / 7: 나누기</figcaption>
+      </figure>
+      <figure class="slide" id="s13">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s13-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s13-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s13-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s13-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="일꾼 줄에 → [토큰 · 자리 없음] 기다림, [있으면] 일꾼 띄우기 → 코드 · 문서 → 결과 냄. 보임 칸에 병합된 PR 화면 조각"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>13</b>액티비티 4 / 7: 맡기기</figcaption>
+      </figure>
+      <figure class="slide" id="s14">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s14-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s14-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s14-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s14-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="결과 열기 → [바깥 코드] 관문 검사 → 끝 기준 보기 → [맞으면] 보고 한 장, [아니면] 다시 맡김"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>14</b>액티비티 5 / 7: 확인하기</figcaption>
+      </figure>
+      <figure class="slide" id="s15">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s15-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s15-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s15-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s15-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="AI · 나 두 줄: 버튼 질문 → 보고 보기 → [&quot;예&quot;] 병합 · 제출 · 발송, [보류] 멈춤"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>15</b>액티비티 6 / 7: 고르기</figcaption>
+      </figure>
+      <figure class="slide" id="s16">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s16-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s16-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s16-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s16-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="AI · 나 두 줄: 카드 초안 → 내 말로 설명 → [설명되면] 지식 올리기, [아니면] 정보로 남김 → 근거 잇기(점선)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>16</b>액티비티 7 / 7: 지식으로 올리기</figcaption>
+      </figure>
+      <figure class="slide" id="s17">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s17-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s17-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s17-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s17-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="판정 판 화면: 카드 &quot;AI는 초안과 속도를 맡고, 사람은 고르고 확인하고 책임진다&quot;와 맞다 · 고칠래 · 버려 · 모르겠어 · 합칠래 단추. 오른쪽에 누름 → 물음 → 적음(내 지식)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>17</b>실제 화면: 판정 판에서 고르고 올린다</figcaption>
+      </figure>
+      <figure class="slide" id="s18">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s18-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s18-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s18-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s18-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="나 · AI · 남 세 줄에 일곱 기능을 한 흐름으로: 1 말하기 → 2 적기 → 3 나누기 → [AI가 맡으면] 4 맡기기 → 5 확인하기, [내가 맡으면] 바로 → 6 고르기 → 7 지식으로 올리기"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>18</b>일곱을 합친 액티비티</figcaption>
+      </figure>
+      <figure class="slide" id="s19">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s19-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s19-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s19-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s19-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="클래스 다이어그램: 사람(말하기() · 고르기()), 장부 줄(적기()), 일(나누기() · 맡기기()), 결과(확인하기()), 줄기, 마감과 관계 · 다중도"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>19</b>기능은 클래스의 오퍼레이션입니다 (1 / 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s20">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s20-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s20-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s20-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s20-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="클래스 다이어그램 둘째 장: 사람 → 결정(고른 이: 늘 나) → 일 → 결과 → 지식 카드(지식으로 올리기()) → 원천 파일"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>20</b>기능은 클래스의 오퍼레이션입니다 (2 / 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s21">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s21-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s21-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s21-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s21-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="시퀀스: 나 · 비서 AI · 장부 · 일꾼 · GitHub. &quot;아키보드 다음 판 설계&quot; → 257번 줄 → AI 몫 → PR #55 → 틀린 말 하나 고쳐 올림 → &quot;추천대로, 합쳐&quot; → 병합"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>21</b>시퀀스: 실제로 돈 한 바퀴</figcaption>
+      </figure>
+      <figure class="slide" id="s22">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s22-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s22-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s22-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s22-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="상태도: 해야 함 → (4 맡기기) 하는 중 → (5 확인하기) [맞으면] 끝, [아니면] 다시. 막히면 기다림(내 고름 · 남의 답), 6 고르기로 하는 중에 돌아감"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>22</b>상태: 일의 네 상태</figcaption>
+      </figure>
+      <figure class="slide" id="s23">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s23-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s23-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s23-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s23-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="DFD: 나 → 1 말하기 → 2 적기 → D1 장부 → 3 나누기 → D2 일 목록, 남 → 2 적기(공고 · 답장)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>23</b>자료 흐름도: 처리 일곱 (1 / 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s24">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s24-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s24-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s24-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s24-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="DFD 둘째 장: D2 일 목록 → 4 맡기기 → 5 확인하기 → 보고 한 장 → 6 고르기 ↔ 나, 결정 → D2, 끝난 일 → 7 지식으로 올리기 → D3 지식 카드"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>24</b>자료 흐름도: 처리 일곱 (2 / 2)</figcaption>
+      </figure>
+      <figure class="slide" id="s25">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s25-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s25-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s25-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s25-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="구조도: 나의 시스템(노랑) → 받기 · 일하기 · 정하기 → 하위 일곱(1 말하기 FR-1 비서 창구, 2 적기 FR-2 장부, 3 나누기 FR-3 비서 AI, 4 맡기기 FR-4 문지기 · 일꾼, 5 확인하기 FR-5 관문, 6 고르기 FR-6 판정 판, 7 지식으로 올리기 FR-7 지식 카드)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>25</b>상위 · 중위 · 하위 계층 <span class="nt">보강판에서 하위 일곱에 FR 번호를 더함</span></figcaption>
+      </figure>
+      <figure class="slide" id="s26">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s26-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s26-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s26-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s26-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="나(노랑) → 물개 Home(비서 창구, FR-1 · 2 · 3) → 일꾼 줄(15분마다 문지기, FR-4 · NFR-4) → Orca 일꾼(작업 방 · 관문, FR-4 · 5 · NFR-6) → GitHub(PR · 병합, NFR-7). Home은 my-os 원천(장부 · 마감장부 · 확정 장 · 지식 카드, FR-2 · FR-7 · NFR-3)에 장부 한 줄을 적고, 일꾼은 판정 판 · 항목(FR-6 · FR-7 · NFR-2)에 보고 한 장을 올린다. 판정 판에서 「예」면 GitHub에 병합, 결정과 카드는 원천으로. 원천은 자동화 · 백업(매일 04:40, NFR-5)을 거쳐 비공개 GitHub로"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>26</b>시스템 구성: 구성 요소와 흐름 <span class="nt">발표 뒤 보강판에서 더한 장</span></figcaption>
+      </figure>
+      <figure class="slide" id="s27">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s27-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s27-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s27-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s27-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="왼쪽 큰 칸 이 맥: my-os 원천(장부 · 확정 장 · 지식 카드), 물개 집(일꾼 줄 · 문지기 · 지운 것 장부), Orca 작업 방, 녹음 · 받아쓰기(whisper.cpp, 밖으로 안 보냄) — NFR-1 · NFR-3. 오른쪽 셋으로 가는 화살표: 매일 04:40 백업 → 비공개 GitHub(NFR-5), 공개 규칙 점검 뒤 PR → 공개 GitHub(NFR-7), 맡긴 일에 든 글만 → 바깥 AI Claude · 제미나이(NFR-1 · NFR-6)"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>27</b>데이터가 머무는 곳 <span class="nt">발표 뒤 보강판에서 더한 장</span></figcaption>
+      </figure>
+      <figure class="slide" id="s28">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s28-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s28-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s28-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s28-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="여덟 칸에 단계마다 낸 것과 장 번호, 모두 체크 표시: 1단계 5장, 2단계 6 ~ 8장, 3단계 9장, 4단계 10 ~ 18장, 5단계 19 ~ 20장, 6단계 21 ~ 22장, 7단계 23 ~ 24장, 8단계 25 ~ 27장"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>28</b>여덟 단계마다 낸 것 <span class="nt">보강판에서 장 번호를 이 차례에 맞춤</span></figcaption>
+      </figure>
+      <figure class="slide" id="s29">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s29-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s29-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s29-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s29-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="아키보드 화면: 아키보드 한눈에 보기(지키는 것 · 누가 쓰나 · 무엇을 보나 · 어떤 차례로 · 무엇이 받쳐 주나). 오른쪽에 누름 카드 → 열림 설명 · 그림"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>29</b>이 그림들을 그린 도구: 아키보드</figcaption>
+      </figure>
+      <figure class="slide" id="s30">
+        <a class="pic" href="/how-i-work/talk-ai-and-my-system/img/s30-1600.webp"><img src="/how-i-work/talk-ai-and-my-system/img/s30-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/s30-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/s30-1600.webp 1600w" sizes="(max-width: 1300px) 94vw, 1200px" width="1600" height="900" loading="lazy" decoding="async" alt="감사합니다. 이름과 사이트 주소"><span class="vh"> (크게 보기)</span></a>
+        <figcaption><b>30</b>감사합니다</figcaption>
+      </figure>
+  </div>
+  <div class="deck-ctl">
+    <button type="button" data-prev>이전 장</button>
+    <button type="button" data-next>다음 장</button>
+    <p class="deck-now" aria-live="polite"><span class="vh">지금 장 </span><b data-now>01</b> / 30</p>
+  </div>
+</section>
+
+<section class="story" id="outline" aria-labelledby="h-outline">
+  <div class="l" data-reveal>
+    <h2 id="h-outline">여덟 단계로 푼 차례</h2>
+    <p>계획서의 동기 한 줄에서 시작해 기능 일곱을 정하고, 같은 일곱 이름으로 유스케이스 · 액티비티 · 클래스 · 시퀀스 · DFD · 구조도를 차례로 그렸습니다. 단계마다 낸 그림이 다음 단계의 재료가 됩니다.</p>
+    <p class="note">발표 뒤 보강판에서 2단계에 요구사항 표 둘(7 · 8장), 8단계에 시스템 구성 그림 둘(26 · 27장)을 더하고, 4 · 25 · 28장의 글 몇 자를 그에 맞췄습니다. 나머지는 발표 때 그대로입니다.</p>
+    <div class="acts"><a class="btn" href="/how-i-work/ontology-board/">온톨로지 보드 열기</a></div>
+  </div>
+  <ol class="rows" data-reveal>
+    <li><span class="n">1 ~ 4장</span><b><a href="#s01">처음</a></b><p>표지, 이 시스템을 돌리는 AI 도구, 도구를 쓰려고 갖춘 규칙 셋, 여덟 단계 차례</p></li>
+    <li><span class="n">5장</span><b><a href="#s05">1단계 계획서</a></b><p>문제 · 동기 · 목표 · 범위 한 장</p></li>
+    <li><span class="n">6 ~ 8장</span><b><a href="#s06">2단계 기능 · 요구사항</a></b><p>기능 설명 표, 기능 요구사항 FR-1 ~ 7(입력 · 처리 · 출력 · 받아들일 기준), 비기능 요구사항 NFR-1 ~ 7(재는 꼴 · 잰 값 · 근거)</p></li>
+    <li><span class="n">9장</span><b><a href="#s09">3단계 유스케이스</a></b><p>행위자 셋(나 · AI · 남)과 기능 일곱</p></li>
+    <li><span class="n">10 ~ 18장</span><b><a href="#s10">4단계 액티비티</a></b><p>기능마다 한 장씩 일곱, 실제 판정 판 화면, 일곱을 합친 한 장</p></li>
+    <li><span class="n">19 ~ 20장</span><b><a href="#s19">5단계 클래스</a></b><p>기능이 클래스의 오퍼레이션이 된다</p></li>
+    <li><span class="n">21 ~ 22장</span><b><a href="#s21">6단계 동적</a></b><p>실제로 돈 한 바퀴의 시퀀스와 일의 네 상태</p></li>
+    <li><span class="n">23 ~ 24장</span><b><a href="#s23">7단계 DFD</a></b><p>처리 일곱의 자료 흐름</p></li>
+    <li><span class="n">25 ~ 27장</span><b><a href="#s25">8단계 구조적 설계 · 구성</a></b><p>상위 · 중위 · 하위 계층(FR 번호), 구성 요소와 흐름, 데이터가 머무는 곳</p></li>
+    <li><span class="n">28 ~ 30장</span><b><a href="#s28">끝</a></b><p>단계마다 낸 것, 그림을 그린 도구 아키보드, 감사 인사</p></li>
+  </ol>
+</section>
+
+<section class="boards" id="story" aria-labelledby="h-story">
+  <div class="words" data-reveal>
+    <h2 id="h-story">이야기 보드</h2>
+    <p>장표를 만들기 전에, 같은 발표를 열두 걸음(왜 · 어떻게 · 무엇으로 · 그래서)으로 먼저 그린 보드입니다. 칸을 누르면 다이어그램 하나와 설명이 열리고, 발표 차례대로 따라갈 수도 있습니다.</p>
+    <p class="note">아키보드로 그렸습니다. 공개하며 제 기록에서 옮긴 인용과 센 날짜, 개인 계획을 뺐습니다.</p>
+    <div class="acts"><a class="btn" href="/how-i-work/talk-ai-and-my-system/board/">이야기 보드 열기</a><a class="go" href="/work/archi-board/">archi-board 자세히</a></div>
+  </div>
+  <figure class="b-main" data-reveal>
+    <a class="plate dark" href="/how-i-work/talk-ai-and-my-system/board/" aria-label="이야기 보드 열기"><img src="/how-i-work/talk-ai-and-my-system/img/board-960.webp" srcset="/how-i-work/talk-ai-and-my-system/img/board-960.webp 960w, /how-i-work/talk-ai-and-my-system/img/board-1600.webp 1600w" sizes="(max-width: 1080px) 94vw, 50vw" width="1600" height="1000" loading="lazy" decoding="async" alt="이야기 보드 첫 화면. 왜 · 어떻게 · 무엇으로 · 그래서 네 줄에 걸음이 셋씩, 모두 열두 칸이 놓여 있다."></a>
+    <figcaption><b>이야기 지도</b>열두 칸 가운데 하나를 누르면 오른쪽에 그림과 설명이 열립니다</figcaption>
+  </figure>
+</section>
+
+<section class="sec" aria-labelledby="h-after">
+  <div class="contact" data-reveal>
+    <div class="l">
+      <h2 id="h-after">이 발표로 가는 곳</h2>
+      <nav class="big-links" aria-label="이어서 볼 곳">
+        <a href="/how-i-work/ontology-board/">온톨로지 보드 <span>여덟 단계 그림과 낱말 약속을 보드 한 장으로</span></a>
+        <a href="/how-i-work/ontology-kms/">온톨로지와 KMS <span>일이 오는 길 · 실제 한 바퀴 · 문서에서 지식까지</span></a>
+        <a href="/work/archi-board/">archi-board <span>장표의 그림을 그린 도구</span></a>
+        <a href="/how-i-work/">일하는 법 <span>틀 넷 · 어느 도구에 무엇을 맡기나</span></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" rel="me noopener">GitHub</a><a href="https://www.linkedin.com/in/leejaeyeub/" rel="me noopener">LinkedIn</a><a href="https://www.instagram.com/jaeyeob98/" rel="me noopener">Instagram @jaeyeob98</a><a href="https://x.com/gamercross98" rel="me noopener">X @gamercross98</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
