@@ -266,3 +266,10 @@ const award = {
     }), { threshold: 0.4 }).observe(box);
   });
 })();
+
+// 첫 장의 옛 # 주소: 안쪽으로 옮긴 절(작품 목록 · 수상 · 일하는 법 · 소개)로 넘긴다. 첫 장에 남은 #work · #contact는 그대로 둔다
+(() => {
+  if (document.body.dataset.page !== 'home' || !location.hash) return;
+  const to = { archi: 'work/#archi', more: 'work/#more', floe: 'work/#floe', dotci: 'work/#dotci', minimall: 'work/#minimall', awards: 'about/#awards', how: 'about/#how', about: 'about/#about', design: 'about/#design', dev: 'about/#dev', career: 'about/#career' }[location.hash.slice(1)];
+  if (to) location.replace((EN ? '/en/' : '/') + to);
+})();

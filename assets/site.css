@@ -684,3 +684,88 @@ a.plate { display: block; cursor: zoom-in; }
 /* 첫 장: 앞 줄이 반만 찼으면 작품 쪽이 있는 영상(코리밍)을 그 옆 반 줄에 둔다(site.js가 half · half-m을 붙인다) */
 @media (min-width: 1081px) { .works:not(.wide) .work.k-video.own.half { grid-column: span 6; display: block; margin-top: 0; } .works:not(.wide) .work.k-video.own.half > .value { margin-top: 8px; } .works:not(.wide) .work.k-video.own.half > .meta { margin-top: 4px; } }
 @media (min-width: 761px) and (max-width: 1080px) { .works:not(.wide) .work.k-video.own.half-m { grid-column: span 6; display: block; margin-top: 0; } .works:not(.wide) .work.k-video.own.half-m > .value { margin-top: 8px; } .works:not(.wide) .work.k-video.own.half-m > .meta { margin-top: 4px; } }
+
+/* ── 첫 장 새 판 (2026-12-16): 이름 · 방향 한 줄 → 다섯 층 그림 → 수상 한 줄 · 연락 ──
+   폰(390)에서 한 화면 안. 긴 글은 /work/ · /about/ · 다섯 층 보드(/layers/) 안에 있다.
+   새 꼴은 모두 hm- 아래로 좁혀 쓴다(같이 쓰는 꼴을 건드리지 않는다). 노랑은 그림의 시작 칸(설계) 하나 */
+.hm-top .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); align-items: end; padding-top: clamp(20px, 5vw, 72px); }
+.hm-top h1 { grid-column: 1 / span 5; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .35em; font-size: clamp(40px, 6vw, 80px); font-weight: var(--weight-d); line-height: 1.08; letter-spacing: -0.04em; }
+.hm-top h1 span { font-size: var(--t-m); font-weight: 400; letter-spacing: 0; color: var(--faint); }
+.hm-top .aim { grid-column: 6 / -1; font-size: clamp(22px, 2.9vw, 40px); font-weight: var(--weight-h); line-height: 1.3; letter-spacing: -0.03em; text-wrap: balance; }
+.hm-top .prep { grid-column: 6 / -1; margin-top: 8px; font-size: var(--t-m); line-height: 1.5; color: var(--muted); }
+.hm-sys { margin-top: clamp(28px, 5vw, 72px); }
+.hm-sys .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px; }
+.hm-sys .head h2 { font-size: var(--t-m); line-height: 1.4; }
+.hm-sys .head p { color: var(--muted); font-size: var(--t-s); }
+.hm-layers { margin-top: 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 40px; }
+.hm-layers a { display: grid; grid-template-rows: auto 1fr; gap: 16px; height: 100%; text-decoration: none; }
+.hm-layers .ly { position: relative; display: grid; align-content: center; gap: 2px; min-height: 96px; padding: 16px 20px; background: var(--surface-2); transition: background var(--t-fast) var(--ease); }
+.hm-layers .ly b { font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; line-height: 1.3; }
+.hm-layers .ly span { font-size: var(--t-s); line-height: 1.4; color: var(--muted); }
+.hm-layers li:first-child .ly { background: var(--accent); color: var(--on-accent); }
+.hm-layers li:first-child .ly span { color: var(--on-accent); }
+/* 층 사이 화살표: 앞 층에서 이 층으로 */
+.hm-layers li + li .ly::before { content: ""; position: absolute; right: calc(100% + 6px); top: 50%; width: 28px; height: 11px; translate: 0 -50%; background: var(--muted); clip-path: polygon(0 4.75px, 19px 4.75px, 19px 0, 100% 5.5px, 19px 100%, 19px 6.25px, 0 6.25px); }
+.hm-layers .ws { display: grid; align-content: start; justify-items: start; gap: 6px; }
+.hm-layers .ws b { font-weight: 600; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.hm-layers .ws > span { color: var(--muted); font-size: var(--t-s); line-height: 1.5; }
+/* 아직 없는 것: 점선 칸 + '준비 중' 글 (색만으로 알리지 않는다) */
+.hm-layers .ws .soon { display: grid; gap: 2px; padding: 8px 12px; outline: 1.5px dashed var(--faint); outline-offset: -1.5px; text-decoration: none; }
+.hm-layers .soon small { font-weight: 400; font-size: var(--t-s); color: var(--muted); }
+.hm-layers a:hover .ly { background: color-mix(in srgb, var(--surface-2) 84%, var(--ink)); }
+.hm-layers li:first-child a:hover .ly { background: color-mix(in srgb, var(--accent) 84%, var(--ink)); }
+.hm-layers a:hover .ws b { text-decoration-color: var(--ink); }
+.hm-layers a:hover .soon { outline-color: var(--ink); }
+.hm-layers a:active .ly { transform: scale(.99); }
+.hm-layers li { animation: rise var(--t-enter) var(--ease) both; }
+.hm-layers li:nth-child(2) { animation-delay: .07s; }
+.hm-layers li:nth-child(3) { animation-delay: .14s; }
+.hm-layers li:nth-child(4) { animation-delay: .21s; }
+.hm-layers li:nth-child(5) { animation-delay: .28s; }
+.hm-sys .acts { margin-top: 20px; }
+.hm-end { margin-top: clamp(4px, 3vw, 40px); }
+.hm-end .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 40px; }
+.hm-end .won a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 44px; padding-block: 10px; color: var(--muted); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.hm-end .won b { color: var(--ink); font-weight: 600; }
+.hm-end .won a:hover { text-decoration-color: var(--ink); }
+.hm-end .reach { display: flex; flex-wrap: wrap; gap: 0 28px; }
+/* 만든 것 전부(/work/) 머리 */
+.pg { margin-top: clamp(40px, 6vw, 88px); }
+.pg .sec-head { margin-bottom: 0; }
+.pg .sec-head h1 { font-size: var(--t-l); line-height: 1.2; letter-spacing: -0.03em; }
+@media (max-width: 1080px) {
+  .hm-top h1, .hm-top .aim, .hm-top .prep { grid-column: 1 / -1; }
+  .hm-top .aim { margin-top: 12px; letter-spacing: 0; }
+  .hm-layers { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .hm-layers a { grid-template-columns: 9em minmax(0, 1fr); grid-template-rows: none; gap: 20px; align-items: center; height: auto; }
+  .hm-layers .ly { min-height: 64px; padding: 8px 16px; }
+  .hm-layers li + li .ly::before { right: auto; left: 50%; top: auto; bottom: calc(100% + 1.5px); width: 12px; height: 7px; translate: -50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+}
+@media (max-width: 760px) {
+  .hm-top .prep { font-size: var(--t-b); margin-top: 4px; }
+  .hm-sys .head .wide { display: none; }
+  .hm-sys .head h2 { font-size: 18px; }
+  .hm-layers { margin-top: 12px; }
+  .hm-layers a { grid-template-columns: 6.6em minmax(0, 1fr); gap: 14px; }
+  .hm-layers .ly { min-height: 56px; padding: 6px 12px; }
+  .hm-layers .ly b { font-size: 17px; }
+  .hm-layers .ly span { font-size: 12px; }
+  .hm-layers .ws { gap: 2px; }
+  .hm-layers .ws b { font-size: 16px; }
+  .hm-layers .ws > span { font-size: 13px; line-height: 1.4; }
+  .hm-layers .ws .soon { padding: 4px 10px; }
+  .hm-layers .soon small { font-size: 13px; }
+  .hm-sys .acts { margin-top: 8px; gap: 0 24px; }
+  .hm-end .reach { gap: 0 24px; }
+}
+@media (max-width: 760px) {
+  .hm-end .won a { font-size: 15px; }
+  /* 영어판: 층 이름 칸을 조금 넓혀 물음이 한 줄에 들게 한다 */
+  .hm-top:lang(en) .prep { font-size: 15px; }
+  .hm-layers:lang(en) a { grid-template-columns: 7.4em minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hm-sys { margin-top: 24px; }
+  .hm-top:lang(en) .aim { font-size: 20px; }
+  .hm-sys:lang(en) .head h2 { font-size: 16px; }
+}
