@@ -23,7 +23,7 @@ window.SHOWCASE = {
       id: 'archi-board', cat: 'ai', title: ['Archi Board', 'Archi Board'],
       line: ['코드와 문서를 읽어 아키텍처 보드 한 장을 그리는 Claude Code 스킬', 'A Claude Code skill that reads code and documents and draws one architecture board'],
       role: ['혼자 만듦', 'Built alone'],
-      pic: { src: '/assets/img/archi-back-960.webp', srcset: '/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w', w: 1600, h: 1000, alt: ['archi-board 예시 보드의 뒷면. 가운데 객체 지도에 쓰는 사람 · 보는 화면 · 만드는 도구 부품 카드가 놓이고, 둘레에 데이터 흐름 · 시퀀스 · 요구 분석 창이 이어져 있다', 'Back of the archi-board sample board: an object map in the middle with part cards for users, screens, and tools, surrounded by data-flow, sequence, and requirements frames'] },
+      pic: { src: '/assets/img/archi-back-960.webp', srcset: '/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w', w: 1600, h: 1000, dark: true, alt: ['archi-board 예시 보드의 뒷면. 가운데 객체 지도에 쓰는 사람 · 보는 화면 · 만드는 도구 부품 카드가 놓이고, 둘레에 데이터 흐름 · 시퀀스 · 요구 분석 창이 이어져 있다', 'Back of the archi-board sample board: an object map in the middle with part cards for users, screens, and tools, surrounded by data-flow, sequence, and requirements frames'] },
       why: {
         quote: ['멘토링을 받으며 소프트웨어 공학에 대해서 공부하고 시스템을 기획할려고 할때 어떤 기법으로 공부를 했고 작업을 위해서 시각화된 자료를 만드는 방법을 클로드 스킬로 만들어본 과정이다', 'I studied software engineering with a mentor. When I set out to plan a system, I turned the methods I learned, and my way of drawing the work, into a Claude skill. This is that process.'],
         text: ['내 시스템의 기획을 그림으로 정리할 수 있게 됐습니다. 사용자가 쓰는 시스템을 기획하는 도구입니다.', 'Now I can lay out a system plan as a picture. It’s a tool for planning systems people actually use.'],
@@ -54,7 +54,7 @@ window.SHOWCASE = {
       id: 'knowledge-engine', cat: 'ai', title: ['Knowledge Engine', 'Knowledge Engine'],
       line: ['생각 · 작업 · 일정 기록을 정보에서 지식으로 올리는 스킬 여덟', 'Eight skills that raise records of thought, work, and schedule from information to knowledge'],
       role: ['혼자 만듦', 'Built alone'],
-      pic: { src: '/assets/img/ke-ui-960.webp', srcset: '/assets/img/ke-ui-960.webp 960w, /assets/img/ke-ui-1600.webp 1600w', w: 1600, h: 1000, alt: ['knowledge-engine 구조 보드의 앞면. 누가 쓰나, 하는 일, 프로그램이 하는 일, 프로그램, 남는 것 다섯 층에 상자가 놓이고 선으로 이어진다', 'Front of the knowledge-engine structure board, in Korean: boxes in five layers (who uses it, what gets done, what the program does, programs, what remains) linked by lines'] },
+      pic: { src: '/assets/img/ke-ui-960.webp', srcset: '/assets/img/ke-ui-960.webp 960w, /assets/img/ke-ui-1600.webp 1600w', w: 1600, h: 1000, dark: true, alt: ['knowledge-engine 구조 보드의 앞면. 누가 쓰나, 하는 일, 프로그램이 하는 일, 프로그램, 남는 것 다섯 층에 상자가 놓이고 선으로 이어진다', 'Front of the knowledge-engine structure board, in Korean: boxes in five layers (who uses it, what gets done, what the program does, programs, what remains) linked by lines'] },
       why: {
         quote: ['내 생각 작업(깃허브) 일정 (구글 캘린더) 가 모여서 하나의 목적에 일정들이나 기대정렬 7단계가 정확하게 다 채워지고 내가 예를 누르면 지식으로 되는 엔진이 여기야', 'My thoughts, my work (GitHub) and my schedule (Google Calendar) come together. For one purpose, the schedule and the seven alignment questions get filled in exactly, and when I press yes it becomes knowledge. That engine is this one.'],
         text: ["생각 · 작업 · 일정이 한곳에 모이고, 제가 '예'를 한 것만 지식으로 남습니다.", 'My thoughts, work and schedule come together in one place, and only what I say yes to stays as knowledge.'],
@@ -118,9 +118,9 @@ window.SHOWCASE = {
       id: 'portfolio-roadmap', cat: 'web', title: ['포트폴리오 · 커리어 로드맵', 'Portfolio · career roadmap'],
       line: ['만든 것 · 디자인 · 일하는 법을 싣는 제 사이트와, 진로 계획을 적은 로드맵', 'My site for what I made, my design work, and how I work, plus a roadmap of my career plan'],
       role: ['혼자 (짓는 일은 AI와)', 'Alone (built with AI)'],
-      pic: { src: '/assets/img/og-home.jpg', w: 1200, h: 630, whole: true, alt: ['gamercross 포트폴리오 첫 화면. 짙은 바탕에 흰 굵은 첫 문장 두 줄', 'First screen of the gamercross portfolio, in Korean: two lines of bold white text on a dark background'] },
+      pic: { src: '/assets/img/og-home.jpg', w: 1200, h: 630, whole: true, alt: ['gamercross 포트폴리오 첫 화면. 회색 종이 바탕에 먹색 굵은 이름 이재엽과 방향 한 줄, 아래에 다섯 층 차례', 'First screen of the gamercross portfolio, in Korean: the name in bold ink on grey paper with a one-line aim, and the five layers below'] },
       shown: {
-        pics: [{ src: '/assets/img/og-home.jpg', w: 1200, h: 630, cap: ['포트폴리오 첫 화면', 'Portfolio, first screen'], alt: ['gamercross 포트폴리오 첫 화면. 짙은 바탕에 흰 굵은 첫 문장 두 줄', 'First screen of the gamercross portfolio, in Korean: two lines of bold white text on a dark background'] }],
+        pics: [{ src: '/assets/img/og-home.jpg', w: 1200, h: 630, cap: ['포트폴리오 첫 화면', 'Portfolio, first screen'], alt: ['gamercross 포트폴리오 첫 화면. 회색 종이 바탕에 먹색 굵은 이름 이재엽과 방향 한 줄, 아래에 다섯 층 차례', 'First screen of the gamercross portfolio, in Korean: the name in bold ink on grey paper with a one-line aim, and the five layers below'] }],
         links: [
           { name: ['포트폴리오', 'Portfolio'], label: ['gamercross.github.io', 'gamercross.github.io/en'], url: ['/', '/en/'] },
           { name: ['로드맵', 'Roadmap'], label: ['gamercross.github.io/career-roadmap', 'gamercross.github.io/career-roadmap/en'], url: ['/career-roadmap/', '/career-roadmap/en/'] },

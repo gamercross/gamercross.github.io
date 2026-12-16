@@ -58,6 +58,7 @@ const award = {
     } else if (w.img) {
       const im = new Image(w.w, w.h); im.src = w.img; if (w.srcset) { im.srcset = w.srcset; im.sizes = '(max-width: 760px) 92vw, 46vw'; }
       im.alt = w.alt || ''; im.loading = 'lazy'; im.decoding = 'async'; box.append(im);
+      if (w.dark) box.classList.add('dark');   // 어두운 결로 찍은 보드 그림: site.css가 밝기를 뒤집어 보인다
     }
     return box;
   };
@@ -265,4 +266,11 @@ const award = {
       if (e.isIntersecting && !userPaused) play(); else if (!e.isIntersecting) v.pause();
     }), { threshold: 0.4 }).observe(box);
   });
+})();
+
+// 첫 장의 옛 # 주소: 안쪽으로 옮긴 절(작품 목록 · 수상 · 일하는 법 · 소개)로 넘긴다. 첫 장에 남은 #work · #contact는 그대로 둔다
+(() => {
+  if (document.body.dataset.page !== 'home' || !location.hash) return;
+  const to = { archi: 'work/#archi', more: 'work/#more', floe: 'work/#floe', dotci: 'work/#dotci', minimall: 'work/#minimall', awards: 'about/#awards', how: 'about/#how', about: 'about/#about', design: 'about/#design', dev: 'about/#dev', career: 'about/#career' }[location.hash.slice(1)];
+  if (to) location.replace((EN ? '/en/' : '/') + to);
 })();
