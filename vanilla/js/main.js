@@ -66,11 +66,7 @@ const drawTheme = () => {
 
 // ── 그리기 2: 위 메뉴 · 맨 위로 단추 ────────────────────────
 const drawMenu = () => {
-  if (state.menuOpen) {
-    menu.classList.add('active');
-  } else {
-    menu.classList.remove('active');
-  }
+  menu.classList.toggle('active', state.menuOpen);   // 펼침이면 붙이고, 접힘이면 뗀다
   menuBtn.setAttribute('aria-expanded', String(state.menuOpen));
 };
 
