@@ -53,41 +53,119 @@
 </header>
 <main>
 
-<section class="hm-top" aria-labelledby="h-me">
+<!-- 첫 화면: 누구 · 무엇을 · 어디를 누르나. 이름이 가장 크고, 단추는 하나 -->
+<section class="hm-hero" aria-labelledby="h-me">
   <div class="wrap">
-    <h1 id="h-me">이재엽 <span lang="en">gamercross</span></h1>
-    <p class="aim">AI 시대에 <span class="nw">설계 · 문서 · 지식을</span> <span class="nw">잇는 사람이 된다</span></p>
-    <p class="prep">지식 증강을 공부하고 준비하고 있습니다.</p>
-  </div>
-</section>
-
-<section class="hm-sys" id="work" aria-labelledby="h-sys">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-sys">지금 향하는 곳은 <span class="nw">내 기록에 답하는 서비스</span></h2>
-      <p>아직 만드는 중입니다. 만든 것을 다섯 층에 놓았습니다. <span class="wide">층을 누르면 그 층의 보드가 열립니다.</span></p>
+    <h1 id="h-me" style="--i:0">이재엽 <span lang="en">gamercross</span></h1>
+    <div class="hm-say">
+      <p class="hm-aim" style="--i:1">AI 시대에 설계 · 문서 · 지식을 잇는 사람이 된다</p>
+      <p class="hm-prep" style="--i:2">지금은 내 기록에 답하는 서비스를 다섯 층으로 짓고 있습니다.</p>
+      <a class="hm-go" href="#design" style="--i:3">다섯 층 보기</a>
     </div>
-    <!-- 다섯 층: 층 이름 · 대표 작품 · 같은 층의 작품. 글은 /layers/board-data.js와 같은 말을 쓴다. 고칠 때는 두 곳을 같이 고친다 -->
-    <ol class="hm-layers" aria-label="다섯 층. 왼쪽에서 오른쪽으로 이어집니다">
-      <li><a href="/layers/design/"><span class="ly"><b>설계</b><span>무엇을 왜 만드나</span></span><span class="ws"><b>archi-board</b><span>Floe, 대시보드 · 워크플로, PELOVA</span></span><span class="vh"> — 설계 층 보드 열기</span></a></li>
-      <li><a href="/layers/server/"><span class="ly"><b>서버</b><span>돌아가게 한다</span></span><span class="ws"><b class="soon">Java · Spring 서버 <small>2027 1학기 · 준비 중</small></b><span>코디세이 미션, 백엔드 네 단계</span></span><span class="vh"> — 서버 층 보드 열기</span></a></li>
-      <li><a href="/layers/data/"><span class="ly"><b>데이터</b><span>모으고 증명한다</span></span><span class="ws"><b>서울 기온 분석</b><span>공부 기록 · 원리 책</span></span><span class="vh"> — 데이터 층 보드 열기</span></a></li>
-      <li><a href="/layers/answer/"><span class="ly"><b>답하기</b><span>근거 붙여 답한다</span></span><span class="ws"><b lang="en">knowledge-engine</b><span>온톨로지 보드, 데이터 AI 비서</span></span><span class="vh"> — 답하기 층 보드 열기</span></a></li>
-      <li><a href="/layers/show/"><span class="ly"><b>보여 주기</b><span>남에게 설명한다</span></span><span class="ws"><b>포트폴리오 · 로드맵</b><span>DOTCI, MiniMall, 코리밍 편집, 디자인 · 영상, AI 브랜드 광고, CES 2027 준비 지도</span></span><span class="vh"> — 보여 주기 층 보드 열기</span></a></li>
-    </ol>
-    <div class="acts"><a class="go" href="/work/">만든 것 전부</a><a class="go" href="/about/">소개</a><a class="go" href="/how-i-work/">일하는 법</a></div>
+    <nav class="hm-index" aria-label="다섯 층">
+      <ol>
+        <li style="--i:4"><a href="#design"><b>설계</b><span>무엇을 왜 만드나</span></a></li>
+        <li class="yet" style="--i:5"><a href="#server"><b>서버</b><span>준비 중</span></a></li>
+        <li style="--i:6"><a href="#data"><b>데이터</b><span>모으고 증명한다</span></a></li>
+        <li style="--i:7"><a href="#answer"><b>답하기</b><span>근거 붙여 답한다</span></a></li>
+        <li style="--i:8"><a href="#show"><b>보여 주기</b><span>남에게 설명한다</span></a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
-<section class="hm-end" aria-label="수상과 연락">
+<!-- 층 하나 = 화면 하나: 큰 그림 하나 · 제목 한 줄 · 말 두 줄 · 갈 곳 하나. 글은 /layers/board-data.js와 같은 뜻으로 쓴다 -->
+<div class="hm-layers" id="work">
   <div class="wrap">
-    <p class="won"><a href="/about/#awards"><b>수상</b> 교내상 1위 · 2위 둘, 대외수상 본선 우수상</a></p>
-    <nav class="reach" id="contact" aria-label="연락">
-      <a class="go" href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (새 창)</span></a>
-      <a class="go" href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (새 창)</span></a>
-      <a class="go" href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram<span class="vh"> (새 창)</span></a>
-      <a class="go" href="https://x.com/gamercross98" target="_blank" rel="me noopener">X<span class="vh"> (새 창)</span></a>
-    </nav>
+    <section class="hm-layer" id="design" aria-labelledby="h-design">
+      <div class="hm-txt">
+        <h2 id="h-design">설계</h2>
+        <p class="hm-ask">무엇을 왜 만드는지 먼저 정합니다</p>
+        <p class="hm-what">구조를 그림과 문서로 남겨, 처음 보는 사람도 따라올 수 있게 합니다.</p>
+        <p class="hm-rep"><b lang="en">archi-board</b><span>코드와 문서를 읽어 아키텍처 보드 한 장을 그리는 스킬입니다.</span></p>
+        <a class="hm-more" href="/layers/design/">설계 층 보드 열기</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/design/" tabindex="-1"><img src="/assets/img/hm-archi-1840.webp" srcset="/assets/img/hm-archi-960.webp 960w, /assets/img/hm-archi-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="archi-board 예시 보드: 지키는 것, 누가 쓰나, 무엇을 보나, 어떤 차례로 만드나가 층마다 상자로 놓인 그림" width="1840" height="1150"></a>
+      </figure>
+    </section>
+    <section class="hm-layer flip" id="server" aria-labelledby="h-server">
+      <div class="hm-txt">
+        <h2 id="h-server">서버</h2>
+        <p class="hm-ask">정한 것을 실제로 돌아가게 합니다</p>
+        <p class="hm-what">다섯 층 가운데 가장 비어 있는 층이고, 지금 준비하고 있습니다.</p>
+        <p class="hm-rep"><b>Java · Spring 서버</b><span>2027년 1학기에 옮기려고 준비하고 있습니다.</span></p>
+        <a class="hm-more" href="/layers/server/">서버 층 보드 열기</a>
+      </div>
+      <figure class="hm-pic none">
+        <p>아직 보여 드릴 화면이 없습니다</p>
+      </figure>
+    </section>
+    <section class="hm-layer" id="data" aria-labelledby="h-data">
+      <div class="hm-txt">
+        <h2 id="h-data">데이터</h2>
+        <p class="hm-ask">모으고, 숫자로 증명합니다</p>
+        <p class="hm-what">기록을 모아 정리하고, 말한 것을 그림과 숫자로 뒷받침합니다.</p>
+        <p class="hm-rep"><b>서울 기온 분석</b><span>두 해의 날짜별 기온을 모아 정제 · 분석하고 대시보드로 보여 줍니다.</span></p>
+        <a class="hm-more" href="/layers/data/">데이터 층 보드 열기</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/data/" tabindex="-1"><img src="/assets/img/hm-seoul-1280.webp" srcset="/assets/img/hm-seoul-800.webp 800w, /assets/img/hm-seoul-1280.webp 1280w" sizes="(max-width: 1080px) 100vw, 900px" alt="서울 일별 기온 시계열 대시보드: 두 해의 기온 곡선과 평균 · 최고 · 최저 숫자" width="1280" height="900" loading="lazy" decoding="async" style="object-position:50% 46%"></a>
+      </figure>
+    </section>
+    <section class="hm-layer flip" id="answer" aria-labelledby="h-answer">
+      <div class="hm-txt">
+        <h2 id="h-answer">답하기</h2>
+        <p class="hm-ask">근거를 붙여 답합니다</p>
+        <p class="hm-what">모아 둔 기록에서 답을 찾고, 어디서 왔는지 함께 보여 줍니다.</p>
+        <p class="hm-rep"><b lang="en">knowledge-engine</b><span>기록(생각 · 작업 · 일정)을 정보에서 지식으로 올리는 스킬 여덟 벌입니다.</span></p>
+        <a class="hm-more" href="/layers/answer/">답하기 층 보드 열기</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/answer/" tabindex="-1"><img src="/assets/img/hm-ke-1840.webp" srcset="/assets/img/hm-ke-960.webp 960w, /assets/img/hm-ke-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="knowledge-engine 보드: 기록이 쌓여 정리, 지식, 지혜, 확정으로 올라가는 차례" width="1840" height="1150" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+    <section class="hm-layer" id="show" aria-labelledby="h-show">
+      <div class="hm-txt">
+        <h2 id="h-show">보여 주기</h2>
+        <p class="hm-ask">남이 알 수 있게 설명합니다</p>
+        <p class="hm-what">만든 것을 처음 보는 사람도 한 장으로 알 수 있게 싣습니다.</p>
+        <p class="hm-rep"><b>포트폴리오 · 로드맵</b><span>만든 것과 진로 계획을 싣는 곳입니다.</span></p>
+        <a class="hm-more" href="/layers/show/">보여 주기 층 보드 열기</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/show/" tabindex="-1"><img src="/assets/img/hm-layers-1840.webp" srcset="/assets/img/hm-layers-960.webp 960w, /assets/img/hm-layers-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="다섯 층 보드: 향하는 곳, 다섯 층, 층마다 대표 작품이 한 장에 놓인 그림" width="1840" height="1150" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+    <!-- 다섯 층 밖: 바깥에서 시험받는 첫 작품. 그림은 오름길 자체 화면만 쓴다 -->
+    <section class="hm-layer flip" id="oreum" aria-labelledby="h-oreum">
+      <div class="hm-txt">
+        <h2 id="h-oreum">오름길</h2>
+        <p class="hm-ask">이름을 넣으면 시즌 기록이 산길 한 장이 됩니다</p>
+        <p class="hm-what">지금까지는 나를 위한 도구를 만들었습니다. 오름길은 누구나 쓰게 공개해, 바깥에서 시험받는 첫 작품입니다.</p>
+        <a class="hm-more" href="https://oreum-gil.oreum-gil.workers.dev/" target="_blank" rel="noopener">오름길 열기<span class="vh"> (새 창)</span></a>
+        <a class="hm-src" href="https://github.com/gamercross/oreum-gil" target="_blank" rel="noopener">저장소 보기<span class="vh"> (GitHub, 새 창)</span></a>
+      </div>
+      <figure class="hm-pic own">
+        <a href="https://oreum-gil.oreum-gil.workers.dev/" target="_blank" rel="noopener" tabindex="-1"><img src="/assets/img/hm-oreum-1280.webp" srcset="/assets/img/hm-oreum-800.webp 800w, /assets/img/hm-oreum-1280.webp 1280w" sizes="(max-width: 1080px) 100vw, 900px" alt="오름길 첫 화면: 깃발이 선 눈 산에 점선 길이 나 있고, 아래에 캐릭터 이름을 넣는 칸이 있다" width="1280" height="800" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+  </div>
+</div>
+
+<section class="hm-close" id="contact" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">수상과 연락</h2>
+    <p class="hm-won"><a href="/about/#awards">교내상 1위 · 2위 둘, 대외수상 본선 우수상</a></p>
+    <div class="hm-ways">
+      <nav aria-label="연락">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (새 창)</span></a>
+        <a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (새 창)</span></a>
+        <a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram<span class="vh"> (새 창)</span></a>
+        <a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X<span class="vh"> (새 창)</span></a>
+      </nav>
+      <p class="hm-also"><a href="/layers/">다섯 층을 한 장으로 보기</a><a href="/work/">만든 것 전부</a><a href="/about/">소개</a></p>
+    </div>
   </div>
 </section>
 </main>

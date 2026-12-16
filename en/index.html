@@ -53,41 +53,119 @@
 </header>
 <main>
 
-<section class="hm-top" aria-labelledby="h-me">
+<!-- 첫 화면: 누구 · 무엇을 · 어디를 누르나. 이름이 가장 크고, 단추는 하나 -->
+<section class="hm-hero" aria-labelledby="h-me">
   <div class="wrap">
-    <h1 id="h-me">Jae Yeup Lee <span>gamercross</span></h1>
-    <p class="aim">Become someone who connects <span class="nw">design, documents,</span> and knowledge in the age of AI</p>
-    <p class="prep">Studying and preparing for knowledge augmentation.</p>
-  </div>
-</section>
-
-<section class="hm-sys" id="work" aria-labelledby="h-sys">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h-sys">Toward a service that answers <span class="nw">from my records</span></h2>
-      <p>Still in the making. My work sits on five layers. <span class="wide">Select a layer to open its board.</span></p>
+    <h1 id="h-me" style="--i:0">Jae Yeup Lee <span>gamercross</span></h1>
+    <div class="hm-say">
+      <p class="hm-aim" style="--i:1">Become someone who connects design, documents, and knowledge in the age of AI</p>
+      <p class="hm-prep" style="--i:2">Right now I am building a service that answers from my records, in five layers.</p>
+      <a class="hm-go" href="#design" style="--i:3">See the five layers</a>
     </div>
-    <!-- Five layers: layer name · featured work · other work on the layer. Same wording as /layers/board-text.en.js; change both together -->
-    <ol class="hm-layers" aria-label="Five layers, running left to right">
-      <li><a href="/layers/design/?lang=en"><span class="ly"><b>Design</b><span>What and why</span></span><span class="ws"><b>archi-board</b><span>Floe, Dashboard · workflow, PELOVA</span></span><span class="vh"> — open the Design layer board</span></a></li>
-      <li><a href="/layers/server/?lang=en"><span class="ly"><b>Server</b><span>Make it run</span></span><span class="ws"><b class="soon">Java · Spring server <small>Spring 2027 · preparing</small></b><span>Codyssey missions, backend stages</span></span><span class="vh"> — open the Server layer board</span></a></li>
-      <li><a href="/layers/data/?lang=en"><span class="ly"><b>Data</b><span>Gather and prove</span></span><span class="ws"><b>Seoul temperatures</b><span>Study records · principles book</span></span><span class="vh"> — open the Data layer board</span></a></li>
-      <li><a href="/layers/answer/?lang=en"><span class="ly"><b>Answering</b><span>Answer with proof</span></span><span class="ws"><b>knowledge-engine</b><span>Ontology board, data AI assistant</span></span><span class="vh"> — open the Answering layer board</span></a></li>
-      <li><a href="/layers/show/?lang=en"><span class="ly"><b>Showing</b><span>Explain to others</span></span><span class="ws"><b>Portfolio · roadmap</b><span>DOTCI, MiniMall, Koreaming, Design · video, AI brand ad, CES 2027 map</span></span><span class="vh"> — open the Showing layer board</span></a></li>
-    </ol>
-    <div class="acts"><a class="go" href="/en/work/">All work</a><a class="go" href="/en/about/">About</a><a class="go" href="/en/how-i-work/">How I work</a></div>
+    <nav class="hm-index" aria-label="Five layers">
+      <ol>
+        <li style="--i:4"><a href="#design"><b>Design</b><span>What and why</span></a></li>
+        <li class="yet" style="--i:5"><a href="#server"><b>Server</b><span>Preparing</span></a></li>
+        <li style="--i:6"><a href="#data"><b>Data</b><span>Gather and prove</span></a></li>
+        <li style="--i:7"><a href="#answer"><b>Answering</b><span>Answer with proof</span></a></li>
+        <li style="--i:8"><a href="#show"><b>Showing</b><span>Explain to others</span></a></li>
+      </ol>
+    </nav>
   </div>
 </section>
 
-<section class="hm-end" aria-label="Awards and contact">
+<!-- 층 하나 = 화면 하나: 큰 그림 하나 · 제목 한 줄 · 말 두 줄 · 갈 곳 하나. 글은 /layers/board-data.js와 같은 뜻으로 쓴다 -->
+<div class="hm-layers" id="work">
   <div class="wrap">
-    <p class="won"><a href="/en/about/#awards"><b>Awards</b> Campus 1st, two 2nds, one outside award</a></p>
-    <nav class="reach" id="contact" aria-label="Contact">
-      <a class="go" href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a>
-      <a class="go" href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
-      <a class="go" href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>
-      <a class="go" href="https://x.com/gamercross98" target="_blank" rel="me noopener">X<span class="vh"> (opens in a new tab)</span></a>
-    </nav>
+    <section class="hm-layer" id="design" aria-labelledby="h-design">
+      <div class="hm-txt">
+        <h2 id="h-design">Design</h2>
+        <p class="hm-ask">First decide what to build and why</p>
+        <p class="hm-what">I leave the structure as drawings and documents, so a first-time reader can follow.</p>
+        <p class="hm-rep"><b>archi-board</b><span>A skill that reads code and documents and draws one architecture board.</span></p>
+        <a class="hm-more" href="/layers/design/?lang=en">Open the Design layer board</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/design/?lang=en" tabindex="-1"><img src="/assets/img/hm-archi-1840.webp" srcset="/assets/img/hm-archi-960.webp 960w, /assets/img/hm-archi-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="archi-board example board: what it keeps, who uses it, what they see, and the build order, as boxes on each layer" width="1840" height="1150"></a>
+      </figure>
+    </section>
+    <section class="hm-layer flip" id="server" aria-labelledby="h-server">
+      <div class="hm-txt">
+        <h2 id="h-server">Server</h2>
+        <p class="hm-ask">Make what was decided actually run</p>
+        <p class="hm-what">The emptiest of the five layers, and the one I am preparing now.</p>
+        <p class="hm-rep"><b>Java · Spring server</b><span>Preparing to move to it in the spring semester of 2027.</span></p>
+        <a class="hm-more" href="/layers/server/?lang=en">Open the Server layer board</a>
+      </div>
+      <figure class="hm-pic none">
+        <p>No screen to show yet</p>
+      </figure>
+    </section>
+    <section class="hm-layer" id="data" aria-labelledby="h-data">
+      <div class="hm-txt">
+        <h2 id="h-data">Data</h2>
+        <p class="hm-ask">Gather, and prove with numbers</p>
+        <p class="hm-what">I gather and tidy records, and back what I say with charts and numbers.</p>
+        <p class="hm-rep"><b>Seoul temperatures</b><span>Gathers two years of daily temperatures, cleans and analyzes them, and shows them on a dashboard.</span></p>
+        <a class="hm-more" href="/layers/data/?lang=en">Open the Data layer board</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/data/?lang=en" tabindex="-1"><img src="/assets/img/hm-seoul-1280.webp" srcset="/assets/img/hm-seoul-800.webp 800w, /assets/img/hm-seoul-1280.webp 1280w" sizes="(max-width: 1080px) 100vw, 900px" alt="Seoul daily temperature dashboard: two years of temperature curves with average, high, and low figures" width="1280" height="900" loading="lazy" decoding="async" style="object-position:50% 46%"></a>
+      </figure>
+    </section>
+    <section class="hm-layer flip" id="answer" aria-labelledby="h-answer">
+      <div class="hm-txt">
+        <h2 id="h-answer">Answering</h2>
+        <p class="hm-ask">Answer with the source attached</p>
+        <p class="hm-what">It finds the answer in the gathered records and shows where it came from.</p>
+        <p class="hm-rep"><b>knowledge-engine</b><span>Eight skills that lift records (thoughts, work, schedule) from information to knowledge.</span></p>
+        <a class="hm-more" href="/layers/answer/?lang=en">Open the Answering layer board</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/answer/?lang=en" tabindex="-1"><img src="/assets/img/hm-ke-1840.webp" srcset="/assets/img/hm-ke-960.webp 960w, /assets/img/hm-ke-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="knowledge-engine board: records pile up and climb through tidying, knowledge, wisdom, and confirmation" width="1840" height="1150" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+    <section class="hm-layer" id="show" aria-labelledby="h-show">
+      <div class="hm-txt">
+        <h2 id="h-show">Showing</h2>
+        <p class="hm-ask">Explain so others can understand</p>
+        <p class="hm-what">What I made goes on one page that a first-time reader can understand.</p>
+        <p class="hm-rep"><b>Portfolio · roadmap</b><span>Where I publish what I made and my career plan.</span></p>
+        <a class="hm-more" href="/layers/show/?lang=en">Open the Showing layer board</a>
+      </div>
+      <figure class="hm-pic">
+        <a href="/layers/show/?lang=en" tabindex="-1"><img src="/assets/img/hm-layers-1840.webp" srcset="/assets/img/hm-layers-960.webp 960w, /assets/img/hm-layers-1840.webp 1840w" sizes="(max-width: 1080px) 100vw, 900px" alt="Five-layer board: where I am heading, the five layers, and a featured work on each layer, on one page" width="1840" height="1150" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+    <!-- 다섯 층 밖: 바깥에서 시험받는 첫 작품. 그림은 오름길 자체 화면만 쓴다 -->
+    <section class="hm-layer flip" id="oreum" aria-labelledby="h-oreum">
+      <div class="hm-txt">
+        <h2 id="h-oreum">Oreum-gil</h2>
+        <p class="hm-ask">Enter a character name and the season becomes one mountain trail</p>
+        <p class="hm-what">Until now I built tools for myself. Oreum-gil is the first work I opened to anyone, to be tested outside.</p>
+        <a class="hm-more" href="https://oreum-gil.oreum-gil.workers.dev/" target="_blank" rel="noopener" hreflang="ko">Open Oreum-gil<span class="vh"> (opens in a new tab)</span></a>
+        <a class="hm-src" href="https://github.com/gamercross/oreum-gil" target="_blank" rel="noopener" hreflang="ko">View the repository<span class="vh"> (GitHub, opens in a new tab)</span></a>
+      </div>
+      <figure class="hm-pic own">
+        <a href="https://oreum-gil.oreum-gil.workers.dev/" target="_blank" rel="noopener" tabindex="-1" hreflang="ko"><img src="/assets/img/hm-oreum-1280.webp" srcset="/assets/img/hm-oreum-800.webp 800w, /assets/img/hm-oreum-1280.webp 1280w" sizes="(max-width: 1080px) 100vw, 900px" alt="Oreum-gil first screen (in Korean): a snowy mountain with a flag and a dotted trail, and a field for a character name below" width="1280" height="800" loading="lazy" decoding="async"></a>
+      </figure>
+    </section>
+  </div>
+</div>
+
+<section class="hm-close" id="contact" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">Awards and contact</h2>
+    <p class="hm-won"><a href="/en/about/#awards">Campus 1st, two 2nds, one outside award</a></p>
+    <div class="hm-ways">
+      <nav aria-label="Contact">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a>
+        <a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram<span class="vh"> (opens in a new tab)</span></a>
+        <a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X<span class="vh"> (opens in a new tab)</span></a>
+      </nav>
+      <p class="hm-also"><a href="/layers/?lang=en">See the five layers on one board</a><a href="/en/work/">All work</a><a href="/en/about/">About</a></p>
+    </div>
   </div>
 </section>
 </main>

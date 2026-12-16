@@ -58,6 +58,7 @@ const award = {
     } else if (w.img) {
       const im = new Image(w.w, w.h); im.src = w.img; if (w.srcset) { im.srcset = w.srcset; im.sizes = '(max-width: 760px) 92vw, 46vw'; }
       im.alt = w.alt || ''; im.loading = 'lazy'; im.decoding = 'async'; box.append(im);
+      if (w.dark) box.classList.add('dark');   // 어두운 결로 찍은 보드 그림: site.css가 밝기를 뒤집어 보인다
     }
     return box;
   };

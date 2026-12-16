@@ -42,7 +42,7 @@
     if (it.pic) {
       // 그림도 같은 곳으로 가는 길(키보드 · 화면 읽기 도구는 이름 링크 하나만 만난다)
       const pa = el('a', 'pic-a'); pa.dataset.open = it.id; pa.tabIndex = -1; pa.setAttribute('aria-hidden', 'true');
-      const box = el('div', it.pic.pair ? 'pic pair' : it.pic.whole ? 'pic whole' : 'pic');
+      const box = el('div', (it.pic.pair ? 'pic pair' : it.pic.whole ? 'pic whole' : 'pic') + (it.pic.dark ? ' dark' : ''));
       box.append(...(it.pic.pair ? pairImages(it.pic) : [image(it.pic, '(max-width: 760px) 92vw, 46vw')]));
       pa.append(box); li.append(pa);
     }
