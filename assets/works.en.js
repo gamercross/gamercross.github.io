@@ -26,6 +26,7 @@ window.AWARDS_EN = {
   dotci: { rank: '1st place', name: '2026 Creative Convergence Collaborative Learning Competition', host: 'Woosong University' },
   pelova: { rank: '2nd place', name: '2nd Woosong University AI·SW Startup Idea Competition (2026)', host: 'Woosong University' },
   'dotci-oss': { rank: '2nd place', name: 'Woosong University Open-Source AI·SW Competition (Fall 2026)', host: 'Woosong University' },
+  archi: { rank: 'Excellence Award', name: 'Woosong University Learning Strategies Competition (2026)', host: 'Woosong University' },
   floe: { rank: 'Excellence Award, finals (Hannam Univ. HUSS Director’s Award)', name: '2026 Daejeon Startup One Club AI Vibe Coding Idea Competition', host: 'Hannam University HUSS' },
 };
 window.AWARD_SCOPES_EN = { in: 'On-campus', out: 'External' };
