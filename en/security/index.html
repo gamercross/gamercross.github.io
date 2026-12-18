@@ -76,9 +76,9 @@
     <div class="sec-head" data-reveal><h2 id="h-keep">What I always check before going online</h2><p>Ten lines I go through before a service goes online. If any of the first three fails, it does not go up. The evidence comes from <a href="https://oreum-gil.oreum-gil.workers.dev/" rel="noopener">Oreum-gil</a>, a service I built.</p></div>
     <ol class="sc-cells" aria-label="The three that stop a release" data-reveal>
       <li>
-        <h3>Keys stay on the server</h3>
-        <p>A test checks that no piece of the key appears in responses or logs. The files sent to the browser contain no key-shaped text either.</p>
-        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/worker.test.js#L238-L259" rel="noopener"><span>Evidence<span class="vh">, Keys stay on the server</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%201%20%C2%B7%20Keys%20stay%20on%20the%20server&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%201%20%C2%B7%20Keys%20stay%20on%20the%20server" rel="noopener"><span>Give feedback<span class="vh">, Keys stay on the server</span></span></a></p>
+        <h3>My key stays on the server</h3>
+        <p>The Nexon key the service itself uses lives only in the server’s secret store. A test checks that no piece of it appears in responses or logs. The key a visitor enters is covered in line 5.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/worker.test.js#L238-L259" rel="noopener"><span>Evidence<span class="vh">, My key stays on the server</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%201%20%C2%B7%20My%20key%20stays%20on%20the%20server&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%201%20%C2%B7%20My%20key%20stays%20on%20the%20server" rel="noopener"><span>Give feedback<span class="vh">, My key stays on the server</span></span></a></p>
       </li>
       <li>
         <h3>Secret files do not open</h3>
@@ -87,7 +87,7 @@
       </li>
       <li>
         <h3>Only the routes I chose are open</h3>
-        <p>Anything outside those routes gets 404, and calls that do not come from my own pages get 403.</p>
+        <p>Anything outside those routes gets 404. A call from another site’s page, or straight from the address bar, gets 403. A program that fakes the headers gets past this, so call limits back it up (line 6).</p>
         <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/deploy.test.js#L38-L47" rel="noopener"><span>Evidence<span class="vh">, Only the routes I chose are open</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open" rel="noopener"><span>Give feedback<span class="vh">, Only the routes I chose are open</span></span></a></p>
       </li>
     </ol>
@@ -105,8 +105,10 @@
         <details>
           <summary><span>No one sees another person’s data</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
           <div class="sc-in">
-            <p>There is no login and the service shows public information only, so this line does not apply to Oreum-gil.</p>
-            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: security notes (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data" rel="noopener"><span>Give feedback<span class="vh">, No one sees another person’s data</span></span></a></p>
+            <p>There is no login, and the server only returns character information anyone can look up.</p>
+            <p>Upgrade history appears only when a visitor enters their own Nexon key. That key and the history travel only between the visitor’s browser and Nexon and never reach my server. They stay in that browser only when “remember” is switched on.</p>
+            <p>A key kept in the browser can be read by any script running on that page. So only scripts from our own address may run (line 7), there is a “delete key” button, and the page says not to switch it on at a shared computer.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: security notes (Korean)</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/history.test.js#L201-L206" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: test for the visitor’s key</span></a><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: privacy policy, the key section (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data" rel="noopener"><span>Give feedback<span class="vh">, No one sees another person’s data</span></span></a></p>
           </div>
         </details>
       </li>
@@ -141,7 +143,7 @@
         <details>
           <summary><span>No visitor left in the logs</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
           <div class="sc-in">
-            <p>A test checks that no visitor IP ends up in the logs, whichever route the call takes.</p>
+            <p>A test checks three cases on the character lookup route (lookup, health check, no key) for a visitor IP ending up in the logs.</p>
             <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/pull/6" rel="noopener"><span>Evidence<span class="vh">, No visitor left in the logs</span>: the pull request that added the test</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs" rel="noopener"><span>Give feedback<span class="vh">, No visitor left in the logs</span></span></a></p>
           </div>
         </details>
@@ -166,11 +168,11 @@
         <div data-ui><p class="ui-name">Headers that came back</p><pre aria-label="Three headers received"><code>content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://open.api.nexon.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 x-content-type-options: nosniff
 referrer-policy: same-origin</code></pre></div>
-        <div data-ui><p class="ui-name">A name that is not a name</p><pre aria-label="The answer received"><code>GET /api/climb?name=&lt;script&gt;
-400  <span lang="ko">이름꼴</span>
-<span lang="ko">캐릭터 이름을 다시 확인해 주세요. 한글 · 영문 · 숫자로 12자까지예요.</span></code></pre></div>
+        <div data-ui><p class="ui-name">Called from outside the page</p><pre aria-label="The answer received"><code>GET /api/climb?name=&lt;script&gt;
+403  <span lang="ko">우리화면아님</span>
+<span lang="ko">이 주소는 우리 화면에서만 쓸 수 있어요.</span></code></pre></div>
       </div>
-      <figcaption class="cap"><b>Answers I got</b>What the Oreum-gil address answered when I called it on December 18, 2026, redrawn to fit the page. The ten lines above were checked the same day. The last message says: check the name; Korean letters, English letters and digits, up to 12. The code, tests and notes behind the evidence are written in Korean.</figcaption>
+      <figcaption class="cap"><b>Answers I got</b>What the Oreum-gil address answered when I called it on December 18, 2026, redrawn to fit the page. Called from outside the page, as in the third box, the call ends at 403 before the name is even read. The ten lines above were checked the same day. The last message says: this address can only be used from our own pages. The code, tests and notes behind the evidence are written in Korean.</figcaption>
     </figure>
   </div>
 </section>

@@ -29,6 +29,7 @@
 .sc-rest > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .sc-rest .sc-in { padding: 0 24px 12px; }
 .sc-rest .sc-in p { font-size: 16px; line-height: 1.55; }
+.sc-rest .sc-in p + p:not(.sc-acts) { margin-top: 8px; }
 .sc-rest .sc-acts { margin-top: 4px; }
 /* 받아 본 답: 서비스가 실제로 돌려준 글을 속 상자 셋에 다시 그린다(.log pre와 같은 결) */
 .sc-got { margin-top: 48px; }

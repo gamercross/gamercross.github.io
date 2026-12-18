@@ -76,9 +76,9 @@
     <div class="sec-head" data-reveal><h2 id="h-keep">배포할 때 꼭 챙기는 것</h2><p>서비스를 올리기 전에 보는 열 줄입니다. 앞의 셋은 하나라도 안 되면 올리지 않습니다. 근거는 제가 만든 서비스 <a href="https://oreum-gil.oreum-gil.workers.dev/" rel="noopener">오름길</a>에서 확인한 것입니다.</p></div>
     <ol class="sc-cells" aria-label="하나라도 안 되면 올리지 않는 셋" data-reveal>
       <li>
-        <h3>키는 서버에만 둔다</h3>
-        <p>응답과 기록에 키 조각이 없는지 시험이 봅니다. 내려가는 화면 파일에서도 키 꼴은 0곳입니다.</p>
-        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/worker.test.js#L238-L259" rel="noopener"><span>근거<span class="vh">, 키는 서버에만 둔다</span>: 시험 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 키는 서버에만 둔다</span></span></a></p>
+        <h3>내 키는 서버에만 둔다</h3>
+        <p>서비스가 쓰는 제 넥슨 키는 서버의 비밀 칸에만 있습니다. 응답과 기록에 키 조각이 없는지 시험이 봅니다. 손님이 넣는 자기 키는 5번 줄에 적었습니다.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/worker.test.js#L238-L259" rel="noopener"><span>근거<span class="vh">, 내 키는 서버에만 둔다</span>: 시험 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%EB%82%B4%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%EB%82%B4%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 내 키는 서버에만 둔다</span></span></a></p>
       </li>
       <li>
         <h3>비밀 파일이 열리지 않는다</h3>
@@ -87,7 +87,7 @@
       </li>
       <li>
         <h3>열린 길은 정한 것뿐이다</h3>
-        <p>정한 길 밖은 404, 우리 화면에서 온 부름이 아니면 403으로 막습니다.</p>
+        <p>정한 길 밖은 404입니다. 다른 사이트의 화면이 부르거나 주소창에서 바로 열면 403입니다. 머리글을 꾸민 프로그램은 못 거르므로 한도를 같이 둡니다(6번 줄).</p>
         <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/deploy.test.js#L38-L47" rel="noopener"><span>근거<span class="vh">, 열린 길은 정한 것뿐이다</span>: 시험 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%203%20%C2%B7%20%EC%97%B4%EB%A6%B0%20%EA%B8%B8%EC%9D%80%20%EC%A0%95%ED%95%9C%20%EA%B2%83%EB%BF%90%EC%9D%B4%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%203%20%C2%B7%20%EC%97%B4%EB%A6%B0%20%EA%B8%B8%EC%9D%80%20%EC%A0%95%ED%95%9C%20%EA%B2%83%EB%BF%90%EC%9D%B4%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 열린 길은 정한 것뿐이다</span></span></a></p>
       </li>
     </ol>
@@ -105,8 +105,10 @@
         <details>
           <summary><span>남의 자료가 안 보인다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
           <div class="sc-in">
-            <p>로그인이 없고 공개된 정보만 보여 주는 서비스라, 오름길에는 해당 없음입니다.</p>
-            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 보안 과정 글</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 남의 자료가 안 보인다</span></span></a></p>
+            <p>로그인이 없고, 서버는 누구나 볼 수 있는 캐릭터 정보만 냅니다.</p>
+            <p>강화 기록은 손님이 자기 넥슨 키를 넣어야 보입니다. 그 키와 기록은 손님의 브라우저와 넥슨 사이로만 오가고 제 서버에는 오지 않습니다. 「기억하기」를 켠 때만 그 브라우저에 남습니다.</p>
+            <p>브라우저에 남은 키는 그 화면에서 도는 스크립트가 읽을 수 있습니다. 그래서 우리 주소의 스크립트만 돌게 하고(7번 줄), 「키 지우기」 단추를 두고, 여럿이 쓰는 컴퓨터에서는 켜지 말라고 적었습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 보안 과정 글</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/history.test.js#L201-L206" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 손님 키 시험 코드</span></a><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 처리방침의 키 대목</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 남의 자료가 안 보인다</span></span></a></p>
           </div>
         </details>
       </li>
@@ -141,7 +143,7 @@
         <details>
           <summary><span>기록에 손님을 남기지 않는다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
           <div class="sc-in">
-            <p>어느 길로 와도 손님 IP가 기록에 따라붙지 않는지 시험합니다.</p>
+            <p>캐릭터를 찾는 길의 세 경우(조회 · 지켜보기 · 키 없음)에서 손님 IP가 기록에 따라붙지 않는지 시험합니다.</p>
             <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/pull/6" rel="noopener"><span>근거<span class="vh">, 기록에 손님을 남기지 않는다</span>: 시험을 더한 PR</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%209%20%C2%B7%20%EA%B8%B0%EB%A1%9D%EC%97%90%20%EC%86%90%EB%8B%98%EC%9D%84%20%EB%82%A8%EA%B8%B0%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%209%20%C2%B7%20%EA%B8%B0%EB%A1%9D%EC%97%90%20%EC%86%90%EB%8B%98%EC%9D%84%20%EB%82%A8%EA%B8%B0%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 기록에 손님을 남기지 않는다</span></span></a></p>
           </div>
         </details>
@@ -166,11 +168,11 @@
         <div data-ui><p class="ui-name">돌아온 머리글</p><pre aria-label="받은 머리글 세 줄"><code>content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://open.api.nexon.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 x-content-type-options: nosniff
 referrer-policy: same-origin</code></pre></div>
-        <div data-ui><p class="ui-name">이름이 아닌 이름</p><pre aria-label="받은 답"><code>GET /api/climb?name=&lt;script&gt;
-400  <span lang="ko">이름꼴</span>
-<span lang="ko">캐릭터 이름을 다시 확인해 주세요. 한글 · 영문 · 숫자로 12자까지예요.</span></code></pre></div>
+        <div data-ui><p class="ui-name">화면 밖에서 바로 부름</p><pre aria-label="받은 답"><code>GET /api/climb?name=&lt;script&gt;
+403  <span lang="ko">우리화면아님</span>
+<span lang="ko">이 주소는 우리 화면에서만 쓸 수 있어요.</span></code></pre></div>
       </div>
-      <figcaption class="cap"><b>받아 본 답</b>2026년 12월 18일에 오름길 주소로 직접 불러 받은 답입니다. 화면에 맞게 다시 그렸습니다. 위 열 줄의 값도 같은 날 확인했습니다.</figcaption>
+      <figcaption class="cap"><b>받아 본 답</b>2026년 12월 18일에 오름길 주소로 직접 불러 받은 답입니다. 화면에 맞게 다시 그렸습니다. 셋째 칸처럼 화면 밖에서 부르면 이름을 보기 전에 403으로 끝납니다. 위 열 줄의 값도 같은 날 확인했습니다.</figcaption>
     </figure>
   </div>
 </section>
