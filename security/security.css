@@ -1,0 +1,108 @@
+/* 보안 쪽 (/security/ · /en/security/)
+   쪽 머리 · 목차 · 구역 머리 · 진행표 줄 · 표는 site.css의 꼴(.p-hero · .toc · .sec-head · .cue · table.tools · .go)을 그대로 쓴다.
+   여기에는 이 쪽에만 있는 자리만 둔다: 챙기는 것 열 줄(셋은 크게, 일곱은 접힌 줄) · 일지에서 읽어 온 칸 · 의견 칸 셋.
+   칸은 그림 칸 색 한 톤으로만 나눈다(테 · 칩 · 그림자 없음). 점선은 아직 없는 것에만. 값은 tokens.css. */
+
+/* 칸 셋이 나란히: 첫 장의 다섯 층 차례(.hm-index)와 같은 꼴 */
+.sc-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sc-cells > li { display: flex; flex-direction: column; background: var(--surface); padding: 20px 24px 12px; }
+.sc-cells h3 { font-size: 24px; font-weight: var(--weight-d); line-height: 1.25; letter-spacing: -0.03em; }
+.sc-cells p { margin-top: 8px; font-size: 16px; line-height: 1.55; }
+.sc-cells .sc-acts { margin-top: auto; padding-top: 12px; }
+
+/* 줄마다 붙는 두 길: 근거(밑줄 글)와 의견(조용한 단추). 누르는 곳 44px */
+.sc-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+.sc-acts .go { font-size: 16px; }
+.sc-say { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--surface-2); font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background-color var(--t-fast) var(--ease); }
+.sc-say:hover { background: var(--bg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+
+/* 나머지 일곱: 접힌 줄. 누르면 그 자리에서 펼친다 */
+.sc-rest { margin-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+.sc-rest details { background: var(--surface); }
+.sc-rest summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 24px; font-size: var(--t-m); font-weight: var(--weight-h); line-height: 1.35; letter-spacing: -0.01em; cursor: pointer; list-style: none; }
+.sc-rest summary::-webkit-details-marker { display: none; }
+.sc-rest summary:focus-visible { outline-offset: -2px; }
+.sc-rest summary svg { flex: none; width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; transition: transform .2s var(--ease); }
+.sc-rest details[open] summary svg { transform: rotate(45deg); }
+.sc-rest summary:hover { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* 일곱째 줄 옆에 빈 반 줄을 남기지 않는다 */
+.sc-rest > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sc-rest .sc-in { padding: 0 24px 12px; }
+.sc-rest .sc-in p { font-size: 16px; line-height: 1.55; }
+.sc-rest .sc-acts { margin-top: 4px; }
+/* 받아 본 답: 서비스가 실제로 돌려준 글을 속 상자 셋에 다시 그린다(.log pre와 같은 결) */
+.sc-got { margin-top: 48px; }
+.sc-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sc-shots > div { background: var(--surface-2); padding: 20px 24px 24px; min-height: 216px; }
+.sc-shots .ui-name { margin-bottom: 12px; }
+.sc-shots pre { font-size: var(--t-s); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sc-got .cap { max-width: 60ch; }
+
+/* 일지에서 읽어 온 칸: 읽기 전 · 못 읽음은 글 한 줄과 저장소 주소만 */
+.sc-live { min-height: 216px; }
+.sc-live .sc-msg { background: var(--surface-2); padding: 20px 24px 12px; max-width: 46em; }
+.sc-live .sc-msg b { display: block; font-size: var(--t-m); font-weight: var(--weight-h); }
+.sc-live .sc-msg p { color: var(--muted); }
+table.tools.sc-watch th, table.tools.sc-watch td { padding-block: 18px; }
+table.tools.sc-watch thead th { padding-block: 12px; }
+table.tools.sc-watch tbody th { font-size: var(--t-m); line-height: 1.35; }
+table.tools.sc-watch tbody th small, table.tools.sc-watch td small { display: block; font-size: var(--t-s); font-weight: 400; color: var(--faint); }
+table.tools.sc-watch td.n { font-size: var(--t-m); font-weight: var(--weight-h); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tools.sc-watch tbody td:last-child { color: var(--ink); font-size: inherit; }
+table.tools.sc-watch a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); padding-block: 14px; }
+table.tools.sc-watch a:hover { text-decoration-color: var(--ink); }
+/* 글 안의 링크도 누르는 곳은 44px(줄 높이는 그대로, 위아래로 닿는 곳만 넓힌다) */
+.sc-live .cap a, .sc-week a, [data-page="security"] .sec-head p a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); padding-block: 14px; }
+.sc-live .cap a:hover, .sc-week a:hover, [data-page="security"] .sec-head p a:hover { text-decoration-color: var(--ink); }
+
+/* 이번 주 하나: 쓴 것이 있으면 그림 칸, 없으면 점선(아직 없는 것) */
+.sc-week { margin-top: 32px; max-width: 46em; background: var(--surface); padding: 20px 24px; }
+.sc-week[hidden] { display: none; }
+.sc-week h3 { font-size: var(--t-m); line-height: 1.35; }
+.sc-week p { margin-top: 8px; }
+.sc-week .sc-pick { font-weight: 600; }
+.sc-week .cap { margin-top: 12px; }
+.sc-week.none, .sc-cells > li.sc-yet { background: transparent; border: 4px dotted var(--frost); }
+.sc-week.none { padding: 16px 20px; }
+.sc-week.none p { color: var(--muted); font-size: 16px; }
+.sc-cells > li.sc-yet { padding: 16px 20px 8px; }
+.sc-cells > li.sc-yet p { color: var(--muted); }
+
+/* 의견 칸: 제목은 한 단계 작게, 길은 밑줄 글로 */
+.sc-feed h3 { font-size: 22px; }
+.sc-feed .sc-acts { gap: 0 20px; }
+
+/* 배운 것: 왼쪽에 제목, 오른쪽에 진행표 줄(학기 · 과목 · 무엇) */
+.sc-learn { grid-column: 6 / -1; }
+.sc-learn > li { grid-template-columns: 5em minmax(0, 1fr); padding: 12px 0; }
+.sc-learn > li:first-child { padding-top: 4px; }
+.sc-learn b { font-size: var(--t-m); font-weight: 600; line-height: 1.35; }
+.sc-learn b a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+.sc-learn b a:hover { text-decoration-color: var(--ink); }
+.sc-learn p { color: var(--muted); }
+
+@media (max-width: 1080px) {
+  .sc-learn { grid-column: 1 / -1; }
+  .sc-cells h3 { font-size: 21px; }
+}
+@media (max-width: 900px) {
+  .sc-cells, .sc-shots { grid-template-columns: minmax(0, 1fr); }
+  .sc-shots > div { min-height: 0; padding: 16px 16px 20px; }
+}
+@media (max-width: 760px) {
+  .sc-hero .what { max-width: none; }
+  .sc-rest { grid-template-columns: minmax(0, 1fr); }
+  .sc-cells > li { padding: 16px 16px 8px; }
+  .sc-cells > li.sc-yet { padding: 12px 12px 4px; }
+  .sc-rest summary { padding-inline: 16px; font-size: 18px; }
+  .sc-rest .sc-in { padding-inline: 16px; }
+  .sc-live { min-height: 0; }
+  .sc-live .sc-msg, .sc-week { padding-inline: 16px; }
+  .sc-week.none { padding-inline: 12px; }
+  .sc-learn > li { grid-template-columns: minmax(0, 1fr); }
+  /* 표: 줄마다 이름 위, 나머지 셋은 이름표 | 값 */
+  table.tools.sc-watch td { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 0 var(--gutter); align-items: baseline; padding-block: 2px; }
+  table.tools.sc-watch tbody th { padding-block: 0 4px; font-size: 18px; }
+  table.tools.sc-watch td::before { content: attr(data-h); color: var(--faint); font-size: var(--t-s); font-weight: 400; }
+  table.tools.sc-watch td.n { font-size: var(--t-b); }
+}

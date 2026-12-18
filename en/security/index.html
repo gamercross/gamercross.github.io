@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="Ten things Jae Yeup Lee (gamercross) checks before putting a service online, each with evidence; vulnerabilities to watch now; and what the security major taught. Corrections are welcome.">
+<link rel="canonical" href="https://gamercross.github.io/en/security/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/security/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/security/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="Security · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="I try what I learn in class on a service I built, and write down security news as far as I understand it. Every line has its evidence.">
+<meta property="og:url" content="https://gamercross.github.io/en/security/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-security-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Security page: the title, one line, and a screen of Oreum-gil on the right">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/security/security.css">
+<script src="/assets/site.js" defer></script>
+<script src="/security/security.js" defer></script>
+</head>
+<body data-page="security">
+<a class="skip" href="#keep">Skip to the checklist</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/en/security/" data-nav="security">Security</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/about/" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/security/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero sc-hero" aria-labelledby="h-sec">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-sec">Security</h1>
+      <p class="what">I try what I learn in class on a service I built, and write down security news as far as I understand it.</p>
+      <p class="note">Second-year <span class="nw">Computer Information and Security</span> student at Woosong University. I am still learning, so every line has its evidence.</p>
+      <div class="acts"><a class="btn" href="#keep">Start with the checklist</a><a class="go" href="#feedback">Give feedback</a></div>
+    </div>
+    <figure class="pic">
+      <div class="plate"><img src="/assets/img/hm-oreum-1280.webp" srcset="/assets/img/hm-oreum-800.webp 800w, /assets/img/hm-oreum-1280.webp 1280w" sizes="(max-width: 1080px) 94vw, 56vw" width="1280" height="800" fetchpriority="high" alt="The Oreum-gil home screen: a snowy mountain with a flag and a dotted path, and a box below for a character name"></div>
+      <figcaption class="cap"><b>Oreum-gil</b>The service I checked the evidence on.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="keep" aria-labelledby="h-keep">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-keep">What I always check before going online</h2><p>Ten lines I go through before a service goes online. If any of the first three fails, it does not go up. The evidence comes from <a href="https://oreum-gil.oreum-gil.workers.dev/" rel="noopener">Oreum-gil</a>, a service I built.</p></div>
+    <ol class="sc-cells" aria-label="The three that stop a release" data-reveal>
+      <li>
+        <h3>Keys stay on the server</h3>
+        <p>A test checks that no piece of the key appears in responses or logs. The files sent to the browser contain no key-shaped text either.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/worker.test.js#L238-L259" rel="noopener"><span>Evidence<span class="vh">, Keys stay on the server</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%201%20%C2%B7%20Keys%20stay%20on%20the%20server&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%201%20%C2%B7%20Keys%20stay%20on%20the%20server" rel="noopener"><span>Give feedback<span class="vh">, Keys stay on the server</span></span></a></p>
+      </li>
+      <li>
+        <h3>Secret files do not open</h3>
+        <p>Opening the <span class="nw">.env</span> and <span class="nw">.git</span> addresses returns 404.</p>
+        <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/.env" rel="noopener"><span>Evidence<span class="vh">, Secret files do not open</span>: open it yourself (404 is the right answer)</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%202%20%C2%B7%20Secret%20files%20do%20not%20open&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%202%20%C2%B7%20Secret%20files%20do%20not%20open" rel="noopener"><span>Give feedback<span class="vh">, Secret files do not open</span></span></a></p>
+      </li>
+      <li>
+        <h3>Only the routes I chose are open</h3>
+        <p>Anything outside those routes gets 404, and calls that do not come from my own pages get 403.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/test/deploy.test.js#L38-L47" rel="noopener"><span>Evidence<span class="vh">, Only the routes I chose are open</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open" rel="noopener"><span>Give feedback<span class="vh">, Only the routes I chose are open</span></span></a></p>
+      </li>
+    </ol>
+    <ol class="sc-rest" start="4" aria-label="The other seven" data-reveal>
+      <li>
+        <details>
+          <summary><span>Never trust input</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>A name may only be Korean letters, English letters and digits, up to 12 characters.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/server/worker.js#L77-L81" rel="noopener"><span>Evidence<span class="vh">, Never trust input</span>: the code that reads the name</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%204%20%C2%B7%20Never%20trust%20input&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%204%20%C2%B7%20Never%20trust%20input" rel="noopener"><span>Give feedback<span class="vh">, Never trust input</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>No one sees another person’s data</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>There is no login and the service shows public information only, so this line does not apply to Oreum-gil.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: security notes (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data" rel="noopener"><span>Give feedback<span class="vh">, No one sees another person’s data</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Calls have limits</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>Each visitor has a per-minute limit and a daily share, and there is a daily total for everyone.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/server/limit.js" rel="noopener"><span>Evidence<span class="vh">, Calls have limits</span>: limit code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%206%20%C2%B7%20Calls%20have%20limits&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%206%20%C2%B7%20Calls%20have%20limits" rel="noopener"><span>Give feedback<span class="vh">, Calls have limits</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Security headers are on</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>Only scripts from my own address run, and the pages cannot be embedded in another site.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/server/headers.js" rel="noopener"><span>Evidence<span class="vh">, Security headers are on</span>: header code</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%207%20%C2%B7%20Security%20headers%20are%20on&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%207%20%C2%B7%20Security%20headers%20are%20on" rel="noopener"><span>Give feedback<span class="vh">, Security headers are on</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Only the personal data I need</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>The privacy policy says what is received, where it is kept and for how long.</p>
+            <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy" rel="noopener"><span>Evidence<span class="vh">, Only the personal data I need</span>: privacy policy</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%208%20%C2%B7%20Only%20the%20personal%20data%20I%20need&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%208%20%C2%B7%20Only%20the%20personal%20data%20I%20need" rel="noopener"><span>Give feedback<span class="vh">, Only the personal data I need</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>No visitor left in the logs</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>A test checks that no visitor IP ends up in the logs, whichever route the call takes.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/pull/6" rel="noopener"><span>Evidence<span class="vh">, No visitor left in the logs</span>: the pull request that added the test</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs" rel="noopener"><span>Give feedback<span class="vh">, No visitor left in the logs</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Write down how to roll back first</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>The README has the steps for choosing a version to roll back to, and the command that turns the service off.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/72a73f820ceb6b59ef6dca9dd2adb77564afe326/README.md#%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0" rel="noopener"><span>Evidence<span class="vh">, Write down how to roll back first</span>: README, rollback (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%2010%20%C2%B7%20Write%20down%20how%20to%20roll%20back%20first&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%2010%20%C2%B7%20Write%20down%20how%20to%20roll%20back%20first" rel="noopener"><span>Give feedback<span class="vh">, Write down how to roll back first</span></span></a></p>
+          </div>
+        </details>
+      </li>
+    </ol>
+    <figure class="sc-got" data-reveal>
+      <div class="sc-shots">
+        <div data-ui><p class="ui-name">Secret files and routes</p><pre aria-label="Five answers received"><code>404  GET /.env
+404  GET /.git/config
+404  GET /api/nope
+405  POST /api/climb
+403  GET /api/climb  (called from another site)</code></pre></div>
+        <div data-ui><p class="ui-name">Headers that came back</p><pre aria-label="Three headers received"><code>content-security-policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://open.api.nexon.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: same-origin</code></pre></div>
+        <div data-ui><p class="ui-name">A name that is not a name</p><pre aria-label="The answer received"><code>GET /api/climb?name=&lt;script&gt;
+400  <span lang="ko">이름꼴</span>
+<span lang="ko">캐릭터 이름을 다시 확인해 주세요. 한글 · 영문 · 숫자로 12자까지예요.</span></code></pre></div>
+      </div>
+      <figcaption class="cap"><b>Answers I got</b>What the Oreum-gil address answered when I called it on December 18, 2026, redrawn to fit the page. The ten lines above were checked the same day. The last message says: check the name; Korean letters, English letters and digits, up to 12. The code, tests and notes behind the evidence are written in Korean.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-watch">Vulnerabilities to watch now</h2><p>The three most likely to be attacked within 30 days (<a href="https://www.first.org/epss/" rel="noopener">EPSS</a>) among those added in the last seven days to the US CISA list of <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">vulnerabilities known to be exploited</a>. I write only how to block them.</p></div>
+    <div class="sc-live" data-watch data-src="https://raw.githubusercontent.com/gamercross/security-daily/main/" data-repo="https://github.com/gamercross/security-daily">
+      <div class="sc-msg"><b>This part is read from my security log</b><p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-daily" rel="noopener">Open the security log</a></p></div>
+    </div>
+    <div class="sc-week none" data-week hidden></div>
+  </div>
+</section>
+
+<section class="sec" id="feedback" aria-labelledby="h-feed">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-feed">Tell me what you think</h2><p>I am still learning, so some of this may be wrong. Tell me and I will fix it, and record what changed.</p></div>
+    <ul class="sc-cells sc-feed" data-reveal>
+      <li>
+        <h3>Mistakes and better ways</h3>
+        <p>These go on GitHub as public posts. Each of the ten lines above has its own button. The form labels are in Korean; writing in English is fine. No account? Use the contact links.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-daily/issues/new?template=wrong.yml" rel="noopener">Report a mistake</a><a class="go" href="https://github.com/gamercross/security-daily/issues/new?template=better.yml" rel="noopener">Suggest a better way</a><a class="go" href="/en/#contact">Contact</a></p>
+      </li>
+      <li>
+        <h3>If you found a weakness</h3>
+        <p>Please do not post it in public. Tell only me. If it becomes known before it is fixed, someone could get hurt.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-daily/blob/main/SECURITY.md" rel="noopener">How to report (Korean)</a><a class="go" href="/en/#contact">Contact</a></p>
+      </li>
+      <li class="sc-yet" data-heard>
+        <h3>Feedback received and what I fixed</h3>
+        <p>It will be collected here once the first feedback arrives.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="learned" aria-labelledby="h-learn">
+  <div class="wrap">
+    <div class="story">
+      <div class="l">
+        <h2 id="h-learn">What I learned</h2>
+        <p>The security parts of my major courses. Each course name opens the notes I wrote in my own words (in Korean).</p>
+        <div class="acts"><a class="go" href="https://github.com/gamercross/major-notes" rel="noopener">All course notes</a></div>
+      </div>
+      <ul class="cue sc-learn" data-reveal>
+        <li><span class="when">2026-2</span><div><b><a href="https://github.com/gamercross/major-notes/blob/main/2026-2/AI%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%8B%A4%EC%8A%B5.md" rel="noopener">AI Computer Operating Systems Lab</a></b><p>File permissions · sudo · ssh</p></div></li>
+        <li><span class="when">2026-2</span><div><b><a href="https://github.com/gamercross/major-notes/blob/main/2026-2/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%BB%B4%ED%93%A8%ED%8C%85.md" rel="noopener">Cloud Computing</a></b><p>Security groups and least privilege · HTTPS certificates · never committing access keys</p></div></li>
+        <li><span class="when">2026-2</span><div><b><a href="https://github.com/gamercross/major-notes/blob/main/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md" rel="noopener">Software Engineering in the AI Era</a></b><p>Lecture 8, AI security: what to do when a key leaks · where to enforce permissions</p></div></li>
+        <li><span class="when">2023-1</span><div><b><a href="https://github.com/gamercross/major-notes/blob/main/2023-1/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EA%B8%B0%EC%88%A0.md" rel="noopener">Information and Communication Technology</a></b><p>Databases and security</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (opens in a new tab)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
