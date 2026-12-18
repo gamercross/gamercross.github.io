@@ -77,7 +77,8 @@ table.tools.sc-watch a:hover { text-decoration-color: var(--ink); }
 .sc-learn > li { grid-template-columns: 5em minmax(0, 1fr); padding: 12px 0; }
 .sc-learn > li:first-child { padding-top: 4px; }
 .sc-learn b { font-size: var(--t-m); font-weight: 600; line-height: 1.35; }
-.sc-learn b a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+/* 누르는 곳 44px: 안쪽 여백만큼 바깥을 당겨, 이름이 두 줄이 되어도 아래 글을 덮지 않는다 */
+.sc-learn b a { display: block; width: fit-content; padding-block: 8.5px; margin-block: -8.5px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
 .sc-learn b a:hover { text-decoration-color: var(--ink); }
 .sc-learn p { color: var(--muted); }
 
