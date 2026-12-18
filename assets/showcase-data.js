@@ -20,7 +20,7 @@ window.SHOWCASE = {
   items: [
     // ── 첫째 갈래: AI · 지식 시스템 ──
     {
-      id: 'archi-board', cat: 'ai', title: ['Archi Board', 'Archi Board'],
+      id: 'archi-board', cat: 'ai', title: ['Archi Board', 'Archi Board'], award: 'archi',
       line: ['코드와 문서를 읽어 아키텍처 보드 한 장을 그리는 Claude Code 스킬', 'A Claude Code skill that reads code and documents and draws one architecture board'],
       role: ['혼자 만듦', 'Built alone'],
       pic: { src: '/assets/img/archi-back-960.webp', srcset: '/assets/img/archi-back-960.webp 960w, /assets/img/archi-back-1600.webp 1600w', w: 1600, h: 1000, dark: true, alt: ['archi-board 예시 보드의 뒷면. 가운데 객체 지도에 쓰는 사람 · 보는 화면 · 만드는 도구 부품 카드가 놓이고, 둘레에 데이터 흐름 · 시퀀스 · 요구 분석 창이 이어져 있다', 'Back of the archi-board sample board: an object map in the middle with part cards for users, screens, and tools, surrounded by data-flow, sequence, and requirements frames'] },

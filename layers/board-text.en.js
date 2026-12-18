@@ -84,6 +84,7 @@ window.BOARD_TEXT.en = {
   '팀 프로젝트 · 내 몫 QA': 'Team project · my part: QA',
   '바이브코딩 데스크톱 앱 팀 프로젝트입니다.': 'A vibe-coding desktop app, built as a team.',
   '공개 주소는 없습니다.': 'There is no public link.',
+  '교내상 · 우수상 — 2026학년도 학습법 경진대회': 'Campus award · Excellence Award — Woosong University Learning Strategies Competition (2026)',
   '교내상 · 2위 — 2026년도 제2회 AI·SW 창업아이디어 경진대회': 'Campus award · 2nd — 2026 2nd AI·SW Startup Idea Contest',
   'Java · Spring 서버': 'Java · Spring server',
   '2027 1학기 · 준비 중': 'Spring 2027 · preparing',
