@@ -14,3 +14,4 @@
 - 지금 쪽 표시: `<body data-page="roadmap">`처럼 적으면 메뉴의 같은 `data-nav` 칸에 `aria-current="page"`가 붙는다. 값은 work · design · how · security · roadmap · about · contact. 첫 장은 home, `/work/`는 work, `/about/`는 about을 쓴다.
 - 메뉴의 링크는 모두 사이트 뿌리(`/`)에서 시작하므로 어느 쪽에 붙여도 같은 곳으로 간다.
 - 바깥 계정(GitHub · LinkedIn · Instagram · X) 주소는 `footer.html` 한 곳에 있다. 첫 장 연락 판도 같은 줄을 쓴다.
+- 공부 쪽(`/study/` · `/en/study/`)은 `data-page="study"`를 쓴다.
