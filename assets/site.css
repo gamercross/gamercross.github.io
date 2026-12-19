@@ -665,10 +665,12 @@ table.grid4.one td.q1 { color: var(--on-accent); font-weight: 600; }
 .rows { grid-column: 6 / -1; }
 .rows > li { display: grid; grid-template-columns: 5em 11em minmax(0, 1fr); gap: 4px var(--gutter); padding: 12px 0; align-items: baseline; }
 .rows > li:first-child { padding-top: 4px; }
-.rows .n { color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; }
+.rows .n { color: var(--faint); font-size: var(--t-s); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rows b { font-weight: 600; }
 .rows p { color: var(--muted); text-wrap: pretty; }
 .rows b a, .views figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -12px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
+/* 이름이 두 줄이어도 설명과 붙지 않게: 누르는 자리를 줄 수와 상관없이 위아래 12px로 넓히고 그만큼만 당긴다 */
+.rows b a { padding-block: 12px; }
 .rows b a:hover, .views figcaption a:hover { text-decoration-color: var(--ink); }
 @media (max-width: 1080px) { .story .l, .rows { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .rows > li { grid-template-columns: 5em minmax(0, 1fr); } .rows p { grid-column: 2; } }
@@ -745,7 +747,7 @@ a.plate { display: block; cursor: zoom-in; }
 body[data-page="home"] .foot { margin-top: 0; background: var(--surface); }
 /* 움직임: 처음 들어올 때 글이 차례로 올라오고, 내려가면 그림이 제자리로 커진다. 글과 그림은 처음부터 보인다 */
 @media (prefers-reduced-motion: no-preference) {
-  .hm-hero h1, .hm-aim, .hm-prep, .hm-go, .hm-index li { animation: hm-rise .46s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
+  .hm-hero h1, .hm-aim, .hm-prep, .hm-go, .hm-say .go, .hm-index li { animation: hm-rise .46s ease-out both; animation-delay: calc(var(--i, 0) * 70ms); }
   @keyframes hm-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
   @supports (animation-timeline: view()) {
     .hm-pic { animation: hm-settle linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
