@@ -212,6 +212,7 @@ input, textarea { caret-color: var(--accent); }
 .path { grid-column: 7 / -1; }
 .path li { padding: 12px 0; font-size: var(--t-m); }
 .path li time { font-size: var(--t-s); }
+.path a { padding-block: 10px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
 
 /* ── 연락: 계정 넷을 큰 줄로 (포스터 결) ─────────── */
 .contact { display: grid; grid-template-columns: repeat(12, 1fr); gap: 48px var(--gutter); align-items: end; }
