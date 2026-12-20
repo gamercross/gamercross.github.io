@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I decide · How I work · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="Three decisions Jae Yeup Lee (gamercross) weighed against an AI’s view and closed: the two views, the decision, and the result, written up from records.">
+<link rel="canonical" href="https://gamercross.github.io/en/how-i-work/decisions/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/how-i-work/decisions/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/how-i-work/decisions/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/how-i-work/decisions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="How I decide · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="Three decisions I weighed against an AI’s view and closed, and what came of them.">
+<meta property="og:url" content="https://gamercross.github.io/en/how-i-work/decisions/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-how.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The How I work page: the title and a list of four frames">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="how">
+<a class="skip" href="#three">Skip to the three decisions</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/study/" data-nav="study">Study</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/about/" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/how-i-work/decisions/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero text" aria-labelledby="h-decide">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-decide">How I decide</h1>
+      <p class="what">Three decisions I weighed against an AI’s view and closed, and what came of them.</p>
+      <p class="note">These are past decisions, written up later from my records. Where the records say nothing, I put “Not written down at the time.”</p>
+      <div class="acts"><a class="btn" href="#three">See the three</a><a class="go" href="/en/how-i-work/">How I work</a></div>
+    </div>
+    <div class="tally">
+      <p class="num">6.8s → 1.8s</p>
+      <p class="sub">To make my board lighter, I wanted to rewrite all the code in Rust. The AI measured first: the weight was in the pictures, not the code. I changed my mind, moved the pictures out first, and split up the fonts too. Under slow-phone conditions, this is how much sooner the board responds to a tap.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="three" aria-labelledby="h-three">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-three">Three closed decisions</h2>
+      <p>I made all three in December 2026 while building <a href="/en/work/archi-board/">archi-board</a>. You see the two views, the decision, and the result first. Open the rest for the other six boxes.</p>
+    </div>
+    <div class="skills">
+
+      <article class="skill" id="pictures-first" aria-labelledby="d-1" data-reveal>
+        <div class="name">
+          <h3 id="d-1">Pictures out first, not everything in Rust</h3>
+          <p>I took the AI’s view and changed course</p>
+        </div>
+        <div class="kv">
+          <dl class="kv cue">
+            <div><dt>Me and the AI</dt><dd>I thought rewriting all the code in Rust would make it lighter. The AI measured first. On the public page, pictures were 85% of the weight and engine code was 5%.</dd></div>
+            <div><dt>Decision</dt><dd>I followed the order the AI proposed: move the pictures out first, and use Rust only for the command-line tools.</dd></div>
+            <div><dt>Result</dt><dd>Pictures, fonts, and English text now load only when needed. The board responds to a tap at 1.8s instead of 6.8s, and the compressed first page went from 1,056KB to 219KB. The command that runs on every file edit went from 117ms to 9ms. The page times come from a simulated slow phone; I did not measure on a real one.</dd></div>
+          </dl>
+          <details>
+            <summary><span class="go">The other six boxes and evidence<span class="vh">: pictures out first</span></span></summary>
+            <dl class="kv cue">
+              <div><dt>Why</dt><dd>I wanted the skills and engine I built to be lighter.</dd></div>
+              <div><dt>Exact goal</dt><dd>The board can be tapped within 3 seconds under slow-phone conditions. The AI wrote this bar while measuring.</dd></div>
+              <div><dt>By when</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>Strategy</dt><dd>Move pictures out, speed up the checks, then move the command-line tools to Rust. Leave the engine that runs in the browser as it is.</dd></div>
+              <div><dt>Core value</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>Feasibility</dt><dd>The AI estimated half a day for the pictures. It judged an engine rewrite a loss, because other boards that use the same engine could stop opening.</dd></div>
+              <div><dt>Evidence 1</dt><dd><a href="https://github.com/gamercross/archi-board/pull/49" hreflang="ko" rel="noopener">Moving the pictures out, with measurements (Korean)</a></dd></div><div><dt>Evidence 2</dt><dd><a href="https://github.com/gamercross/archi-board/pull/50" hreflang="ko" rel="noopener">Command-line tools in Rust (Korean)</a></dd></div>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="skill" id="ship-now" aria-labelledby="d-2" data-reveal>
+        <div class="name">
+          <h3 id="d-2">Released that day, not after the talk</h3>
+          <p>I decided differently from the AI’s plan</p>
+        </div>
+        <div class="kv">
+          <dl class="kv cue">
+            <div><dt>Me and the AI</dt><dd>When the new screen was ready, a class talk was five days away. The AI had planned to merge after the talk and hand-in. I said to merge everything that day. The AI’s reason for waiting is not in the records.</dd></div>
+            <div><dt>Decision</dt><dd>“Merge everything there is to merge.” (<span lang="ko">병합할것들 전부 병합하기</span>) It was public that night.</dd></div>
+            <div><dt>Result</dt><dd>The new screen, with 7 always-visible buttons instead of 24, went public that day, and the report was re-exported to match it. Five days later the talk and hand-in were done. Whether waiting would have been better, I can’t tell.</dd></div>
+          </dl>
+          <details>
+            <summary><span class="go">The other six boxes and evidence<span class="vh">: released that day</span></span></summary>
+            <dl class="kv cue">
+              <div><dt>Why</dt><dd>Why that day: not written down at the time. Why a new screen: too many buttons at the top made it hard to read.</dd></div>
+              <div><dt>Exact goal</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>By when</dt><dd>That same day.</dd></div>
+              <div><dt>Strategy</dt><dd>Release the new screen first, then re-export the report to match. What I would not do: not written down at the time.</dd></div>
+              <div><dt>Core value</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>Feasibility</dt><dd>Not written down separately at the time. The work record does note that the top of every board using the same engine would change too.</dd></div>
+              <div><dt>Evidence</dt><dd><a href="https://github.com/gamercross/archi-board/pull/48" hreflang="ko" rel="noopener">The new screen, with counts (Korean)</a></dd></div>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+      <article class="skill" id="no-slides" aria-labelledby="d-3" data-reveal>
+        <div class="name">
+          <h3 id="d-3">No separate slides next to the board</h3>
+          <p>I decided not to do it</p>
+        </div>
+        <div class="kv">
+          <dl class="kv cue">
+            <div><dt>Me and the AI</dt><dd>At first I too asked for the script in the talk tab to be revised, and the AI was working on presentation screens separate from the board. The same day I said to improve the presentation mode the board already had instead.</dd></div>
+            <div><dt>Decision</dt><dd>Remove the talk tab and its slides from the public page, and improve the board’s own presentation mode.</dd></div>
+            <div><dt>Result</dt><dd>The day the tab went away, I released a presentation mode that fills in the design map in seventeen steps. But a week later the story of my class talk had changed, and I gave it with separate slides. I could not measure whether this decision was right.</dd></div>
+          </dl>
+          <details>
+            <summary><span class="go">The other six boxes and evidence<span class="vh">: no separate slides</span></span></summary>
+            <dl class="kv cue">
+              <div><dt>Why</dt><dd>I wanted to explain what the requirements and features are by clicking through the board.</dd></div>
+              <div><dt>Exact goal</dt><dd>Each click fills in the design map, and the talk ends when it is full. No number was written down.</dd></div>
+              <div><dt>By when</dt><dd>Before the class talk a week later.</dd></div>
+              <div><dt>Strategy</dt><dd>Add explanations, diagrams, and requirement tables to the engine’s presentation mode. Build no separate page for talks.</dd></div>
+              <div><dt>Core value</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>Feasibility</dt><dd>Not written down at the time.</dd></div>
+              <div><dt>Evidence 1</dt><dd><a href="https://github.com/gamercross/archi-board/pull/32" hreflang="ko" rel="noopener">Removing the talk tab (Korean)</a></dd></div><div><dt>Evidence 2</dt><dd><a href="https://github.com/gamercross/archi-board/pull/36" hreflang="ko" rel="noopener">Improving presentation mode (Korean)</a></dd></div>
+            </dl>
+          </details>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nine" aria-labelledby="h-nine">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-nine">The nine boxes I’m testing</h2>
+      <p>I write one big decision into nine boxes and look at the result again on a set day. I’ve been testing this since December 2026.</p>
+    </div>
+    <ol class="rows" role="list" aria-label="Nine boxes in three groups" data-reveal>
+      <li><span class="n">Write</span><b>What do I want?</b><p>Why · exact goal · by when · strategy</p></li>
+      <li><span class="n">Weigh</span><b>Is it worth doing?</b><p>Core value · feasibility · me and the AI</p></li>
+      <li><span class="n">Close</span><b>How did it end?</b><p>Decision · result. I’m the one who decides</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (opens in a new tab)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
