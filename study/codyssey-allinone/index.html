@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올인원에서 배운 것 · 이재엽 (gamercross)</title>
+<meta name="description" content="이재엽(gamercross)이 코디세이 AI 올인원 과정에서 만든 것 넷과, 만들면서 배운 것. 배운 것마다 깃허브의 근거 줄을 붙였습니다.">
+<link rel="canonical" href="https://gamercross.github.io/study/codyssey-allinone/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/study/codyssey-allinone/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/study/codyssey-allinone/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/study/codyssey-allinone/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="올인원에서 배운 것 · 이재엽 (gamercross)">
+<meta property="og:description" content="이재엽(gamercross)이 코디세이 AI 올인원 과정에서 만든 것 넷과, 만들면서 배운 것. 배운 것마다 깃허브의 근거 줄을 붙였습니다.">
+<meta property="og:url" content="https://gamercross.github.io/study/codyssey-allinone/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gamercross 포트폴리오 첫 화면. 회색 종이 바탕에 먹색 굵은 이름 이재엽과 방향 한 줄, 아래에 다섯 층 차례">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="study">
+<a class="skip" href="#made">본문으로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/study/" data-nav="study">공부</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/about/" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/study/codyssey-allinone/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero" aria-labelledby="h-learned">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-learned">올인원에서 배운 것</h1>
+      <p class="what">코디세이 AI 올인원 과정에서 만든 것 넷과, 만들면서 알게 된 것입니다.</p>
+      <p class="note">배운 것마다 그 일이 남아 있는 깃허브의 파일과 줄을 붙였습니다. AI가 함께한 몫도 기록에 있는 대로 적었습니다.</p>
+      <div class="acts"><a class="btn" href="#made">만든 것 넷 보기</a><a class="go" href="/study/#codyssey">공부 쪽으로</a></div>
+    </div>
+    <nav class="toc cue" aria-label="이 쪽의 차례">
+      <a href="#workshop"><b>개발 작업실</b> <span>남길 것은 상자 밖에</span></a>
+      <a href="#quiz"><b>파이썬 퀴즈 게임</b> <span>저장은 한 번에 바꾸기</span></a>
+      <a href="#npu"><b>작은 NPU 시뮬레이터</b> <span>닮은 정도를 점수로</span></a>
+      <a href="#intro"><b>나를 소개하는 한 페이지</b> <span>화면은 값을 비추는 거울</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- 배운 것은 공개 저장소 넷에서 다시 확인되는 것만 적는다. 근거 주소는 커밋에 고정했다(저장소가 바뀌어도 줄이 어긋나지 않게) -->
+<section class="sec" id="made" aria-labelledby="h-made">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <h2 id="h-made">만든 것 넷</h2>
+      <p>만든 차례대로 놓았습니다. 앞의 셋은 입학연수, 마지막은 본과정에서 만들었습니다. 코디세이에서 만든 다른 것들은 <a href="https://github.com/gamercross/codyssey" rel="noopener" hreflang="en">기록 저장소</a>에 있습니다.</p>
+    </div>
+    <div class="skills">
+
+      <article class="skill" id="workshop" aria-labelledby="b-workshop" data-reveal>
+        <div class="name">
+          <h3 id="b-workshop">개발 작업실</h3>
+          <p>입학연수 1-1 · 2026년 11월</p>
+          <p>설명 문서와 설정 파일은 AI가 초안을 썼습니다. 파일 안에 표시가 있습니다.</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>만든 것</dt><dd>저장소를 받아 명령 한 줄을 치면, 같은 설정으로 페이지가 뜨는 웹 서버입니다. <span lang="en">Docker</span>로 만들었습니다.</dd></div>
+          <div><dt>막힌 곳</dt><dd>폴더 이름이 한글뿐이라 실행이 멈췄습니다. <span lang="en">Docker</span>가 폴더 이름에서 프로젝트 이름을 따면서 한글을 빼, 빈 이름이 된 것입니다. 설정 파일에 이름을 직접 적어 풀었습니다.</dd></div>
+          <div><dt>배운 것</dt><dd><ul class="rules">
+            <li><b>컨테이너를 지우면 그 안에서 만든 파일도 사라집니다.</b> 컨테이너는 프로그램을 담아 띄우는 상자입니다. 지웠다 다시 띄워 보니 상자 안에 둔 파일은 없었고, 상자 밖 저장 자리인 볼륨에 둔 파일은 남아 있었습니다.</li>
+            <li><b>파일 권한 숫자는 읽기 4, 쓰기 2, 실행 1을 더한 값입니다.</b> 실행이 빠진 644로는 스크립트가 거부됐고, 실행을 더한 755로 바꾸니 돌았습니다.</li>
+          </ul></dd></div>
+          <div><dt>근거: 볼륨</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/03-deep-interview-qa.md?plain=1#L91-L110" rel="noopener">지웠다 다시 띄운 두 실험</a></dd></div>
+          <div><dt>근거: 권한</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/01-verification-log.md?plain=1#L90-L101" rel="noopener">644와 755로 돌려 본 기록</a></dd></div>
+          <div><dt>근거: 막힌 곳</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/03-deep-interview-qa.md?plain=1#L145-L168" rel="noopener">고치기 전과 뒤의 출력</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="quiz" aria-labelledby="b-quiz" data-reveal>
+        <div class="name">
+          <h3 id="b-quiz">파이썬 퀴즈 게임</h3>
+          <p>입학연수 1-2 · 2026년 11월</p>
+          <p>발표 자료의 한 장은 AI와 함께 만들었습니다. 코드에 AI를 썼는지는 저장소에 적혀 있지 않습니다.</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>만든 것</dt><dd>터미널에서 문제를 풀고, 새로 넣고, 지우는 게임입니다. 문제와 점수가 파일 하나에 남아, 껐다 켜도 이어집니다.</dd></div>
+          <div><dt>물음</dt><dd>저장 파일이 깨져 있으면 어떻게 할까? 첫 판은 기본 문제로 덮어써서, 깨진 파일에 남은 기록까지 잃을 수 있었습니다. 일주일 뒤, 덮어쓰기 전에 사본부터 남기게 고쳤습니다.</dd></div>
+          <div><dt>배운 것</dt><dd><ul class="rules">
+            <li><b>저장할 때는 다른 파일에 다 쓴 다음 한 번에 바꿔 넣습니다.</b> 쓰던 파일에 바로 덮어쓰면, 도중에 프로그램이 꺼졌을 때 반만 쓰인 파일이 남을 수 있습니다.</li>
+            <li><b>숫자 입력 검사는 한 함수에 모읍니다.</b> 빈칸, 글자, 소수, 범위를 벗어난 숫자를 모두 같은 함수가 걸러 다시 묻습니다. 시험 코드가 이 경우들을 넣어 봅니다.</li>
+          </ul></dd></div>
+          <div><dt>근거: 저장</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/storage.py#L106-L113" rel="noopener">임시 파일에 쓰고 바꿔 넣는 줄</a></dd></div>
+          <div><dt>근거: 입력</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/game.py#L41-L80" rel="noopener">입력을 거르는 함수</a></dd></div>
+          <div><dt>근거: 시험</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/tests/test_quiz_game.py#L24-L29" rel="noopener">엉뚱한 값을 넣어 보는 시험</a></dd></div>
+          <div><dt>근거: 물음</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/commit/cbec611" rel="noopener">사본을 남기게 고친 커밋</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="npu" aria-labelledby="b-npu" data-reveal>
+        <div class="name">
+          <h3 id="b-npu">작은 <span lang="en">NPU</span> 시뮬레이터</h3>
+          <p>입학연수 1-3 · 2026년 11월</p>
+          <p>구현 코드부터 AI와 함께 썼습니다. 커밋에 표시가 있습니다.</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>만든 것</dt><dd><span lang="en">NPU</span>는 AI 계산을 맡는 칩입니다. 그 계산을 파이썬으로 흉내 내어, 숫자로 그린 그림이 십자가와 X 가운데 어느 쪽을 더 닮았는지 가립니다.</dd></div>
+          <div><dt>물음</dt><dd>계산이 맞는데도 전부 틀렸다고 나올 수 있다면? 정답은 '+'로, 견줄 틀의 이름은 '<span lang="en">cross</span>'로 적혀 있어 그대로는 서로 다른 글자입니다. 읽어 들일 때 이름을 하나로 맞췄습니다.</dd></div>
+          <div><dt>배운 것</dt><dd><ul class="rules">
+            <li><b>같은 자리끼리 곱해 모두 더하면, 얼마나 닮았는지가 점수로 나옵니다.</b> 가로세로 5칸 십자가는 십자가 틀에서 9점, X 틀에서 1점이었습니다.</li>
+            <li><b>소수는 똑같은지로 견주지 않습니다.</b> 컴퓨터에서 0.1 + 0.2는 0.3과 아주 조금 다릅니다. 그래서 두 점수의 차이가 10억분의 1보다 작으면 같은 점수로 봅니다.</li>
+          </ul></dd></div>
+          <div><dt>근거: 점수</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/main.py#L109-L125" rel="noopener">곱해서 더하는 함수</a></dd></div>
+          <div><dt>근거: 점수표</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/README.md?plain=1#L82-L91" rel="noopener">그림마다 나온 점수</a></dd></div>
+          <div><dt>근거: 소수</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/main.py#L138-L146" rel="noopener">같은 점수로 볼지 정하는 줄</a></dd></div>
+          <div><dt>근거: 물음</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/README.md?plain=1#L93-L95" rel="noopener">이름을 맞춘 까닭</a></dd></div>
+        </dl>
+      </article>
+
+      <article class="skill" id="intro" aria-labelledby="b-intro" data-reveal>
+        <div class="name">
+          <h3 id="b-intro">나를 소개하는 한 페이지</h3>
+          <p>본과정 1-1 · 2026년 12월</p>
+          <p>AI가 초안 코드를 썼습니다. 저는 돌려 보고, 평가에서 설명했습니다.</p>
+        </div>
+        <dl class="kv cue">
+          <div><dt>만든 것</dt><dd>라이브러리 없이 <span lang="en">HTML · CSS · JavaScript</span>만으로 만든 소개 페이지입니다. 제 깃허브 저장소 목록을 받아 와 카드로 보여 줍니다.</dd></div>
+          <div><dt>배운 것</dt><dd><ul class="rules">
+            <li><b>화면은 값을 비추는 거울입니다.</b> 단추를 누르면 값만 바꾸고, 화면은 그 값대로 다시 그립니다. 그렇게 나누니 어디가 틀렸는지 찾기가 쉬워졌습니다.</li>
+            <li><b><span lang="en">fetch</span>는 404가 와도 실패로 치지 않습니다.</b> <span lang="en">fetch</span>는 다른 곳에서 자료를 받아 오는 기능이고, 404는 찾는 것이 없다는 응답입니다. 그래서 응답을 직접 보고 실패로 보내야 합니다.</li>
+          </ul></dd></div>
+          <div><dt>근거: 화면</dt><dd><a href="https://gamercross.github.io/codyssey-allinone-main-1-1/" rel="noopener" hreflang="ko">만든 페이지 열기</a></dd></div>
+          <div><dt>근거: 거울</dt><dd><a href="https://github.com/gamercross/codyssey-allinone-main-1-1/blob/212c2116e938e6e2d6534688a055a4d16fbe9b74/js/theme.js#L1-L13" rel="noopener">값을 바꾸고 다시 그리는 줄</a></dd></div>
+          <div><dt>근거: 404</dt><dd><a href="https://github.com/gamercross/codyssey-allinone-main-1-1/blob/212c2116e938e6e2d6534688a055a4d16fbe9b74/js/projects.js#L51-L60" rel="noopener">응답을 보고 실패로 보내는 줄</a></dd></div>
+          <div><dt>근거: 글</dt><dd><a href="https://github.com/gamercross/codyssey-allinone-main-1-1/blob/212c2116e938e6e2d6534688a055a4d16fbe9b74/README.md?plain=1#L94-L96" rel="noopener">README에 적은 배운 것</a></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (새 창)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (새 창)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (새 창)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (새 창)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
