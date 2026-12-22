@@ -61,7 +61,6 @@ window.SHOWCASE = {
       },
       board: {
         pics: [{ src: '/assets/img/ke-board-1600.webp', srcset: '/assets/img/ke-board-960.webp 960w, /assets/img/ke-board-1600.webp 1600w', w: 1600, h: 712, dark: true, href: '/assets/img/ke-board-1600.webp', cap: ['엔진 한 장', 'The engine on one page'], sub: ['기록이 큰 지식이 되기까지, 여덟 스킬이 맡는 자리.', 'From records to lasting knowledge, and where each of the eight skills sits.'], alt: ['knowledge-engine 구조 보드의 앞면. 누가 쓰나, 하는 일, 프로그램이 하는 일, 프로그램, 남는 것 다섯 층. 하는 일 층에는 기록이 쌓인다에서 확정 장 한 장까지 여섯 칸이 놓이고, 그 아래에 first-things · wants · routine · digest · check-in · card · map · confirm이 선으로 이어진다', 'Front of the knowledge-engine structure board, in Korean. Five layers: who uses it, what gets done, what the program does, programs, and what remains. The work layer runs in six boxes from “records pile up” to “one confirmation sheet,” and below it first-things, wants, routine, digest, check-in, card, map and confirm are linked by lines.'] }],
-        links: [{ name: ['구조 보드 파일', 'Structure board files'], label: ['위 그림을 그린 보드 데이터', 'The board data behind the picture above'], url: 'https://github.com/gamercross/knowledge-engine/tree/main/docs/board' }],
       },
       shown: {
         pics: [
@@ -69,18 +68,10 @@ window.SHOWCASE = {
           { src: '/assets/img/ke-wants-960.webp', srcset: '/assets/img/ke-wants-960.webp 960w, /assets/img/ke-wants-1600.webp 1600w', w: 1600, h: 470, dark: true, href: '/assets/img/ke-wants-1600.webp', cap: ['날마다 창', 'Daily panel'], sub: ['요구 한 줄이 들어가기까지.', 'Until one request goes in.'], alt: ["구조 보드의 날마다 창 '요구 한 줄이 들어가기까지'. 하고 싶은 것을 말하면 카드로 바꾼다, 네 칸 · 사다리, 지식으로 다듬는다, 넣을 안을 본다, 예 하면 넣는다 다섯 칸을 차례로 지난다", 'The daily panel of the structure board, in Korean: “until one request goes in.” Saying what I want leads through five boxes in order: turn it into a card, four boxes and ladder, refine with knowledge, review the proposal, and write it in on a yes.'] },
         ],
         stack: true,
-        facts: [['공개 스킬 묶음 (MIT) · 스킬 여덟 · 시험 사례 17 · 버전 0.9.0', 'Open-source skill set (MIT), eight skills, 17 test cases, version 0.9.0']],
+        facts: [['스킬 묶음 (MIT) · 스킬 여덟 · 시험 사례 17 · 버전 0.9.0', 'Skill set (MIT), eight skills, 17 test cases, version 0.9.0'], ['저장소는 비공개입니다', 'The repository is private.']],
         links: [
           { name: ['작품 소개', 'About'], label: ['왜 만들었나 · 어떻게 도나', 'Why I built it and how it runs'], url: ['/work/knowledge-engine/', '/en/work/knowledge-engine/'] },
           { name: ['스킬마다의 기준', 'The standard for each skill'], label: ['무엇을 하고, 언제 쓰고, 무엇을 지키는지', 'What it does, when to use it, what it keeps to'], url: ['/how-i-work/skills/', '/en/how-i-work/skills/'] },
-        ],
-      },
-      process: {
-        links: [
-          { name: ['저장소', 'Repository'], label: ['github.com/gamercross/knowledge-engine · MIT', 'github.com/gamercross/knowledge-engine · MIT'], url: 'https://github.com/gamercross/knowledge-engine' },
-          { name: ['바뀐 것 기록', 'Changelog (Korean)'], label: ['버전마다 고친 것과 까닭', 'What changed in each version, and why'], url: 'https://github.com/gamercross/knowledge-engine/blob/main/CHANGELOG.md' },
-          { name: ['스킬 여덟의 문서', 'Docs for the eight skills (Korean)'], label: ['스킬마다 무엇 · 언제 · 예', 'What, when, and an example for each skill'], url: 'https://github.com/gamercross/knowledge-engine/blob/main/docs/skills.md' },
-          { name: ['엔진이 도는 법', 'How the engine runs (Korean)'], label: ['박자 · 스킬이 넘기는 것 · 수준 라우터', 'The rhythm, what each skill hands over, the level router'], url: 'https://github.com/gamercross/knowledge-engine/blob/main/docs/engine.md' },
         ],
       },
     },
@@ -98,13 +89,7 @@ window.SHOWCASE = {
       line: ['먼저 해 본 둘: 흩어진 일을 한 화면의 지식으로 모으려던 개인 대시보드, 회고가 다음 프로젝트의 자료로 쌓이는 7단계 개발 워크플로', 'Two earlier tries: a personal dashboard meant to gather scattered work into knowledge on one screen, and a seven-step dev workflow where each retrospective feeds the next project'],
       role: ['혼자 만듦', 'Built alone'],
       why: { text: ['대시보드 OS는 흩어진 프로젝트와 경험을 그림으로 보여 지식의 가치를 올리려고 만들었습니다. 개발 워크플로는 새 문제를 그때그때 풀다 보니 배운 것이 다음 프로젝트에 다시 쓰이지 않아서 만들었습니다.', 'The dashboard OS was built to raise the value of knowledge by showing scattered projects and experience as pictures. The dev workflow was built because, solving each new problem on the spot, what I learned was not reused in the next project.'] },
-      shown: { links: [{ name: ['대시보드 이야기', 'Dashboard story (in Korean)'], label: ['회고 문서와 발표용 페이지를 모은 저장소', 'A repository of retrospective documents and a talk page'], url: 'https://github.com/gamercross/my-setup-proj-story' }] },
-      process: {
-        links: [
-          { name: ['my-setup-proj', 'my-setup-proj'], label: ['개인 대시보드 OS의 코드', 'Code of the personal dashboard OS'], url: 'https://github.com/gamercross/my-setup-proj' },
-          { name: ['coding-marathon', 'coding-marathon'], label: ['7단계 개발 워크플로', 'The seven-step dev workflow'], url: 'https://github.com/gamercross/coding-marathon' },
-        ],
-      },
+      shown: { facts: [['my-setup-proj · coding-marathon: 저장소는 비공개입니다', 'my-setup-proj and coding-marathon: the repositories are private.']], links: [{ name: ['대시보드 이야기', 'Dashboard story (in Korean)'], label: ['회고 문서와 발표용 페이지를 모은 저장소', 'A repository of retrospective documents and a talk page'], url: 'https://github.com/gamercross/my-setup-proj-story' }] },
     },
 
     // ── 둘째 갈래: 웹 · 앱 서비스 ──
