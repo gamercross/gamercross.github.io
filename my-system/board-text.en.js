@@ -80,7 +80,7 @@ window.BOARD_TEXT.en = {
  "겹치는 곳": "Overlapping places",
  "말을 받는 AI": "AIs that take my words",
  "받고 가르는 손": "Hands that take and sort",
- "물개가 받아 일꾼에게 나눈다": "Mulgae takes it and splits it among workers",
+ "물개가 받아 일꾼에게 나눈다": "My AI, Mulgae, hands it to workers",
  "누가 일하나 · 시스템 7": "Who works · 7 systems",
  "물개가 받아 적고 일꾼 줄이 방마다 일한다": "Mulgae writes it down and the worker queue runs each room",
  "Orca 방": "Orca rooms",
