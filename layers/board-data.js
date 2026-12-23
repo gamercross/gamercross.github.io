@@ -56,7 +56,7 @@
   const MORE = {
     design: [
       ['floe', 'Floe', '끝까지 만들게 돕는 앱', ['AI에게 코드를 맡기는 사람이 끝까지 만들게 돕는 데스크톱 앱입니다.', 'AI 코딩을 하다 중간에 멈추는 사람이 끝까지 가게 돕습니다.'],
-        [['맡은 일', '팀장 · 총괄 · AI 연동 (5인 팀)'], ['상', '대외수상 · 본선 우수상(한남대 HUSS 사업단장상) — 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회']],
+        [['맡은 일', '팀장 · 총괄 · AI 연동 (4인 팀)'], ['상', '대외수상 · 본선 우수상(한남대 HUSS 사업단장상) — 2026 대전 창업 One 클럽 AI 바이브코딩 아이디어 경진대회']],
         [link('작품 소개', SITE + '/work/floe/')]],
       ['flow', '대시보드 · 워크플로', '먼저 해 본 둘', ['먼저 해 본 둘입니다. 개인 대시보드와 7단계 개발 워크플로.', '대시보드는 흩어진 일을 한 화면의 지식으로 모으려고, 워크플로는 새 문제를 그때그때 풀다 보니 배운 것이 다음 프로젝트에 다시 쓰이지 않아서 만들었습니다.'],
         [['맡은 일', '혼자 만듦']],
@@ -123,7 +123,7 @@
     elements.push({f: 'sys', id: 'sys_' + id, t: 'capability', n, sub: q, row: 1, col: i, see: id, d: long, rep: {k: '다섯 층', p: long, table: 'why', rows: [['이 층의 물음', q]]}});
     if (i) relations.push(['sys_' + LAYERS[i - 1][0], 'sys_' + id, 'flow']);
     if (rep) elements.push({f: 'sys', id: 'sys_w_' + id, t: 'product', n: rep.n, sub: rep.sub, row: 2, col: i, see: id, d: rep.p[0]});
-    else elements.push({f: 'sys', id: 'sys_w_' + id, t: 'product', n: 'Java · Spring 서버', sub: '2027 1학기 · 준비 중', s: 'todo', row: 2, col: i, see: id, d: '2027년 1학기에 Java · Spring으로 옮기려고 준비하고 있습니다.'});
+    else elements.push({f: 'sys', id: 'sys_w_' + id, t: 'product', n: 'Java · Spring 서버', sub: '2027 · 준비 중', s: 'todo', row: 2, col: i, see: id, d: '2027년 Java 수업과 함께 Java · Spring으로 옮기려고 준비하고 있습니다.'});
 
     // 층 창
     const chain = [];
@@ -137,8 +137,8 @@
       if (rep.learned) chain.push({f: id, id: id + '_learn', t: 'bobject', n: '배운 것', sub: '본인 말 그대로', d: '본인이 한 말을 그대로 옮겼습니다.', rep: {k: '배운 것', p: rep.learned[0], src: link(rep.learned[1], rep.learned[2])}});
       chain.push({f: id, id: id + '_out', t: 'artifact', n: '결과', sub: rep.out[0], d: rep.out[1], rep: {k: '결과', p: rep.out[1], src: rep.out[2]}});
     } else {
-      chain.push({f: id, id: id + '_next', t: 'product', n: 'Java · Spring 서버', sub: '2027 1학기 · 준비 중', s: 'todo', d: '2027년 1학기에 Java · Spring으로 옮기려고 준비하고 있습니다.',
-        rep: {k: '준비 중', p: ['2027년 1학기에 Java · Spring으로 옮기려고 준비하고 있습니다.', '아직 시작 전이라 보여 드릴 서버는 없습니다.'], table: 'why', rows: [['지금', '준비 중'], ['보여 드릴 결과', '아직 없음']]}});
+      chain.push({f: id, id: id + '_next', t: 'product', n: 'Java · Spring 서버', sub: '2027 · 준비 중', s: 'todo', d: '2027년 Java 수업과 함께 Java · Spring으로 옮기려고 준비하고 있습니다.',
+        rep: {k: '준비 중', p: ['2027년 Java 수업과 함께 Java · Spring으로 옮기려고 준비하고 있습니다.', '아직 시작 전이라 보여 드릴 서버는 없습니다.'], table: 'why', rows: [['지금', '준비 중'], ['보여 드릴 결과', '아직 없음']]}});
     }
     chain.forEach((x, k) => { x.row = 1; x.col = k; elements.push(x); if (k) relations.push([chain[k - 1].id, x.id, 'flow']); });
     relations.push([id + '_layer', chain[0].id, 'realization']);
