@@ -2,6 +2,8 @@
 
 당신이 디자이너입니다. 한국어로 일합니다. 이 장에는 **무엇이 들어가고 무엇이 되어야 하는지**만 있습니다. 구도 · 크기 차이 · 그림의 꼴은 당신이 정하고, 까닭을 한 줄씩 적습니다. 이 장과 다른 글이 어긋나면 이 장이 이깁니다.
 
+이 장은 **이 저장소 뿌리에서 도는, 이 컴퓨터의 파일을 읽을 수 있는 도구**(제미나이 CLI · Codex CLI)에 줍니다. `assets/tokens.css` · `_design/DESIGN.md` · `~/.claude/skills/`가 안 열리면 짐작으로 그리지 말고 멈춰서 알립니다.
+
 ## 전체 그림
 - 왜: 이재엽(gamercross)의 포트폴리오를 처음 연 사람이 스크롤하지 않고 「이 사람이 짓는 것 전체」를 한 장으로 알게 한다
 - 앞과 뒤: 주인이 「전체 시스템 한 장」 안을 고름 → **이 일(그림 한 안)** → 두 안을 나란히 놓고 주인이 고름 → 고른 것을 사이트에 옮김
@@ -20,7 +22,7 @@
 | 390 × 844 | 6,057px · 7.2화면 | 0 |
 
 ## 요구 열 줄
-1. **5초 안에 셋에 답한다**: 누구인가 · 무엇을 짓고 있나 · 어디를 누르나. 쪽의 제목(`h1`)은 이름이다.
+1. **5초 안에 셋에 답한다**: 누구인가(이름과 전공) · 무엇을 짓고 있나 · 어디를 누르나. 쪽의 제목(`h1`)은 이름이다.
 2. **그림은 하나다.** 향하는 곳 하나 · 다섯 층 · 층마다 놓인 작품 이름 열아홉이 한 그림 안에 있고, 층의 차례(설계 → 서버 → 데이터 → 답하기 → 보여 주기)와 모두 한곳으로 향한다는 것이 읽힌다.
 3. **그림 안의 글은 아래 표의 이름과 짧은 말뿐이다.** 작품 설명 · 작품 화면 사진은 넣지 않는다. 긴 글은 눌러서 여는 쪽에 있다.
 4. **층마다 대표 하나가 먼저 보인다.** 나머지 이름은 뒤따르되 읽을 수 있어야 한다.
@@ -36,9 +38,9 @@
 ## 폭 셋
 | 폭 | 스크롤 없이 보여야 하는 것 | 쪽 전체 |
 |---|---|---|
-| 1440 × 900 | 메뉴 · 이름 · 방향 한 줄 · 그림 전부(이름 열아홉) · 오름길 | 2화면 안 |
+| 1440 × 900 | 메뉴 · 이름 · 전공 · 방향 한 줄 · 그림 전부(이름 열아홉) · 오름길 | 2화면 안 |
 | 1024 × 768 | 위와 같음 | 2화면 안 |
-| 390 × 844 | 이름 · 방향 한 줄 · 향하는 곳 · 첫 층의 대표 작품까지. 그림이 아래로 이어진다는 것이 보인다 | 3화면 안 |
+| 390 × 844 | 이름 · 전공 · 방향 한 줄 · 향하는 곳 · 첫 층의 대표 작품까지. 그림이 아래로 이어진다는 것이 보인다 | 3화면 안 |
 
 폰은 넓은 그림을 줄인 것이 아니라 폰에 맞게 다시 놓은 것이어야 한다. 이름을 숨기거나 접어서 길이를 맞추지 않는다. 가장 긴 층은 「보여 주기」로 일곱 줄이다.
 
@@ -54,16 +56,19 @@
 | 자리 | 한국어 | English |
 |---|---|---|
 | 이름 | 이재엽 gamercross | Jae Yeup Lee gamercross |
+| 전공 | 우송대학교 IT융합학부 컴퓨터정보 · 보안전공 | Computer Information and Security, Woosong University |
 | 방향 한 줄 | AI 시대에 설계 · 문서 · 지식을 잇는 사람이 된다 | Become someone who connects design, documents, and knowledge in the age of AI |
 | 지금 한 줄 | 지금은 내 기록에 답하는 서비스를 다섯 층으로 짓고 있습니다. | Right now I am building a service that answers from my records, in five layers. |
 | 향하는 곳 | 내 기록에 답하는 서비스 · 아직 만드는 중 | A service that answers from my own records · Still in the making |
+
+전공은 글로만 둔다. 보안 쪽은 아직 공개 전이라 링크를 걸지 않는다.
 
 **그림** — 굵은 것이 대표. 영어 쪽 주소는 뒤에 `?lang=en`을 붙인다.
 
 | 층 · 하는 일 | 작품 이름 | Layer · works | 갈 곳 |
 |---|---|---|---|
 | 설계 · 무엇을 왜 만드나 | **archi-board** / Floe / 대시보드 · 워크플로 / PELOVA | Design · What and why: **archi-board** / Floe / Dashboard · workflow / PELOVA | `/layers/design/` |
-| 서버 · 돌아가게 한다 | **Java · Spring 서버** (2027 · 준비 중) / 코디세이 미션 / 백엔드 네 단계 (만드는 중) | Server · Make it run: **Java · Spring server** (2027 · Preparing) / Codyssey missions / Four backend stages (Still in the making) | `/layers/server/` |
+| 서버 · 돌아가게 한다 | **Java · Spring 서버** (2027 · 준비 중) / 코디세이 미션 / 백엔드 네 단계 (만드는 중) | Server · Make it run: **Java · Spring server** (2027 · preparing) / Codyssey missions / Four backend stages (Still in the making) | `/layers/server/` |
 | 데이터 · 모으고 증명한다 | **서울 기온 분석** / 공부 기록 · 원리 책 (만드는 중) | Data · Gather and prove: **Seoul temperatures** / Study records · principles book (Still in the making) | `/layers/data/` |
 | 답하기 · 근거 붙여 답한다 | **knowledge-engine** / 온톨로지 보드 / 데이터 AI 비서 | Answering · Answer with proof: **knowledge-engine** / Ontology board / Data AI assistant | `/layers/answer/` |
 | 보여 주기 · 남에게 설명한다 | **포트폴리오 · 로드맵** / DOTCI / MiniMall / 코리밍 편집 / 디자인 · 영상 / AI 브랜드 광고 / CES 2027 준비 지도 (만드는 중) | Showing · Explain to others: **Portfolio · roadmap** / DOTCI / MiniMall / Koreaming editing / Design · video / AI brand ad / CES 2027 prep map (Still in the making) | `/layers/show/` |
@@ -77,10 +82,10 @@
 | 연락 | GitHub · LinkedIn · Instagram · X | 같음 | 지금 `index.html`의 `#contact` 주소 그대로 |
 | 더 볼 곳 | 만든 것 전부 · AI와 일하는 과정 보기 · 공부한 것 보기 · 소개 | All work · See how I work with AI · See what I study · About | `/work/` · `/how-i-work/with-ai/` · `/study/` · `/about/` (영어는 앞에 `/en`) |
 
-위 메뉴와 맨 아래 맺음은 지금 `index.html` · `en/index.html`의 것을 그대로 쓴다. 채운 단추는 많아야 하나이고, 그림이 곧 누르는 곳이면 없어도 된다.
+위 메뉴와 맨 아래 맺음은 지금 `index.html` · `en/index.html`의 것을 그대로 쓴다. 메뉴와 다른 쪽들이 `/#work` · `/#contact`로 오므로 그림을 감싼 곳에 `id="work"`, 연락에 `id="contact"`를 둔다(영어도 같음). 채운 단추는 많아야 하나이고, 그림이 곧 누르는 곳이면 없어도 된다.
 
 ## 쓸 디자인 스킬 — 짓기 전에 꼭 준비한다
-`~/.claude/skills/` 아래 글을 이 차례로 읽는다. 읽기 전에는 화면을 한 줄도 쓰지 않는다. 딸린 실행 파일 · 파이썬 도구는 돌리지 않고 글만 읽는다.
+`~/.claude/skills/` 아래 글을 이 차례로 읽는다. 읽기 전에는 화면을 한 줄도 쓰지 않는다. 딸린 실행 파일 · 파이썬 도구는 돌리지 않고 글만 읽는다. 그래서 `design-taste-frontend` 3절(명령으로 방향 뽑기)은 건너뛰고, 구도는 4절의 생각에서 스스로 정한다.
 
 | 때 | 읽을 글 | 여기서 얻을 것 |
 |---|---|---|
@@ -97,6 +102,8 @@
 ## 끝 기준
 - 폭 셋에서 위 「폭 셋」 표가 맞고, 가로 넘침 0 · 겹친 글 0 · 콘솔 오류 0.
 - 이름 열아홉 · 층 다섯 · 오름길이 한국어와 영어에 하나도 안 빠졌고 글자가 표와 같다.
+- 전공이 폭 셋 모두 첫 화면에 스크롤 없이 보인다(한국어 · 영어).
+- 주소 끝에 `#work` · `#contact`를 붙여 열면 그림과 연락으로 간다.
 - 흑백으로 봐도 층 · 대표 · 「준비 중」이 갈린다. 가장 낮은 글자 대비를 숫자로 적는다.
 - Tab만으로 모든 이름에 닿고 열린다. 스크립트를 꺼도 이름과 링크가 남는다.
 - 본보기와 차례 · 구도가 같지 않다. `signs.md`의 티가 남지 않았다.
@@ -106,6 +113,7 @@
 - 새 프로그램 설치 · 바깥에서 그림 받기 · 돈 드는 길을 쓰지 않는다. 필요하면 먼저 묻는다.
 - 값을 지어내지 않는다: 숫자 · 배운 것 · 칭찬 · 다른 사람 이름 · 날짜 · 돈. 「만드는 중」인 것의 바깥 주소도 넣지 않는다.
 - 게임 회사 그림 · 로고, 다른 회사 로고를 넣지 않는다.
+- 진지한 결을 지킨다: 도트 · 슬라임 · 마스코트 · 뛰는 움직임을 넣지 않는다.
 
 반박: 내기 전에 「처음 본 사람이 5초 뒤 무엇을 짓는 사람인지 말할 수 있나」 「이름만 바꾸면 남의 포트폴리오가 되나」를 스스로 묻고, 가장 센 반박 · 고친 것 · 남은 약점을 `보고.md`에 세 줄로 적는다.
 
