@@ -102,7 +102,7 @@
     const dl = el('dl');
     b.groups.forEach(g => {
       const row = el('div'), dd = el('dd');
-      g.links.forEach(l => { const a = anchor(l); a.textContent = t(l.name); dd.append(a); });
+      g.links.forEach(l => { const a = l.url ? anchor(l) : el('span'); a.textContent = t(l.name); dd.append(a); });
       row.append(el('dt', null, t(g.name)), dd); dl.append(row);
     });
     d.append(dl); return d;

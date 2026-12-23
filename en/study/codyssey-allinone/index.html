@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lessons from All-in-One · Jae Yeup Lee (gamercross)</title>
-<meta name="description" content="Four things Jae Yeup Lee (gamercross) built in the Codyssey AI All-in-One course and what came out of building them, each with its evidence on GitHub.">
+<meta name="description" content="Four things Jae Yeup Lee (gamercross) built in the Codyssey AI All-in-One course and what came out of building them, with evidence on GitHub for the main-course one.">
 <link rel="canonical" href="https://gamercross.github.io/en/study/codyssey-allinone/">
 <link rel="alternate" hreflang="ko" href="https://gamercross.github.io/study/codyssey-allinone/">
 <link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/study/codyssey-allinone/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gamercross">
 <meta property="og:title" content="Lessons from All-in-One · Jae Yeup Lee (gamercross)">
-<meta property="og:description" content="Four things Jae Yeup Lee (gamercross) built in the Codyssey AI All-in-One course and what came out of building them, each with its evidence on GitHub.">
+<meta property="og:description" content="Four things Jae Yeup Lee (gamercross) built in the Codyssey AI All-in-One course and what came out of building them, with evidence on GitHub for the main-course one.">
 <meta property="og:url" content="https://gamercross.github.io/en/study/codyssey-allinone/">
 <meta property="og:image" content="https://gamercross.github.io/assets/img/og-home.jpg">
 <meta property="og:image:width" content="1200">
@@ -58,7 +58,7 @@
     <div class="words">
       <h1 id="h-learned">Lessons from All-in-One</h1>
       <p class="what">Four things I built in the Codyssey AI All-in-One course, and what I found out while building them.</p>
-      <p class="note">Each lesson links to the file and lines on GitHub where it happened. The part AI played is written from the marks in the records and from what I confirmed myself. The repositories are in Korean.</p>
+      <p class="note">Each lesson from the main course links to the file and lines on GitHub where it happened. The part AI played is written from the marks in the records and from what I confirmed myself. The repositories are in Korean. For the three entrance-training builds, the source repositories are private.</p>
       <div class="acts"><a class="btn" href="#made">See the four</a><a class="go" href="/en/study/#codyssey">Back to Study</a></div>
     </div>
     <nav class="toc cue" aria-label="On this page">
@@ -70,7 +70,7 @@
   </div>
 </section>
 
-<!-- 배운 것은 공개 저장소 넷에서 다시 확인되는 것만 적는다. 근거 주소는 커밋에 고정했다(저장소가 바뀌어도 줄이 어긋나지 않게) -->
+<!-- 배운 것은 저장소 넷에서 다시 확인되는 것만 적는다. 입학연수 셋의 저장소는 비공개라 주소를 싣지 않는다. 남은 근거 주소는 커밋에 고정했다(저장소가 바뀌어도 줄이 어긋나지 않게) -->
 <section class="sec" id="made" aria-labelledby="h-made">
   <div class="wrap">
     <div class="sec-head" data-reveal>
@@ -92,9 +92,9 @@
             <li><b>Delete a container and the files made inside it go too.</b> A container is a box that holds a running program. After deleting it and starting a new one, the file kept inside the box was gone, and the file in a volume, a storage place outside the box, was still there.</li>
             <li><b>A file permission number is read 4, write 2 and run 1 added up.</b> With 644, which leaves out run, the script was refused. With 755, which adds run, it worked.</li>
           </ul></dd></div>
-          <div><dt>Proof: volume</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/03-deep-interview-qa.md?plain=1#L91-L110" rel="noopener" hreflang="ko">Two delete-and-restart tests</a></dd></div>
-          <div><dt>Proof: mode</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/01-verification-log.md?plain=1#L90-L101" rel="noopener" hreflang="ko">Running it with 644 and 755</a></dd></div>
-          <div><dt>Proof: fix</dt><dd><a href="https://github.com/gamercross/codyssey-1-1/blob/c7966a799a5d8fdfcbc475f3aaf49e1ade58837a/docs/03-deep-interview-qa.md?plain=1#L145-L168" rel="noopener" hreflang="ko">Output before and after the fix</a></dd></div>
+          <div><dt>Proof: volume</dt><dd>Two delete-and-restart tests</dd></div>
+          <div><dt>Proof: mode</dt><dd>Running it with 644 and 755</dd></div>
+          <div><dt>Proof: fix</dt><dd>Output before and after the fix</dd></div>
         </dl>
       </article>
 
@@ -111,10 +111,10 @@
             <li><b>To save, write everything to another file first, then swap it in at once.</b> If you write straight over the file in use and the program stops midway, a half-written file can be left behind.</li>
             <li><b>Checks on number input belong in one function.</b> The same function catches blanks, letters, decimals and numbers out of range, and asks again. A test feeds it these cases.</li>
           </ul></dd></div>
-          <div><dt>Proof: save</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/storage.py#L106-L113" rel="noopener" hreflang="ko">Write a temporary file, then swap</a></dd></div>
-          <div><dt>Proof: input</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/game.py#L41-L80" rel="noopener" hreflang="ko">The function that checks input</a></dd></div>
-          <div><dt>Proof: test</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/blob/360e3c162afe112d6dc93debdd0d65bbbe73fd9a/tests/test_quiz_game.py#L24-L29" rel="noopener" hreflang="ko">The test with wrong values</a></dd></div>
-          <div><dt>Proof: fix</dt><dd><a href="https://github.com/gamercross/codyssey-1-2/commit/cbec611" rel="noopener" hreflang="ko">The commit that keeps a copy</a></dd></div>
+          <div><dt>Proof: save</dt><dd>Write a temporary file, then swap</dd></div>
+          <div><dt>Proof: input</dt><dd>The function that checks input</dd></div>
+          <div><dt>Proof: test</dt><dd>The test with wrong values</dd></div>
+          <div><dt>Proof: fix</dt><dd>The commit that keeps a copy</dd></div>
         </dl>
       </article>
 
@@ -131,10 +131,10 @@
             <li><b>Multiply the cells in the same place, add them all up, and you get a score for how alike two pictures are.</b> A 5 by 5 cross scored 9 against the cross template and 1 against the X template.</li>
             <li><b>Decimals should not be compared for being exactly equal.</b> On a computer, 0.1 + 0.2 is very slightly different from 0.3. So two scores count as the same when they differ by less than one billionth.</li>
           </ul></dd></div>
-          <div><dt>Proof: score</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/main.py#L109-L125" rel="noopener" hreflang="ko">The multiply-and-add function</a></dd></div>
-          <div><dt>Proof: table</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/README.md?plain=1#L82-L91" rel="noopener" hreflang="ko">The score for each picture</a></dd></div>
-          <div><dt>Proof: equal</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/main.py#L138-L146" rel="noopener" hreflang="ko">Deciding when scores are the same</a></dd></div>
-          <div><dt>Proof: names</dt><dd><a href="https://github.com/gamercross/codyssey-1-3/blob/0ed00da0c140cda11ad7dbbb5d314e0b5cd085db/README.md?plain=1#L93-L95" rel="noopener" hreflang="ko">Why the names were made one</a></dd></div>
+          <div><dt>Proof: score</dt><dd>The multiply-and-add function</dd></div>
+          <div><dt>Proof: table</dt><dd>The score for each picture</dd></div>
+          <div><dt>Proof: equal</dt><dd>Deciding when scores are the same</dd></div>
+          <div><dt>Proof: names</dt><dd>Why the names were made one</dd></div>
         </dl>
       </article>
 
