@@ -61,6 +61,7 @@
 .sc-bundle dd { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .sc-bundle dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); transition: text-decoration-color var(--t-fast) var(--ease); }
 .sc-bundle dd a:hover { text-decoration-color: var(--ink); }
+.sc-bundle dd span { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* 움직임: 펼칠 때 머리 글만 한 번 떠오른다(큰 그림은 움직이지 않는다). 움직임 줄이기면 site.css가 끈다 */
 .sc-detail.enter > .sc-back:first-child, .sc-detail.enter > .sc-top { animation: rise var(--t-enter) var(--ease) both; }
