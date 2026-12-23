@@ -229,9 +229,10 @@ window.SHOWCASE = {
               { name: ['팀 프로젝트 Floe', 'Team project Floe'], url: 'https://github.com/2026-Codyssey-Final-Proj/Final-Proj' },
             ] },
             { name: ['입학연수', 'Entrance training'], links: [
-              { name: ['Docker 작업실', 'Docker workshop'], url: 'https://github.com/gamercross/codyssey-1-1' },
-              { name: ['파이썬 퀴즈 게임', 'Python quiz game'], url: 'https://github.com/gamercross/codyssey-1-2' },
-              { name: ['작은 NPU 시뮬레이터', 'Small NPU simulator'], url: 'https://github.com/gamercross/codyssey-1-3' },
+              { name: ['Docker 작업실', 'Docker workshop'] },
+              { name: ['파이썬 퀴즈 게임', 'Python quiz game'] },
+              { name: ['작은 NPU 시뮬레이터', 'Small NPU simulator'] },
+              { name: ['근거 레포는 비공개', 'source repository is private'] },
             ] },
           ],
         },
