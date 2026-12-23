@@ -195,7 +195,7 @@ window.SHOWCASE = {
     // ── 다섯째 갈래: 공부 · 원리 아카이브 ──
     {
       id: 'major-notes', cat: 'study', title: ['전공 노트 · 원리 책', 'Major notes · principles book'],
-      line: ['전공 과목을 내 말로 줄인 요약과, 내가 만든 것의 밑에서 일어난 일을 파는 원리 책 (18장 가운데 2장 씀)', 'Summaries of my major courses in my own words, and a principles book that digs into what happens beneath the things I built (2 of 18 chapters written)'],
+      line: ['전공 과목을 내 말로 줄인 요약과, 내가 만든 것의 밑에서 일어난 일을 파는 원리 책 (18장 가운데 3장 씀)', 'Summaries of my major courses in my own words, and a principles book that digs into what happens beneath the things I built (3 of 18 chapters written)'],
       role: ['혼자 씀 (초안은 AI와)', 'Written alone (drafted with AI)'],
       shown: { links: [{ name: ['원리 책', 'Principles book (in Korean)'], label: ['내가 만든 것에서 출발해 그 밑의 원리를 팝니다', 'Starts from what I built and digs into the principle underneath'], url: 'https://github.com/gamercross/major-notes/blob/main/%EA%B3%B5%EB%B6%80%EA%B3%BC%EC%A0%95/%EC%9B%90%EB%A6%AC%EC%B1%85/README.md' }] },
       process: { links: [{ name: ['major-notes', 'major-notes'], label: ['전공 과목 요약과 공부 과정', 'Course summaries and study tracks'], url: 'https://github.com/gamercross/major-notes' }] },
@@ -232,7 +232,7 @@ window.SHOWCASE = {
               { name: ['Docker 작업실', 'Docker workshop'] },
               { name: ['파이썬 퀴즈 게임', 'Python quiz game'] },
               { name: ['작은 NPU 시뮬레이터', 'Small NPU simulator'] },
-              { name: ['근거 레포는 비공개', 'source repository is private'] },
+              { name: ['근거 레포는 비공개', 'source repositories are private'] },
             ] },
           ],
         },
