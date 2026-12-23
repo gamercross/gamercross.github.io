@@ -61,7 +61,7 @@
 | 지금 한 줄 | 지금은 내 기록에 답하는 서비스를 다섯 층으로 짓고 있습니다. | Right now I am building a service that answers from my records, in five layers. |
 | 향하는 곳 | 내 기록에 답하는 서비스 · 아직 만드는 중 | A service that answers from my own records · Still in the making |
 
-전공은 글로만 둔다. 보안 쪽은 아직 공개 전이라 링크를 걸지 않는다.
+전공은 글로만 두고 링크를 걸지 않는다. 보안 쪽은 공개되면 메뉴가 맡는다.
 
 **그림** — 굵은 것이 대표. 영어 쪽 주소는 뒤에 `?lang=en`을 붙인다.
 
