@@ -125,7 +125,7 @@ window.SHOWCASE = {
     {
       id: 'floe', cat: 'team', title: ['Floe', 'Floe'], award: 'floe',
       line: ['AI에게 코드를 맡기는 사람이 끝까지 만들게 돕는 데스크톱 앱. 대외수상 본선 우수상 (2026)', 'A desktop app that helps people who hand coding to AI finish what they build. Outside award: Excellence Award, finals (2026)'],
-      role: ['5인 팀 팀장 · 총괄 · AI 연동', 'Lead of a team of five · direction · AI integration'],
+      role: ['4인 팀 팀장 · 총괄 · AI 연동', 'Lead of a team of four · direction · AI integration'],
       pic: { src: '/assets/img/floe-workspace-800.webp', srcset: '/assets/img/floe-workspace-800.webp 800w, /assets/img/floe-workspace-1600.webp 1600w', w: 1600, h: 955, alt: ['Floe 작업실 화면. 3단계 할 일 칸들과 플로로가 단계를 알려 주는 남색 판', 'Floe workspace: task columns for step 3, and a navy panel where Floro explains the current step'] },
       why: { text: ['AI 코딩을 해 본 7명 중 5명이 중간에 멈췄습니다(팀 설문 8명). 그 사람이 끝까지 가게 돕습니다.', 'Of 7 people who had tried AI coding, 5 gave up halfway (team survey of 8). Floe helps them finish.'] },
       shown: {
