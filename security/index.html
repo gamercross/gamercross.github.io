@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보안 · 이재엽 (gamercross)</title>
+<meta name="description" content="이재엽(gamercross)이 서비스를 올리기 전에 꼭 챙기는 열 줄과 근거, 지금 조심할 취약점, 전공 수업에서 배운 보안. 틀린 곳을 알려 주는 길도 있습니다.">
+<link rel="canonical" href="https://gamercross.github.io/security/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/security/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/security/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="보안 · 이재엽 (gamercross)">
+<meta property="og:description" content="수업에서 배운 것을 제가 만든 서비스에 대 보고, 보안 소식은 이해한 만큼 적습니다. 줄마다 근거를 붙였습니다.">
+<meta property="og:url" content="https://gamercross.github.io/security/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-security.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="보안 쪽 첫 화면. 제목 보안과 한 줄, 오른쪽에 오름길 화면">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/security/security.css">
+<script src="/assets/site.js" defer></script>
+<script src="/security/security.js" defer></script>
+</head>
+<body data-page="security">
+<a class="skip" href="#keep">챙기는 것으로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/study/" data-nav="study">공부</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/security/" data-nav="security">보안</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/about/" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/security/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero sc-hero" aria-labelledby="h-sec">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-sec">보안</h1>
+      <p class="what">수업에서 배운 것을 제가 만든 서비스에 대 보고, 보안 소식은 이해한 만큼 적습니다.</p>
+      <p class="note">우송대학교 IT융합학부 <span class="nw">컴퓨터정보 · 보안전공</span> 2학년. 배우는 중이라 줄마다 근거를 붙였습니다.</p>
+      <div class="acts"><a class="btn" href="#keep">챙기는 것부터 보기</a><a class="go" href="#feedback">의견 주기</a></div>
+    </div>
+    <figure class="pic">
+      <div class="plate"><img src="/assets/img/hm-oreum-1280.webp" srcset="/assets/img/hm-oreum-800.webp 800w, /assets/img/hm-oreum-1280.webp 1280w" sizes="(max-width: 1080px) 94vw, 56vw" width="1280" height="800" fetchpriority="high" alt="오름길 첫 화면: 깃발이 선 눈 산에 점선 길이 나 있고, 아래에 캐릭터 이름을 넣는 칸이 있다"></div>
+      <figcaption class="cap"><b>오름길</b>근거를 확인한 제 서비스입니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="keep" aria-labelledby="h-keep">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-keep">배포할 때 꼭 챙기는 것</h2><p>서비스를 올리기 전에 보는 열 줄입니다. 앞의 셋은 하나라도 안 되면 올리지 않습니다. 근거는 제가 만든 서비스 <a href="https://oreum-gil.oreum-gil.workers.dev/" rel="noopener">오름길</a>에서 확인한 것입니다.</p></div>
+    <ol class="sc-cells" aria-label="하나라도 안 되면 올리지 않는 셋" data-reveal>
+      <li>
+        <h3>내 키는 서버에만 둔다</h3>
+        <p>서비스가 쓰는 제 넥슨 키는 서버의 비밀 칸에만 있습니다. 응답과 기록에 키 조각이 없는지 시험이 봅니다. 손님이 넣는 자기 키는 5번 줄에 적었습니다.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/worker.test.js#L238-L259" rel="noopener"><span>근거<span class="vh">, 내 키는 서버에만 둔다</span>: 시험 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%EB%82%B4%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%201%20%C2%B7%20%EB%82%B4%20%ED%82%A4%EB%8A%94%20%EC%84%9C%EB%B2%84%EC%97%90%EB%A7%8C%20%EB%91%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 내 키는 서버에만 둔다</span></span></a></p>
+      </li>
+      <li>
+        <h3>비밀 파일이 열리지 않는다</h3>
+        <p><span lang="en">.env</span>와 <span lang="en">.git</span> 주소를 열면 404가 나옵니다.</p>
+        <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/.env" rel="noopener"><span>근거<span class="vh">, 비밀 파일이 열리지 않는다</span>: 직접 열어 보기 (404가 맞음)</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%202%20%C2%B7%20%EB%B9%84%EB%B0%80%20%ED%8C%8C%EC%9D%BC%EC%9D%B4%20%EC%97%B4%EB%A6%AC%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%202%20%C2%B7%20%EB%B9%84%EB%B0%80%20%ED%8C%8C%EC%9D%BC%EC%9D%B4%20%EC%97%B4%EB%A6%AC%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 비밀 파일이 열리지 않는다</span></span></a></p>
+      </li>
+      <li>
+        <h3>열린 길은 정한 것뿐이다</h3>
+        <p>정한 길 밖은 404입니다. 자료 주소(<span lang="en">/api</span>)는 다른 사이트의 화면이 부르거나 주소창에서 바로 열면 403입니다. 머리글을 꾸민 프로그램은 못 거르므로 한도를 같이 둡니다(6번 줄).</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/deploy.test.js#L38-L47" rel="noopener"><span>근거<span class="vh">, 열린 길은 정한 것뿐이다</span>: 시험 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%203%20%C2%B7%20%EC%97%B4%EB%A6%B0%20%EA%B8%B8%EC%9D%80%20%EC%A0%95%ED%95%9C%20%EA%B2%83%EB%BF%90%EC%9D%B4%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%203%20%C2%B7%20%EC%97%B4%EB%A6%B0%20%EA%B8%B8%EC%9D%80%20%EC%A0%95%ED%95%9C%20%EA%B2%83%EB%BF%90%EC%9D%B4%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 열린 길은 정한 것뿐이다</span></span></a></p>
+      </li>
+    </ol>
+    <ol class="sc-rest" start="4" aria-label="나머지 일곱" data-reveal>
+      <li>
+        <details>
+          <summary><span>입력을 믿지 않는다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>이름은 한글 · 영문 · 숫자로 12자까지만 받습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L77-L81" rel="noopener"><span>근거<span class="vh">, 입력을 믿지 않는다</span>: 이름을 읽는 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%204%20%C2%B7%20%EC%9E%85%EB%A0%A5%EC%9D%84%20%EB%AF%BF%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%204%20%C2%B7%20%EC%9E%85%EB%A0%A5%EC%9D%84%20%EB%AF%BF%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 입력을 믿지 않는다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>남의 자료가 안 보인다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>로그인이 없고, 서버는 누구나 볼 수 있는 캐릭터 정보만 냅니다.</p>
+            <p>강화 기록은 손님이 자기 넥슨 키를 넣어야 보입니다. 그 키와 기록은 손님의 브라우저와 넥슨 사이로만 오가고 제 서버에는 오지 않습니다. 「기억하기」를 켠 때만 그 브라우저에 남습니다.</p>
+            <p>브라우저에 남은 키는 그 화면에서 도는 스크립트가 읽을 수 있습니다. 오름길은 방문 통계(<span lang="en">Cloudflare</span>) 스크립트 하나를 바깥 주소에서 받아 씁니다(7번 줄). 그래서 키를 넣는 캐릭터 쪽에는 그 스크립트를 싣지 않고, 다른 쪽도 열 때 키가 남아 있으면 통계를 켜지 않습니다. 「키 지우기」 단추를 두고, 처리방침에 여럿이 쓰는 컴퓨터에서는 켜지 말라고 적었습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 보안 과정 글</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/history.test.js#L201-L206" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 손님 키 시험 코드</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/visit.test.js" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 방문 통계 시험 코드</span></a><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener"><span>근거<span class="vh">, 남의 자료가 안 보인다</span>: 처리방침의 키 대목</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%205%20%C2%B7%20%EB%82%A8%EC%9D%98%20%EC%9E%90%EB%A3%8C%EA%B0%80%20%EC%95%88%20%EB%B3%B4%EC%9D%B8%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 남의 자료가 안 보인다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>부르는 횟수에 한도를 둔다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>손님마다 1분 한도와 하루 몫이 있고, 모두 합친 하루 몫도 있습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/cloudflare.js#L44-L82" rel="noopener"><span>근거<span class="vh">, 부르는 횟수에 한도를 둔다</span>: 한도 코드</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L137-L165" rel="noopener"><span>근거<span class="vh">, 부르는 횟수에 한도를 둔다</span>: 하루 몫 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%206%20%C2%B7%20%EB%B6%80%EB%A5%B4%EB%8A%94%20%ED%9A%9F%EC%88%98%EC%97%90%20%ED%95%9C%EB%8F%84%EB%A5%BC%20%EB%91%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%206%20%C2%B7%20%EB%B6%80%EB%A5%B4%EB%8A%94%20%ED%9A%9F%EC%88%98%EC%97%90%20%ED%95%9C%EB%8F%84%EB%A5%BC%20%EB%91%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 부르는 횟수에 한도를 둔다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>보안 머리글을 붙인다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>스크립트는 우리 주소와 방문 통계(<span lang="en">Cloudflare</span>) 주소의 것만 돌 수 있고, 다른 사이트 안에 끼워 넣을 수 없습니다.</p>
+            <p>머리글은 통계 주소를 모든 쪽에 허락합니다. 캐릭터 쪽에서 싣지 않는 것은 화면 코드가 합니다(5번 줄).</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/headers.js" rel="noopener"><span>근거<span class="vh">, 보안 머리글을 붙인다</span>: 머리글 코드</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%207%20%C2%B7%20%EB%B3%B4%EC%95%88%20%EB%A8%B8%EB%A6%AC%EA%B8%80%EC%9D%84%20%EB%B6%99%EC%9D%B8%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%207%20%C2%B7%20%EB%B3%B4%EC%95%88%20%EB%A8%B8%EB%A6%AC%EA%B8%80%EC%9D%84%20%EB%B6%99%EC%9D%B8%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 보안 머리글을 붙인다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>개인정보는 꼭 필요한 것만</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>무엇을 받고 어디에 얼마나 두는지 처리방침에 적었습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy" rel="noopener"><span>근거<span class="vh">, 개인정보는 꼭 필요한 것만</span>: 처리방침</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%208%20%C2%B7%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%8A%94%20%EA%BC%AD%20%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B2%83%EB%A7%8C&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%208%20%C2%B7%20%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%8A%94%20%EA%BC%AD%20%ED%95%84%EC%9A%94%ED%95%9C%20%EA%B2%83%EB%A7%8C" rel="noopener"><span>의견 주기<span class="vh">, 개인정보는 꼭 필요한 것만</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>기록에 손님을 남기지 않는다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>캐릭터를 찾는 길의 세 경우(조회 · 지켜보기 · 키 없음)에서 손님 IP가 기록에 따라붙지 않는지 시험합니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/pull/6" rel="noopener"><span>근거<span class="vh">, 기록에 손님을 남기지 않는다</span>: 시험을 더한 PR</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%209%20%C2%B7%20%EA%B8%B0%EB%A1%9D%EC%97%90%20%EC%86%90%EB%8B%98%EC%9D%84%20%EB%82%A8%EA%B8%B0%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%209%20%C2%B7%20%EA%B8%B0%EB%A1%9D%EC%97%90%20%EC%86%90%EB%8B%98%EC%9D%84%20%EB%82%A8%EA%B8%B0%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 기록에 손님을 남기지 않는다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>되돌리는 법을 먼저 적는다</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>되돌릴 판을 고르는 차례와 끄는 명령이 README에 있습니다.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/README.md#%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0" rel="noopener"><span>근거<span class="vh">, 되돌리는 법을 먼저 적는다</span>: README 되돌리기</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%2010%20%C2%B7%20%EB%90%98%EB%8F%8C%EB%A6%AC%EB%8A%94%20%EB%B2%95%EC%9D%84%20%EB%A8%BC%EC%A0%80%20%EC%A0%81%EB%8A%94%EB%8B%A4&amp;about=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%B3%B4%EC%95%88%20%EC%AA%BD%20%C2%B7%20%EC%B1%99%EA%B8%B0%EB%8A%94%20%EA%B2%83%2010%20%C2%B7%20%EB%90%98%EB%8F%8C%EB%A6%AC%EB%8A%94%20%EB%B2%95%EC%9D%84%20%EB%A8%BC%EC%A0%80%20%EC%A0%81%EB%8A%94%EB%8B%A4" rel="noopener"><span>의견 주기<span class="vh">, 되돌리는 법을 먼저 적는다</span></span></a></p>
+          </div>
+        </details>
+      </li>
+    </ol>
+    <figure class="sc-got" data-reveal>
+      <div class="sc-shots">
+        <div data-ui><p class="ui-name">비밀 파일과 길</p><pre aria-label="받은 답 다섯 줄"><code>404  GET /.env
+404  GET /.git/config
+404  GET /api/nope
+405  POST /api/climb
+403  GET /api/climb  (<span>다른 사이트에서 부름</span>)</code></pre></div>
+        <div data-ui><p class="ui-name">돌아온 머리글</p><pre aria-label="받은 머리글 세 줄"><code>content-security-policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://open.api.nexon.com https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: same-origin</code></pre></div>
+        <div data-ui><p class="ui-name">화면 밖에서 바로 부름</p><pre aria-label="받은 답"><code>GET /api/climb?name=&lt;script&gt;
+403  <span lang="ko">우리화면아님</span>
+<span lang="ko">이 주소는 우리 화면에서만 쓸 수 있어요.</span></code></pre></div>
+      </div>
+      <figcaption class="cap"><b>받아 본 답</b>2026년 12월 18일에 오름길 주소로 직접 불러 받은 답입니다. 화면에 맞게 다시 그렸습니다. 셋째 칸처럼 화면 밖에서 부르면 이름을 보기 전에 403으로 끝납니다. 위 열 줄의 값도 같은 날 확인했습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-watch">지금 조심할 취약점</h2><p>최근 7일에 미국 CISA의 <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">「실제 공격에 쓰임」 목록</a>에 새로 오른 것 가운데, 30일 안에 공격받을 가능성(<a href="https://www.first.org/epss/" rel="noopener" lang="en">EPSS</a>)이 높은 셋입니다. 막는 법만 적습니다.</p></div>
+    <div class="sc-live" data-watch data-src="https://raw.githubusercontent.com/gamercross/security-journal/main/" data-repo="https://github.com/gamercross/security-journal">
+      <div class="sc-msg"><b>이 칸은 보안 일지에서 읽어 옵니다</b><p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal" rel="noopener">보안 일지 열기</a></p></div>
+    </div>
+    <div class="sc-week none" data-week hidden></div>
+  </div>
+</section>
+
+<section class="sec" id="feedback" aria-labelledby="h-feed">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-feed">의견을 주세요</h2><p>배우는 중이라 틀린 곳이 있을 수 있습니다. 알려 주시면 고치고, 무엇이 바뀌었는지 남깁니다.</p></div>
+    <ul class="sc-cells sc-feed" data-reveal>
+      <li>
+        <h3>틀린 곳, 더 좋은 방법</h3>
+        <p>GitHub에 공개 글로 남깁니다. 위 열 줄에는 줄마다 바로 쓰는 단추가 있습니다. 계정이 없다면 연락 길로 알려 주세요.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal/issues/new?template=wrong.yml" rel="noopener">틀린 곳 알려 주기</a><a class="go" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml" rel="noopener">더 좋은 방법 알려 주기</a><a class="go" href="/#contact">연락 길</a></p>
+      </li>
+      <li>
+        <h3>약점을 찾으셨다면</h3>
+        <p>공개 글에 쓰지 말고 저에게만 알려 주세요. 고치기 전에 알려지면 누군가 다칠 수 있습니다.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal/blob/main/SECURITY.md" rel="noopener">알리는 길 보기</a><a class="go" href="/#contact">연락 길</a></p>
+      </li>
+      <li class="sc-yet" data-heard>
+        <h3>받은 의견과 고친 것</h3>
+        <p>첫 의견이 오면 여기에 쌓입니다.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="learned" aria-labelledby="h-learn">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-learn">배운 것</h2><p>보안 여덟 갈래에서 배운 것과 모르는 것이에요.</p><p class="sc-eight-basis"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2025-2026/" rel="noopener">갈래 이름은 ABET 2025-26 기준을 빌렸어요.</a> 우리 학과의 인증을 뜻하지 않아요.</p></div>
+    <ul class="sc-eight-counts"><li><b>3</b> 해 봄<span>AI와 함께 만들었고 열어 볼 수 있는 증거가 있음</span></li><li><b>3</b> 조금 해 봄<span>작은 증거만 있음</span></li><li><b>2</b> 배움<span>수업에서 배웠고 증거는 아직 없음</span></li></ul>
+    <div class="sc-eight-areas">
+      <ol>
+        <li><details><summary><span class="sc-eight-num">01</span><strong>데이터 보안</strong><span class="sc-eight-state">해 봄</span><span class="sc-eight-learnline">DB에서 누가 무엇을 할지 권한 주기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 암호화 방식과 키를 다루는 원리</span></summary><div class="sc-eight-inside"><section><p>저장 · 처리 · 전송 중인 자료 지키기</p><h3>배운 것</h3><p>DB에서 누가 무엇을 할지 권한 주기 · 데이터베이스구축 <span class="nw">(2026-1)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-1/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%EA%B5%AC%EC%B6%95.md?plain=1#L21" rel="noopener">수업 근거<span class="vh">, 데이터 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/history.test.js#L201-L206" rel="noopener">서버 코드에 손님 키 자리가 없는지 훑는 시험</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/worker.test.js#L238-L259" rel="noopener">응답과 기록에 키 조각이 없는지 시험</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>암호화 방식과 키를 다루는 원리</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">02</span><strong>소프트웨어 보안</strong><span class="sc-eight-state">해 봄</span><span class="sc-eight-learnline">AI 검색은 프롬프트 말고 검색에서 권한 막기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 흔한 공격 종류를 빠짐없이 점검하는 법</span></summary><div class="sc-eight-inside"><section><p>안전하게 만들고 쓰는 프로그램</p><h3>배운 것</h3><p>AI 검색은 프롬프트 말고 검색에서 권한 막기 · AI시대 소프트웨어공학 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L41" rel="noopener">수업 근거<span class="vh">, 소프트웨어 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L77-L81" rel="noopener">이름은 한글 · 영문 · 숫자 12자만 받기</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/deploy.test.js#L38-L47" rel="noopener">이상한 길 · 방법 · 이름을 거르는지 시험</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>흔한 공격 종류를 빠짐없이 점검하는 법</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">03</span><strong>부품 보안</strong><span class="sc-eight-state">조금 해 봄</span><span class="sc-eight-learnline">apt로 프로그램을 깔고 새 판으로 올리기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 부품의 취약점을 찾고 분석하는 법</span></summary><div class="sc-eight-inside"><section><p>가져다 쓰는 부품을 고르고 살피기</p><h3>배운 것</h3><p>apt로 프로그램을 깔고 새 판으로 올리기 · AI컴퓨터운영체제실습 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%8B%A4%EC%8A%B5.md?plain=1#L33" rel="noopener">수업 근거<span class="vh">, 부품 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/package.json" rel="noopener">바깥 패키지 목록 없이 만든 서비스</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/visit.test.js#L66-L72" rel="noopener">키를 기억한 브라우저엔 바깥 스크립트 끄기</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>부품의 취약점을 찾고 분석하는 법</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">04</span><strong>연결 보안</strong><span class="sc-eight-state">조금 해 봄</span><span class="sc-eight-learnline">보안 그룹으로 DB는 백엔드 서버만 들이기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: TLS가 손잡는 원리와 방화벽 · VPN</span></summary><div class="sc-eight-inside"><section><p>부품과 부품을 잇는 길 지키기</p><h3>배운 것</h3><p>보안 그룹으로 DB는 백엔드 서버만 들이기 · 클라우드컴퓨팅 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%BB%B4%ED%93%A8%ED%8C%85.md?plain=1#L30" rel="noopener">수업 근거<span class="vh">, 연결 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/headers.js#L1-L7" rel="noopener">화면이 연결할 바깥 주소를 머리글로 제한</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>TLS가 손잡는 원리와 방화벽 · VPN</p></section></div></details></li>
+      </ol>
+      <ol start="5">
+        <li><details><summary><span class="sc-eight-num">05</span><strong>시스템 보안</strong><span class="sc-eight-state">해 봄</span><span class="sc-eight-learnline">파일 권한과 sudo로 필요한 만큼만 주기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 침입을 알아채고 대응하는 법</span></summary><div class="sc-eight-inside"><section><p>부품을 모은 전체를 지키기</p><h3>배운 것</h3><p>파일 권한과 sudo로 필요한 만큼만 주기 · AI컴퓨터운영체제실습 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%8B%A4%EC%8A%B5.md?plain=1#L34" rel="noopener">수업 근거<span class="vh">, 시스템 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/cloudflare.js#L44-L82" rel="noopener">부르는 횟수에 한도 두기</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/README.md#%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0" rel="noopener">문제가 나면 되돌리는 차례를 적어 둠</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>침입을 알아채고 대응하는 법</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">06</span><strong>사람 보안</strong><span class="sc-eight-state">조금 해 봄</span><span class="sc-eight-learnline">개인정보의 가명 처리와 익명 처리 구분</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 속임수(피싱)에 사람이 왜 당하는지</span></summary><div class="sc-eight-inside"><section><p>사람의 행동 · 개인정보를 생각하기</p><h3>배운 것</h3><p>개인정보의 가명 처리와 익명 처리 구분 · AI시대 소프트웨어공학 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L42" rel="noopener">수업 근거<span class="vh">, 사람 보안</span></a></p><h3>해 본 증거</h3><p><a href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener">공용 컴퓨터 주의와 키 지우기 안내</a></p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>속임수(피싱)에 사람이 왜 당하는지</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">07</span><strong>조직 보안</strong><span class="sc-eight-state">배움</span><span class="sc-eight-learnline">키가 새면 폐기 · 재발급 · 기록 확인</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 위험을 평가하고 보안 규칙을 만드는 법</span></summary><div class="sc-eight-inside"><section><p>조직을 지키고 위험을 관리하기</p><h3>배운 것</h3><p>키가 새면 폐기 · 재발급 · 기록 확인 · AI시대 소프트웨어공학 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L41" rel="noopener">수업 근거<span class="vh">, 조직 보안</span></a></p><p>조직의 위험을 맡아 본 일이 아직 없어요.</p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>위험을 평가하고 보안 규칙을 만드는 법</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">08</span><strong>사회 보안</strong><span class="sc-eight-state">배움</span><span class="sc-eight-learnline">AI 윤리 · 저작권 · 책임, 책임자 정하기</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">아직 모르는 것: 보안 관련 법과 사이버 범죄의 영향</span></summary><div class="sc-eight-inside"><section><p>사회 전체에 미치는 보안의 문제</p><h3>배운 것</h3><p>AI 윤리 · 저작권 · 책임, 책임자 정하기 · AI시대 소프트웨어공학 <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L42" rel="noopener">수업 근거<span class="vh">, 사회 보안</span></a></p><p>열어서 보여 줄 결과물이 아직 없어요.</p></section><section class="sc-eight-unknown"><h3>아직 모르는 것</h3><p>보안 관련 법과 사이버 범죄의 영향</p></section></div></details></li>
+      </ol>
+    </div>
+    <div class="sc-week">
+      <h3>메신저 따라 만들기 (2023)</h3>
+      <p>공개 강의를 보고 만들었습니다. 개발 일은 힘들다는 것을 알았고, 오픈소스로 작업할 때 어떻게 해야 하는지 공부하게 됐습니다.</p>
+      <p>2026년 12월, 이 사이트가 옛 판으로 인터넷에 남아 있는 것을 찾았습니다. 쓰던 Next.js 13.3.1에 공개된 취약점 권고가 33건(심각 3건) 있어 내렸습니다.</p>
+      <p class="sc-acts"><a class="go" href="https://api.github.com/advisories?ecosystem=npm&amp;affects=next@13.3.1&amp;per_page=100" rel="noopener"><span>근거<span class="vh">, 메신저 따라 만들기</span>: GitHub 권고 자료, Next.js 13.3.1 (12월 20일에 셈)</span></a></p>
+    </div>
+    <div class="sc-eight-next"><h3>다음에 채울 것</h3><ol><li><span>계획</span><div>정보보안기사 (4학년부터, 2028)</div></li><li><span>계획</span><div>「AI시대 정보보안」 수업 (2028-2)</div></li><li><span>빈 곳</span><div>아직 모르는 이산수학과 통계 채우기<p>ABET 보안 기준의 수학에도 들어 있어요. <a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2025-2026/" rel="noopener">ABET</a></p></div></li><li><span>목표</span><div>해 본 증거를 내 말로 설명하기</div></li></ol></div>
+    <div class="sc-eight-more"><a class="go" href="https://github.com/gamercross/major-notes" rel="noopener">전공 과목 요약 전부 보기</a><p>2023-1 <a href="https://github.com/gamercross/major-notes/blob/main/2023-1/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EA%B8%B0%EC%88%A0.md" rel="noopener">정보통신기술</a>: DB와 보안</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (새 창)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (새 창)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (새 창)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (새 창)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

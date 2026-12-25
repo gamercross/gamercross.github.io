@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="Ten things Jae Yeup Lee (gamercross) checks before putting a service online, each with evidence; vulnerabilities to watch now; and what the security major taught. Corrections are welcome.">
+<link rel="canonical" href="https://gamercross.github.io/en/security/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/security/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/security/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/security/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="Security · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="I try what I learn in class on a service I built, and write down security news as far as I understand it. Every line has its evidence.">
+<meta property="og:url" content="https://gamercross.github.io/en/security/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-security-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Security page: the title, one line, and a screen of Oreum-gil on the right">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/security/security.css">
+<script src="/assets/site.js" defer></script>
+<script src="/security/security.js" defer></script>
+</head>
+<body data-page="security">
+<a class="skip" href="#keep">Skip to the checklist</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/study/" data-nav="study">Study</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/en/security/" data-nav="security">Security</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/about/" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/security/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero sc-hero" aria-labelledby="h-sec">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-sec">Security</h1>
+      <p class="what">I try what I learn in class on a service I built, and write down security news as far as I understand it.</p>
+      <p class="note">Second-year <span class="nw">Computer Information and Security</span> student at Woosong University. I am still learning, so every line has its evidence.</p>
+      <div class="acts"><a class="btn" href="#keep">Start with the checklist</a><a class="go" href="#feedback">Give feedback</a></div>
+    </div>
+    <figure class="pic">
+      <div class="plate"><img src="/assets/img/hm-oreum-1280.webp" srcset="/assets/img/hm-oreum-800.webp 800w, /assets/img/hm-oreum-1280.webp 1280w" sizes="(max-width: 1080px) 94vw, 56vw" width="1280" height="800" fetchpriority="high" alt="The Oreum-gil home screen: a snowy mountain with a flag and a dotted path, and a box below for a character name"></div>
+      <figcaption class="cap"><b>Oreum-gil</b>The service I checked the evidence on.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="keep" aria-labelledby="h-keep">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-keep">What I always check before going online</h2><p>Ten lines I go through before a service goes online. If any of the first three fails, it does not go up. The evidence comes from <a href="https://oreum-gil.oreum-gil.workers.dev/" rel="noopener">Oreum-gil</a>, a service I built.</p></div>
+    <ol class="sc-cells" aria-label="The three that stop a release" data-reveal>
+      <li>
+        <h3>My key stays on the server</h3>
+        <p>The Nexon key the service itself uses lives only in the server’s secret store. A test checks that no piece of it appears in responses or logs. The key a visitor enters is covered in line 5.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/worker.test.js#L238-L259" rel="noopener"><span>Evidence<span class="vh">, My key stays on the server</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%201%20%C2%B7%20My%20key%20stays%20on%20the%20server&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%201%20%C2%B7%20My%20key%20stays%20on%20the%20server" rel="noopener"><span>Give feedback<span class="vh">, My key stays on the server</span></span></a></p>
+      </li>
+      <li>
+        <h3>Secret files do not open</h3>
+        <p>Opening the <span class="nw">.env</span> and <span class="nw">.git</span> addresses returns 404.</p>
+        <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/.env" rel="noopener"><span>Evidence<span class="vh">, Secret files do not open</span>: open it yourself (404 is the right answer)</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%202%20%C2%B7%20Secret%20files%20do%20not%20open&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%202%20%C2%B7%20Secret%20files%20do%20not%20open" rel="noopener"><span>Give feedback<span class="vh">, Secret files do not open</span></span></a></p>
+      </li>
+      <li>
+        <h3>Only the routes I chose are open</h3>
+        <p>Anything outside those routes gets 404. On the data address (/api), a call from another site’s page, or straight from the address bar, gets 403. A program that fakes the headers gets past this, so call limits back it up (line 6).</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/deploy.test.js#L38-L47" rel="noopener"><span>Evidence<span class="vh">, Only the routes I chose are open</span>: test code</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%203%20%C2%B7%20Only%20the%20routes%20I%20chose%20are%20open" rel="noopener"><span>Give feedback<span class="vh">, Only the routes I chose are open</span></span></a></p>
+      </li>
+    </ol>
+    <ol class="sc-rest" start="4" aria-label="The other seven" data-reveal>
+      <li>
+        <details>
+          <summary><span>Never trust input</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>A name may only be Korean letters, English letters and digits, up to 12 characters.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L77-L81" rel="noopener"><span>Evidence<span class="vh">, Never trust input</span>: the code that reads the name</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%204%20%C2%B7%20Never%20trust%20input&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%204%20%C2%B7%20Never%20trust%20input" rel="noopener"><span>Give feedback<span class="vh">, Never trust input</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>No one sees another person’s data</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>There is no login, and the server only returns character information anyone can look up.</p>
+            <p>Upgrade history appears only when a visitor enters their own Nexon key. That key and the history travel only between the visitor’s browser and Nexon and never reach my server. They stay in that browser only when “remember” is switched on.</p>
+            <p>A key kept in the browser can be read by any script running on that page. Oreum-gil loads one script from an outside address, Cloudflare’s visit statistics (line 7). So the character page, where the key is entered, does not load that script, and the other pages leave statistics off if a key is still stored when they open. There is a “delete key” button, and the privacy policy says not to switch “remember” on at a shared computer.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/%EA%B3%BC%EC%A0%95/05_%EB%B3%B4%EC%95%88.md" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: security notes (Korean)</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/history.test.js#L201-L206" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: test for the visitor’s key</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/visit.test.js" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: test for visit statistics</span></a><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener"><span>Evidence<span class="vh">, No one sees another person’s data</span>: privacy policy, the key section (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%205%20%C2%B7%20No%20one%20sees%20another%20person's%20data" rel="noopener"><span>Give feedback<span class="vh">, No one sees another person’s data</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Calls have limits</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>Each visitor has a per-minute limit and a daily share, and there is a daily total for everyone.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/cloudflare.js#L44-L82" rel="noopener"><span>Evidence<span class="vh">, Calls have limits</span>: limit code</span></a><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L137-L165" rel="noopener"><span>Evidence<span class="vh">, Calls have limits</span>: daily limit code</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%206%20%C2%B7%20Calls%20have%20limits&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%206%20%C2%B7%20Calls%20have%20limits" rel="noopener"><span>Give feedback<span class="vh">, Calls have limits</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Security headers are on</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>Only scripts from my own address and from Cloudflare’s visit statistics address may run, and the pages cannot be embedded in another site.</p>
+            <p>The header allows the statistics address on every page. Keeping it off the character page is done by the page code (line 5).</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/headers.js" rel="noopener"><span>Evidence<span class="vh">, Security headers are on</span>: header code</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%207%20%C2%B7%20Security%20headers%20are%20on&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%207%20%C2%B7%20Security%20headers%20are%20on" rel="noopener"><span>Give feedback<span class="vh">, Security headers are on</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Only the personal data I need</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>The privacy policy says what is received, where it is kept and for how long.</p>
+            <p class="sc-acts"><a class="go" href="https://oreum-gil.oreum-gil.workers.dev/privacy" rel="noopener"><span>Evidence<span class="vh">, Only the personal data I need</span>: privacy policy</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%208%20%C2%B7%20Only%20the%20personal%20data%20I%20need&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%208%20%C2%B7%20Only%20the%20personal%20data%20I%20need" rel="noopener"><span>Give feedback<span class="vh">, Only the personal data I need</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>No visitor left in the logs</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>A test checks three cases on the character lookup route (lookup, health check, no key) for a visitor IP ending up in the logs.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/pull/6" rel="noopener"><span>Evidence<span class="vh">, No visitor left in the logs</span>: the pull request that added the test</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%209%20%C2%B7%20No%20visitor%20left%20in%20the%20logs" rel="noopener"><span>Give feedback<span class="vh">, No visitor left in the logs</span></span></a></p>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary><span>Write down how to roll back first</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></summary>
+          <div class="sc-in">
+            <p>The README has the steps for choosing a version to roll back to, and the command that turns the service off.</p>
+            <p class="sc-acts"><a class="go" href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/README.md#%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0" rel="noopener"><span>Evidence<span class="vh">, Write down how to roll back first</span>: README, rollback (Korean)</span></a><a class="sc-say" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml&amp;title=%5B%EB%8D%94%20%EC%A2%8B%EC%9D%80%20%EB%B0%A9%EB%B2%95%5D%20Checklist%2010%20%C2%B7%20Write%20down%20how%20to%20roll%20back%20first&amp;about=Portfolio%20security%20page%20%C2%B7%20checklist%2010%20%C2%B7%20Write%20down%20how%20to%20roll%20back%20first" rel="noopener"><span>Give feedback<span class="vh">, Write down how to roll back first</span></span></a></p>
+          </div>
+        </details>
+      </li>
+    </ol>
+    <figure class="sc-got" data-reveal>
+      <div class="sc-shots">
+        <div data-ui><p class="ui-name">Secret files and routes</p><pre aria-label="Five answers received"><code>404  GET /.env
+404  GET /.git/config
+404  GET /api/nope
+405  POST /api/climb
+403  GET /api/climb  (called from another site)</code></pre></div>
+        <div data-ui><p class="ui-name">Headers that came back</p><pre aria-label="Three headers received"><code>content-security-policy: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://open.api.nexon.com https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: same-origin</code></pre></div>
+        <div data-ui><p class="ui-name">Called from outside the page</p><pre aria-label="The answer received"><code>GET /api/climb?name=&lt;script&gt;
+403  <span lang="ko">우리화면아님</span>
+<span lang="ko">이 주소는 우리 화면에서만 쓸 수 있어요.</span></code></pre></div>
+      </div>
+      <figcaption class="cap"><b>Answers I got</b>What the Oreum-gil address answered when I called it on December 18, 2026, redrawn to fit the page. Called from outside the page, as in the third box, the call ends at 403 before the name is even read. The ten lines above were checked the same day. The last message says: this address can only be used from our own pages. The code, tests and notes behind the evidence are written in Korean.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="watch" aria-labelledby="h-watch">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-watch">Vulnerabilities to watch now</h2><p>The three most likely to be attacked within 30 days (<a href="https://www.first.org/epss/" rel="noopener">EPSS</a>) among those added in the last seven days to the US CISA list of <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">vulnerabilities known to be exploited</a>. I write only how to block them.</p></div>
+    <div class="sc-live" data-watch data-src="https://raw.githubusercontent.com/gamercross/security-journal/main/" data-repo="https://github.com/gamercross/security-journal">
+      <div class="sc-msg"><b>This part is read from my security log</b><p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal" rel="noopener">Open the security log</a></p></div>
+    </div>
+    <div class="sc-week none" data-week hidden></div>
+  </div>
+</section>
+
+<section class="sec" id="feedback" aria-labelledby="h-feed">
+  <div class="wrap">
+    <div class="sec-head" data-reveal><h2 id="h-feed">Tell me what you think</h2><p>I am still learning, so some of this may be wrong. Tell me and I will fix it, and record what changed.</p></div>
+    <ul class="sc-cells sc-feed" data-reveal>
+      <li>
+        <h3>Mistakes and better ways</h3>
+        <p>These go on GitHub as public posts. Each of the ten lines above has its own button. The form labels are in Korean; writing in English is fine. No account? Use the contact links.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal/issues/new?template=wrong.yml" rel="noopener">Report a mistake</a><a class="go" href="https://github.com/gamercross/security-journal/issues/new?template=better.yml" rel="noopener">Suggest a better way</a><a class="go" href="/en/#contact">Contact</a></p>
+      </li>
+      <li>
+        <h3>If you found a weakness</h3>
+        <p>Please do not post it in public. Tell only me. If it becomes known before it is fixed, someone could get hurt.</p>
+        <p class="sc-acts"><a class="go" href="https://github.com/gamercross/security-journal/blob/main/SECURITY.md" rel="noopener">How to report (Korean)</a><a class="go" href="/en/#contact">Contact</a></p>
+      </li>
+      <li class="sc-yet" data-heard>
+        <h3>Feedback received and what I fixed</h3>
+        <p>It will be collected here once the first feedback arrives.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="learned" aria-labelledby="h-learn">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-learn">What I learned</h2><p>What I know and don't, across eight security areas.</p><p class="sc-eight-basis"><a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2025-2026/" rel="noopener">Area names are borrowed from ABET 2025-26 criteria.</a> This does not mean my program is accredited.</p></div>
+    <ul class="sc-eight-counts"><li><b>3</b> Done<span>I built it with AI and you can open the evidence</span></li><li><b>3</b> Tried a little<span>Only small evidence</span></li><li><b>2</b> Learned<span>Learned in class, no evidence yet</span></li></ul>
+    <div class="sc-eight-areas">
+      <ol>
+        <li><details><summary><span class="sc-eight-num">01</span><strong>Data Security</strong><span class="sc-eight-state">Done</span><span class="sc-eight-learnline">Granting permissions in a database (DCL)</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: How encryption and key management work</span></summary><div class="sc-eight-inside"><section><p>Protecting data at rest, in use and in transit</p><h3>Learned</h3><p>Granting permissions in a database (DCL) · Database Construction <span class="nw">(2026-1)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-1/%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4%EA%B5%AC%EC%B6%95.md?plain=1#L21" rel="noopener">Course evidence<span class="vh">, Data Security</span></a></p><h3>Evidence</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/history.test.js#L201-L206" rel="noopener">A test that scans server code for a visitor-key slot</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/worker.test.js#L238-L259" rel="noopener">A test that no key fragment leaks into replies or logs</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>How encryption and key management work</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">02</span><strong>Software Security</strong><span class="sc-eight-state">Done</span><span class="sc-eight-learnline">In AI search, enforce access at retrieval, not by prompt</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: How to check common attack types thoroughly</span></summary><div class="sc-eight-inside"><section><p>Building and using software safely</p><h3>Learned</h3><p>In AI search, enforce access at retrieval, not by prompt · Software Engineering in the AI Era <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L41" rel="noopener">Course evidence<span class="vh">, Software Security</span></a></p><h3>Evidence</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/worker.js#L77-L81" rel="noopener">Names limited to 12 Korean, Latin or digit characters</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/deploy.test.js#L38-L47" rel="noopener">Tests that bad paths, methods and names are rejected</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>How to check common attack types thoroughly</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">03</span><strong>Component Security</strong><span class="sc-eight-state">Tried a little</span><span class="sc-eight-learnline">Installing and upgrading packages with apt</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: How to find and analyze flaws in components</span></summary><div class="sc-eight-inside"><section><p>Choosing and checking the parts a system uses</p><h3>Learned</h3><p>Installing and upgrading packages with apt · AI Computer Operating Systems Lab <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%8B%A4%EC%8A%B5.md?plain=1#L33" rel="noopener">Course evidence<span class="vh">, Component Security</span></a></p><h3>Evidence</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/package.json" rel="noopener">A service built with no third-party packages listed</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/test/visit.test.js#L66-L72" rel="noopener">No outside script in a browser that keeps a key</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>How to find and analyze flaws in components</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">04</span><strong>Connection Security</strong><span class="sc-eight-state">Tried a little</span><span class="sc-eight-learnline">Security groups: only the backend server reaches the DB</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: How the TLS handshake works; firewalls and VPNs</span></summary><div class="sc-eight-inside"><section><p>Securing the links between components</p><h3>Learned</h3><p>Security groups: only the backend server reaches the DB · Cloud Computing <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%EC%BB%B4%ED%93%A8%ED%8C%85.md?plain=1#L30" rel="noopener">Course evidence<span class="vh">, Connection Security</span></a></p><h3>Evidence</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/headers.js#L1-L7" rel="noopener">A header that limits where the page may connect</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>How the TLS handshake works; firewalls and VPNs</p></section></div></details></li>
+      </ol>
+      <ol start="5">
+        <li><details><summary><span class="sc-eight-num">05</span><strong>System Security</strong><span class="sc-eight-state">Done</span><span class="sc-eight-learnline">File permissions and sudo: give only what is needed</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: How to detect and respond to intrusions</span></summary><div class="sc-eight-inside"><section><p>Securing the system as a whole</p><h3>Learned</h3><p>File permissions and sudo: give only what is needed · AI Computer Operating Systems Lab <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%BB%B4%ED%93%A8%ED%84%B0%EC%9A%B4%EC%98%81%EC%B2%B4%EC%A0%9C%EC%8B%A4%EC%8A%B5.md?plain=1#L34" rel="noopener">Course evidence<span class="vh">, System Security</span></a></p><h3>Evidence</h3><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/server/cloudflare.js#L44-L82" rel="noopener">Rate limits on requests</a></p><p><a href="https://github.com/gamercross/oreum-gil/blob/f573c440aeb7b85b3adef4ffbf382da68519fffd/README.md#%EB%90%98%EB%8F%8C%EB%A6%AC%EA%B8%B0" rel="noopener">Written steps to roll back when something breaks</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>How to detect and respond to intrusions</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">06</span><strong>Human Security</strong><span class="sc-eight-state">Tried a little</span><span class="sc-eight-learnline">Pseudonymized vs. anonymized personal data</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: Why people fall for phishing</span></summary><div class="sc-eight-inside"><section><p>Human behavior, privacy and threats</p><h3>Learned</h3><p>Pseudonymized vs. anonymized personal data · Software Engineering in the AI Era <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L42" rel="noopener">Course evidence<span class="vh">, Human Security</span></a></p><h3>Evidence</h3><p><a href="https://oreum-gil.oreum-gil.workers.dev/privacy#key" rel="noopener">A shared-computer warning and how to delete the key</a></p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>Why people fall for phishing</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">07</span><strong>Organizational Security</strong><span class="sc-eight-state">Learned</span><span class="sc-eight-learnline">Leaked key: revoke, reissue, check the usage log</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: Risk assessment and writing security policy</span></summary><div class="sc-eight-inside"><section><p>Protecting organizations and managing risk</p><h3>Learned</h3><p>Leaked key: revoke, reissue, check the usage log · Software Engineering in the AI Era <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L41" rel="noopener">Course evidence<span class="vh">, Organizational Security</span></a></p><p>I have not yet managed risk for an organization.</p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>Risk assessment and writing security policy</p></section></div></details></li>
+        <li><details><summary><span class="sc-eight-num">08</span><strong>Societal Security</strong><span class="sc-eight-state">Learned</span><span class="sc-eight-learnline">AI ethics, copyright and naming who is responsible</span><span class="sc-eight-togglehint" aria-hidden="true">＋</span><span class="sc-eight-unknownhint">Still to learn: Security law and the impact of cybercrime</span></summary><div class="sc-eight-inside"><section><p>Security issues that affect society</p><h3>Learned</h3><p>AI ethics, copyright and naming who is responsible · Software Engineering in the AI Era <span class="nw">(2026-2)</span> <a href="https://github.com/gamercross/major-notes/blob/f9d265aac6851f19727d21b8fab83e2b2c02c11f/2026-2/AI%EC%8B%9C%EB%8C%80%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EA%B3%B5%ED%95%99.md?plain=1#L42" rel="noopener">Course evidence<span class="vh">, Societal Security</span></a></p><p>I have nothing public to show for this yet.</p></section><section class="sc-eight-unknown"><h3>Still to learn</h3><p>Security law and the impact of cybercrime</p></section></div></details></li>
+      </ol>
+    </div>
+    <div class="sc-week">
+      <h3>Building a messenger by following a course (2023)</h3>
+      <p>I built it by watching a public course. I found out that development work is hard, and it led me to study how to work with open source.</p>
+      <p>In December 2026, I found that an old version of this site was still on the internet. There were 33 published security advisories (3 critical) for Next.js 13.3.1, which it used, so I took it down.</p>
+      <p class="sc-acts"><a class="go" href="https://api.github.com/advisories?ecosystem=npm&amp;affects=next@13.3.1&amp;per_page=100" rel="noopener"><span>Evidence<span class="vh">, Building a messenger by following a course</span>: GitHub advisory data, Next.js 13.3.1 (counted December 20)</span></a></p>
+    </div>
+    <div class="sc-eight-next"><h3>What to fill next</h3><ol><li><span>Plan</span><div>Information Security Engineer exam (2028)</div></li><li><span>Plan</span><div>Take &quot;Information Security in the AI Era&quot; (2028-2)</div></li><li><span>Gap</span><div>Fill the gap: discrete math and statistics<p>Both are required math in ABET's cybersecurity criteria. <a href="https://www.abet.org/accreditation/accreditation-criteria/criteria-for-accrediting-computing-programs-2025-2026/" rel="noopener">ABET</a></p></div></li><li><span>Goal</span><div>Explain the evidence in my own words</div></li></ol></div>
+    <div class="sc-eight-more"><a class="go" href="https://github.com/gamercross/major-notes" rel="noopener">All course notes</a><p>2023-1 <a href="https://github.com/gamercross/major-notes/blob/main/2023-1/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EA%B8%B0%EC%88%A0.md" rel="noopener">Information and Communication Technology</a>: Databases and security (in Korean)</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (opens in a new tab)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
