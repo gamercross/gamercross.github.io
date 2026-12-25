@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rereading a game AI paper · Jae Yeup Lee (gamercross)</title>
+<meta name="description" content="Do people and AI play a game the same way? Jae Yeup Lee (gamercross) rereads a game AI paper, gives first thoughts, and AI compares them with the paper.">
+<link rel="canonical" href="https://gamercross.github.io/en/study/game-ai-papers/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/study/game-ai-papers/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/study/game-ai-papers/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/study/game-ai-papers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="Rereading a game AI paper · Jae Yeup Lee (gamercross)">
+<meta property="og:description" content="Do people and AI play a game the same way? Jae Yeup Lee (gamercross) rereads a game AI paper, gives first thoughts, and AI compares them with the paper.">
+<meta property="og:url" content="https://gamercross.github.io/en/study/game-ai-papers/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Home page of the gamercross portfolio, in Korean: the name in bold ink on grey paper with a one-line aim, and the five layers below">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="study">
+<a class="skip" href="#first">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/en/" aria-label="gamercross home">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">Menu</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="Site menu">
+      <ul>
+        <li><a href="/en/#work" data-nav="work">Work</a></li>
+        <li><a href="/en/design/" data-nav="design">Design</a></li>
+        <li><a href="/en/study/" data-nav="study">Study</a></li>
+        <li><a href="/en/how-i-work/" data-nav="how">How I work</a></li>
+        <li><a href="/career-roadmap/en/" data-nav="roadmap">Career roadmap</a></li>
+        <li><a href="/en/about/" data-nav="about">About</a></li>
+        <li><a href="/en/#contact" data-nav="contact">Contact</a></li>
+        <li class="lang"><a href="/study/game-ai-papers/" hreflang="ko" lang="ko" data-lang-link>한국어</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-paper">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-paper">Rereading a game AI paper</h1>
+      <p class="what">Do people and AI play a game the same way? While rereading a paper on this question, I gave my own thoughts first, and AI compared them with the paper for me.</p>
+      <p class="note">I first read this paper in 2025, during military service. The thoughts here are from December 2026, when I read it again. Quotes are translated, with my own Korean words below them. AI found the points in the paper that I compared them with.</p>
+      <div class="acts"><a class="btn" href="#first">Start with my thoughts</a><a class="go" href="https://arxiv.org/abs/2402.03575" rel="noopener">The paper</a></div>
+    </div>
+    <nav class="toc cue" aria-label="On this page">
+      <a href="#first"><b>How I spotted a bot</b> <span>Before rereading</span></a>
+      <a href="#paper"><b>What the paper did</b> <span>Three measures, results</span></a>
+      <a href="#idea"><b>Where do the rules come from?</b> <span>My idea, compared</span></a>
+      <a href="#doubt"><b>What to question</b> <span>Three conditions</span></a>
+      <a href="#bot"><b>The bot I saw in PUBG</b> <span>Screen off, answer 1</span></a>
+      <a href="#why"><b>Why wasn't it like people?</b> <span>Screen off, answer 2</span></a>
+      <a href="#open"><b>What I still don't know</b> <span>An open question</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap ways sec">
+
+<section class="way" id="first" aria-labelledby="h-first">
+  <div class="words" data-reveal>
+    <h2 id="h-first">How I spotted a bot</h2>
+    <p>A bot is a character moved by a computer instead of a person. Had I ever noticed that a player was a bot, and what gave it away? I answered this before opening the paper again.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <blockquote><p>Because the rules for what people do and the rules for what AI does are different</p><p class="orig" lang="ko">사람이 하는 행동에 대한 규칙과 AI가 하는 행동에 대한 규칙이 달라서</p><footer>Jae Yeup Lee, before rereading the paper</footer></blockquote>
+  </div>
+</section>
+
+<section class="way" id="paper" aria-labelledby="h-did">
+  <div class="words" data-reveal>
+    <h2 id="h-did">What the paper did</h2>
+    <p>Bleeding Edge is a game where two teams of four fight each other. The paper studied 100,000 games to see how people play, then measured an AI in the same way. This AI was a test model made to show how the method works, and the method is the paper's main contribution.</p>
+    <p>The AI learned from data sampled from 57,661 videos of people playing (about 7,907 hours). It was trained to predict the next button presses and stick movements. Because of computing time and memory, the training did not get through all the data even once.</p>
+    <p>There are three measures.</p>
+    <ul class="rules">
+      <li>Fight or flight: with an enemy near, does it attack or move away?</li>
+      <li>Explore or exploit: does it go straight to the items and places that score, or go another way?</li>
+      <li>Alone or together: does it stay apart from teammates or gather close to them?</li>
+    </ul>
+    <p>The authors concluded that this AI's behavior does not match people's, because the differences seen among people did not show up in the AI to the same degree.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>Results for people and AI</h3>
+      <table class="tools pair">
+        <caption class="vh">Results for people and AI on the three measures</caption>
+        <thead><tr><td></td><th scope="col">People</th><th scope="col">AI</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fight or flight</th><td data-h="People">Everyone leaned toward moving away. Within that, some fought more and some fled more</td><td data-h="AI">Almost all were alike, on the fleeing side</td></tr>
+          <tr><th scope="row">Explore or exploit</th><td data-h="People">Everyone leaned toward going straight for the goal. Within that, some explored more</td><td data-h="AI">The chance of exploring and the chance of going straight were almost equal. This measure could not tell the AI players apart</td></tr>
+          <tr><th scope="row">Alone or together</th><td data-h="People">Alone about 44%, together about 56%</td><td data-h="AI">Alone about 74%, together about 26%</td></tr>
+        </tbody>
+      </table>
+      <p class="floor">All of these are for one character, Daemon. The AI played 116 games. For people, the first two measures use 637 games by 123 players, and the last uses 2,059 games.</p>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="idea" aria-labelledby="h-idea">
+  <div class="words" data-reveal>
+    <h2 id="h-idea">Where do the rules come from?</h2>
+    <p>Nobody gave this AI a rule such as 'run away'. So where did its rules come from?</p>
+    <blockquote><p>I think the rules are what people's behavior has in common when you analyze it</p><p class="orig" lang="ko">사람들의 행동학적 분석에서 공통점이 규칙이라고 생각함</p><footer>Jae Yeup Lee, December 2026</footer></blockquote>
+    <p>This is my idea, not something the paper says. It was AI that checked the idea against four of the paper's results. Two fit and two did not.</p>
+    <p>Still, the first fit may come from running the same AI again and again, and the last mismatch may come from teammates who did not respond. See <a href="#doubt">the conditions of the experiment</a>.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>What AI checked against the results</h3>
+      <table class="tools pair">
+        <caption class="vh">The idea that shared behavior makes the rules, checked by AI against four results</caption>
+        <thead><tr><td></td><th scope="col">Paper's result</th><th scope="col">If shared behavior is the rule</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fits</th><td data-h="Paper's result">On fight or flight, the AI players were almost alike</td><td data-h="If shared behavior is the rule">They learned the same shared behavior, so they resemble each other</td></tr>
+          <tr><th scope="row">Fits</th><td data-h="Paper's result">The AI was on the fleeing side</td><td data-h="If shared behavior is the rule">People all leaned toward moving away, so the AI does too</td></tr>
+          <tr><th scope="row">Does not fit</th><td data-h="Paper's result">The AI's chance of exploring and its chance of going straight were almost equal</td><td data-h="If shared behavior is the rule">People leaned toward going straight for the goal, so the AI should too</td></tr>
+          <tr><th scope="row">Does not fit</th><td data-h="Paper's result">The AI was alone about 74% of the time</td><td data-h="If shared behavior is the rule">People were together more often, about 56%, so the AI should be too</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="doubt" aria-labelledby="h-doubt">
+  <div class="words" data-reveal>
+    <h2 id="h-doubt">What to question in the experiment</h2>
+    <p>Why did the AI go alone? And what were its teammates doing at the time? This was my answer.</p>
+    <blockquote><p>Teammates each have their own role, and I think handling all of that at once would strain the server, so they had the AI act on its own in each one's play</p><p class="orig" lang="ko">동료라는 개념이 각자들의 역할이 있는데 그런것들이 한번에 작업하기엔 서버에 부담이 와서 각자의 플레이에 AI가 스스로 행동하도록 했다고 생각함</p><footer>Jae Yeup Lee, December 2026</footer></blockquote>
+    <p>The server strain is my guess and is not in the paper. In the paper's experiment, the teammates were not AI players acting on their own.</p>
+    <p>AI found the three conditions in the table for me, in the paper and its appendix. AI also pointed out which conclusions they weaken. The paper does not say this itself.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>Conditions that AI found</h3>
+      <table class="tools pair">
+        <caption class="vh">Three conditions of the experiment that AI found, and the conclusions they weaken</caption>
+        <thead><tr><td></td><th scope="col">In the experiment</th><th scope="col">Weaker conclusion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Teammates</th><td data-h="In the experiment">Everyone except the AI only repeated what the recorded person was doing at that moment. They did not respond to the AI</td><td data-h="Weaker conclusion">That the AI plays alone. It is hard to tell whether the AI or the unresponsive teammates caused this</td></tr>
+          <tr><th scope="row">Time</th><td data-h="In the experiment">Each game picked up from a recorded scene and ran for only one minute</td><td data-h="Weaker conclusion">That the AI was alone about 74% of the time. We cannot know if longer games would be the same</td></tr>
+          <tr><th scope="row">Number of AIs</th><td data-h="In the experiment">The 116 AI players are one AI run 116 times. Its choices can vary from game to game, so the paper counted each run as a different player</td><td data-h="Weaker conclusion">That the AI players are alike. The human side was 123 different people, so the AI side may come out more alike</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="bot" aria-labelledby="h-bot">
+  <div class="words" data-reveal>
+    <h2 id="h-bot">The bot I saw in PUBG</h2>
+    <p>Next I turned off the screen and answered two questions. First, what did the paper use to measure the difference between people and AI?</p>
+    <blockquote><p>They judged it by how uniform the movement was: running and stopping, running and stopping</p><p class="orig" lang="ko">뛰고 멈추고 뛰고 멈추는 움직임이 획일화 되어있는걸로 판단</p><footer>Jae Yeup Lee, first answer</footer></blockquote>
+    <p>The running and stopping was something I had seen in PUBG: Battlegrounds, not in the paper.</p>
+    <blockquote><p>It's a bot I saw in PUBG</p><p class="orig" lang="ko">배그에서 본 봇이야</p><footer>Jae Yeup Lee</footer></blockquote>
+    <p>PUBG's bots are different from the paper's AI. They were reportedly added so that new players are not pushed out right away by skilled ones (<a href="https://mein-mmo.de/pubg-entwickler-interview-season-7/" rel="noopener" hreflang="de">2020 interview with the developer, in German</a>).</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>What AI found in the paper</h3>
+      <table class="tools kv">
+        <caption class="vh">Where my first answer matched the paper and where it differed</caption>
+        <thead><tr><th scope="col">Compared</th><th scope="col">In the paper</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Right</th><td>On fight or flight, the AI players were almost alike</td></tr>
+          <tr><th scope="row">Different</th><td>It did not look at the style of movement. It counted what was chosen when there was a choice, judged by things like moving away from an enemy or being close to a teammate</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="why" aria-labelledby="h-why">
+  <div class="words" data-reveal>
+    <h2 id="h-why">Why wasn't it like people?</h2>
+    <p>Second, why did an AI that learned by watching so many people not play like them?</p>
+    <blockquote><p>The AI didn't know how to work like a person, and there was too much data to learn</p><p class="orig" lang="ko">AI가 사람처럼 작업할 방법을 몰랐다 그리고 학습할 데이터가 너무 많아서</p><footer>Jae Yeup Lee, first answer</footer></blockquote>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>What AI found in the paper</h3>
+      <table class="tools kv">
+        <caption class="vh">Where my second answer matched the paper, where it differed, and what the paper suggests next</caption>
+        <thead><tr><th scope="col">Compared</th><th scope="col">In the paper</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Right</th><td>The AI learned to predict the next action. The paper also says that this alone may not make it behave like people</td></tr>
+          <tr><th scope="row">Different</th><td>'Too much data' is not a reason the paper gives. It does say the training did not get through all the data even once</td></tr>
+          <tr><th scope="row">Next step</th><td>The paper suggests splitting the data by play style, such as aggressive play, and training separate AIs further on each</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="sec" id="open" aria-labelledby="h-open">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-open">What I still don't know</h2>
+      <p>If the teammates had responded like people, would the AI still have gone alone? This paper alone cannot tell us.</p>
+      <div class="acts"><a class="btn" href="/en/study/#ai">Back to how I have studied AI</a></div>
+    </div>
+    <ol class="rows" role="list" aria-label="How this page was written, and its source" data-reveal>
+      <li><span class="n">Method</span><b>How I studied</b><p>I answered questions from AI with my own thoughts first, and AI then found where they matched the paper and where they differed</p></li>
+      <li><span class="n">Source</span><b>The paper I read</b><p><a href="https://arxiv.org/html/2402.03575" rel="noopener">Toward Human-AI Alignment in Large-Scale Multi-Player Games</a> (2024)</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>Jae Yeup Lee · 2026 · MAKE, FIX, GO HIGH.</span></span>
+      <nav aria-label="Footer links">
+        <a href="/en/#work">Work</a><a href="/en/design/">Design</a><a href="/en/how-i-work/">How I work</a><a href="/career-roadmap/en/">Career roadmap</a>
+      </nav>
+      <nav class="links" aria-label="Accounts">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (opens in a new tab)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (opens in a new tab)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>게임 AI 논문 다시 읽기 · 이재엽 (gamercross)</title>
+<meta name="description" content="사람과 AI는 게임을 똑같이 할까? 이재엽(gamercross)이 게임 AI 논문을 다시 읽으며 먼저 말한 생각을, AI가 원문과 견주어 준 쪽.">
+<link rel="canonical" href="https://gamercross.github.io/study/game-ai-papers/">
+<link rel="alternate" hreflang="ko" href="https://gamercross.github.io/study/game-ai-papers/">
+<link rel="alternate" hreflang="en" href="https://gamercross.github.io/en/study/game-ai-papers/">
+<link rel="alternate" hreflang="x-default" href="https://gamercross.github.io/study/game-ai-papers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gamercross">
+<meta property="og:title" content="게임 AI 논문 다시 읽기 · 이재엽 (gamercross)">
+<meta property="og:description" content="사람과 AI는 게임을 똑같이 할까? 이재엽(gamercross)이 게임 AI 논문을 다시 읽으며 먼저 말한 생각을, AI가 원문과 견주어 준 쪽.">
+<meta property="og:url" content="https://gamercross.github.io/study/game-ai-papers/">
+<meta property="og:image" content="https://gamercross.github.io/assets/img/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gamercross 포트폴리오 첫 화면. 회색 종이 바탕에 먹색 굵은 이름 이재엽과 방향 한 줄, 아래에 다섯 층 차례">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gamercross98">
+<meta name="theme-color" content="#E4E4E2">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body data-page="study">
+<a class="skip" href="#first">본문으로 건너뛰기</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="gamercross 첫 장">gamercross</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><span class="t">메뉴</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg></button>
+    <nav class="menu" id="site-menu" aria-label="사이트 메뉴">
+      <ul>
+        <li><a href="/#work" data-nav="work">만든 것</a></li>
+        <li><a href="/design/" data-nav="design">디자인</a></li>
+        <li><a href="/study/" data-nav="study">공부</a></li>
+        <li><a href="/how-i-work/" data-nav="how">일하는 법</a></li>
+        <li><a href="/career-roadmap/" data-nav="roadmap">커리어 로드맵</a></li>
+        <li><a href="/about/" data-nav="about">소개</a></li>
+        <li><a href="/#contact" data-nav="contact">연락</a></li>
+        <li class="lang"><a href="/en/study/game-ai-papers/" hreflang="en" lang="en" data-lang-link>English</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="p-hero how-hero" aria-labelledby="h-paper">
+  <div class="wrap">
+    <div class="words">
+      <h1 id="h-paper">게임 AI 논문 다시 읽기</h1>
+      <p class="what">사람과 AI는 게임을 똑같이 할까? 이 물음을 다룬 논문을 다시 읽으며, 제 생각을 먼저 말하고, AI가 원문과 견주어 주었습니다.</p>
+      <p class="note">군 복무 중이던 2025년에 처음 읽은 논문입니다. 여기 적은 생각은 2026년 12월에 다시 읽으며 한 것입니다. 인용은 제가 한 말 그대로이고, 원문과 견준 것은 AI가 찾아 주었습니다.</p>
+      <div class="acts"><a class="btn" href="#first">내 생각부터 보기</a><a class="go" href="https://arxiv.org/abs/2402.03575" rel="noopener" hreflang="en">논문 원문 (영어)</a></div>
+    </div>
+    <nav class="toc cue" aria-label="이 쪽의 차례">
+      <a href="#first"><b>봇을 알아본 까닭</b> <span>다시 읽기 전의 답</span></a>
+      <a href="#paper"><b>논문이 한 일</b> <span>잣대 셋과 결과</span></a>
+      <a href="#idea"><b>규칙은 어디서 생길까</b> <span>내 생각과 견주기</span></a>
+      <a href="#doubt"><b>실험에서 따져 볼 곳</b> <span>조건 셋</span></a>
+      <a href="#bot"><b>배그에서 본 봇</b> <span>화면을 끄고 답하기 1</span></a>
+      <a href="#why"><b>왜 사람 같지 않았을까</b> <span>화면을 끄고 답하기 2</span></a>
+      <a href="#open"><b>아직 모르는 것</b> <span>남은 물음</span></a>
+    </nav>
+  </div>
+</section>
+
+<div class="wrap ways sec">
+
+<section class="way" id="first" aria-labelledby="h-first">
+  <div class="words" data-reveal>
+    <h2 id="h-first">봇을 알아본 까닭</h2>
+    <p>봇은 사람 대신 컴퓨터가 움직이는 캐릭터입니다. 게임을 하다가 봇인 것을 알아챈 적이 있는지, 무엇을 보고 알았는지, 논문을 다시 펴기 전에 먼저 답했습니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <blockquote><p>사람이 하는 행동에 대한 규칙과 AI가 하는 행동에 대한 규칙이 달라서</p><footer>이재엽, 논문을 다시 보기 전</footer></blockquote>
+  </div>
+</section>
+
+<section class="way" id="paper" aria-labelledby="h-did">
+  <div class="words" data-reveal>
+    <h2 id="h-did">논문이 한 일</h2>
+    <p><span lang="en">Bleeding Edge</span>는 네 명씩 편을 갈라 겨루는 게임입니다. 논문은 사람들이 한 게임 10만 판을 살펴 사람이 어떻게 하는지 보고, AI도 같은 잣대로 쟀습니다. 이 AI는 재는 방법을 보여 주려고 만든 시험용이고, 논문이 주로 내놓은 것은 그 방법입니다.</p>
+    <p>AI는 사람이 한 게임 영상 57,661개(약 7,907시간)에서 뽑은 자료로, 다음에 누를 단추와 스틱 움직임을 맞히도록 배웠습니다. 계산 시간과 메모리 때문에 자료를 한 바퀴도 다 돌리지는 못했습니다.</p>
+    <p>잣대는 셋입니다.</p>
+    <ul class="rules">
+      <li>싸우기와 피하기: 적이 가까울 때 공격하나, 멀어지나.</li>
+      <li>둘러보기와 바로 챙기기: 점수가 되는 물건이나 자리로 곧장 가나, 다른 쪽으로 가나.</li>
+      <li>혼자와 같이: 동료와 떨어져 있나, 가까이 모이나.</li>
+    </ul>
+    <p>논문을 쓴 사람들은 이 AI의 행동이 사람과 맞지 않는다고 결론지었습니다. 사람마다 다르던 모습이 AI에게는 그만큼 나타나지 않았기 때문입니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>사람과 AI의 결과</h3>
+      <table class="tools pair">
+        <caption class="vh">잣대 셋으로 잰 사람과 AI의 결과</caption>
+        <thead><tr><td></td><th scope="col">사람</th><th scope="col">AI</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">싸우기 · 피하기</th><td data-h="사람">모두 대체로 피했다. 그 안에서 더 싸우는 사람과 더 피하는 사람이 갈렸다</td><td data-h="AI">거의 모두 피하는 쪽으로 비슷했다</td></tr>
+          <tr><th scope="row">둘러보기 · 바로 챙기기</th><td data-h="사람">모두 대체로 바로 챙겼다. 그 안에서 더 둘러보는 사람이 있었다</td><td data-h="AI">둘러볼 확률과 바로 챙길 확률이 거의 같았다. 이 잣대로는 AI끼리 가를 수 없었다</td></tr>
+          <tr><th scope="row">혼자 · 같이</th><td data-h="사람">혼자 약 44%, 같이 약 56%</td><td data-h="AI">혼자 약 74%, 같이 약 26%</td></tr>
+        </tbody>
+      </table>
+      <p class="floor">모두 <span lang="en">Daemon</span>이라는 캐릭터로 한 결과입니다. AI는 116판, 사람은 앞의 두 잣대가 123명의 637판, 마지막 잣대가 2,059판입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="idea" aria-labelledby="h-idea">
+  <div class="words" data-reveal>
+    <h2 id="h-idea">규칙은 어디서 생길까</h2>
+    <p>이 AI에게는 아무도 '피해라' 같은 규칙을 주지 않았습니다. 그럼 AI의 규칙은 어디서 생겼을까요?</p>
+    <blockquote><p>사람들의 행동학적 분석에서 공통점이 규칙이라고 생각함</p><footer>이재엽, 2026년 12월</footer></blockquote>
+    <p>논문에 있는 말이 아니라 제 생각입니다. 이 생각을 논문 결과 넷에 대 본 것은 AI입니다. 둘은 맞고 둘은 어긋났습니다.</p>
+    <p>다만 맞은 첫 줄은 같은 AI를 되풀이해 돌려서, 어긋난 마지막 줄은 동료가 반응하지 않아서 나온 결과일 수도 있습니다. <a href="#doubt">실험 조건</a>에 적었습니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>AI가 논문 결과에 대 본 것</h3>
+      <table class="tools pair">
+        <caption class="vh">공통점이 규칙이라는 생각을 AI가 논문 결과 넷에 대 본 것</caption>
+        <thead><tr><td></td><th scope="col">논문 결과</th><th scope="col">공통점이 규칙이라면</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">맞음</th><td data-h="논문 결과">싸우기 · 피하기에서 AI끼리 거의 비슷했다</td><td data-h="공통점이 규칙이라면">같은 공통점을 배웠으니 서로 닮는다</td></tr>
+          <tr><th scope="row">맞음</th><td data-h="논문 결과">AI는 피하는 쪽이었다</td><td data-h="공통점이 규칙이라면">사람도 모두 대체로 피했으니 AI도 피한다</td></tr>
+          <tr><th scope="row">어긋남</th><td data-h="논문 결과">AI가 둘러볼 확률과 바로 챙길 확률이 거의 같았다</td><td data-h="공통점이 규칙이라면">사람은 대체로 바로 챙겼으니 AI도 그래야 한다</td></tr>
+          <tr><th scope="row">어긋남</th><td data-h="논문 결과">AI는 약 74%를 혼자 했다</td><td data-h="공통점이 규칙이라면">사람은 같이가 약 56%로 더 많았으니 AI도 그래야 한다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="doubt" aria-labelledby="h-doubt">
+  <div class="words" data-reveal>
+    <h2 id="h-doubt">실험에서 따져 볼 곳</h2>
+    <p>AI는 왜 혼자 다녔을까요? 그때 동료들은 어떻게 움직이고 있었을까요? 제 답은 이랬습니다.</p>
+    <blockquote><p>동료라는 개념이 각자들의 역할이 있는데 그런것들이 한번에 작업하기엔 서버에 부담이 와서 각자의 플레이에 AI가 스스로 행동하도록 했다고 생각함</p><footer>이재엽, 2026년 12월</footer></blockquote>
+    <p>서버 부담은 제 추측이고, 논문에는 없습니다. 논문의 실험에서 동료는 스스로 행동하는 AI가 아니었습니다.</p>
+    <p>표의 조건 셋은 AI가 논문 본문과 부록에서 찾아 준 것입니다. 어떤 결론이 약해지는지도 AI가 짚은 것이고, 논문에 있는 말은 아닙니다.</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>AI가 찾아 준 실험 조건</h3>
+      <table class="tools pair">
+        <caption class="vh">AI가 찾아 준 실험 조건 셋과 그 때문에 약해지는 결론</caption>
+        <thead><tr><td></td><th scope="col">논문의 실험</th><th scope="col">약해지는 결론</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">동료</th><td data-h="논문의 실험">AI 말고는 모두, 녹화된 사람이 그 순간 하던 동작만 되풀이했다. AI에게 반응하지 않았다</td><td data-h="약해지는 결론">AI는 혼자 논다는 것. AI 탓인지, 반응 없는 동료 탓인지 가르기 어렵다</td></tr>
+          <tr><th scope="row">시간</th><td data-h="논문의 실험">녹화된 장면에서 이어서 한 판에 1분만 했다</td><td data-h="약해지는 결론">AI가 약 74%를 혼자 했다는 것. 더 길게 해도 같을지는 알 수 없다</td></tr>
+          <tr><th scope="row">AI의&nbsp;수</th><td data-h="논문의 실험">AI 116개는 같은 AI를 116판 돌린 것이다. 판마다 고르는 것이 달라질 수 있어 논문은 서로 다른 AI로 쳤다</td><td data-h="약해지는 결론">AI끼리 비슷하다는 것. 사람은 서로 다른 123명이었으니, AI 쪽이 더 비슷하게 나올 수 있다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="bot" aria-labelledby="h-bot">
+  <div class="words" data-reveal>
+    <h2 id="h-bot">배그에서 본 봇</h2>
+    <p>그다음 화면을 끄고 두 물음에 답했습니다. 첫째, 논문은 사람과 AI가 다르다는 것을 무엇으로 쟀나?</p>
+    <blockquote><p>뛰고 멈추고 뛰고 멈추는 움직임이 획일화 되어있는걸로 판단</p><footer>이재엽, 첫 답</footer></blockquote>
+    <p>뛰고 멈추는 장면은 논문이 아니라 배틀그라운드(배그)에서 본 것이었습니다.</p>
+    <blockquote><p>배그에서 본 봇이야</p><footer>이재엽</footer></blockquote>
+    <p>배그의 봇은 논문의 AI와 다른 것입니다. 새로 시작한 사람이 잘하는 사람에게 바로 밀려나지 않게 하려고 넣었다고 합니다(<a href="https://mein-mmo.de/pubg-entwickler-interview-season-7/" rel="noopener" hreflang="de">2020년 개발사 인터뷰, 독일어</a>).</p>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>AI가 원문에서 찾아 준 것</h3>
+      <table class="tools kv">
+        <caption class="vh">첫 답에서 원문과 맞은 곳과 다른 곳</caption>
+        <thead><tr><th scope="col">견준 것</th><th scope="col">원문</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">맞은&nbsp;곳</th><td>싸우기 · 피하기에서 AI끼리 거의 비슷했다</td></tr>
+          <tr><th scope="row">다른&nbsp;곳</th><td>움직이는 모양이 아니라, 할 수 있을 때 무엇을 골랐는지를 셌다. 무엇을 골랐는지는 적과 멀어졌나, 동료와 가까운가 같은 것으로 가렸다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="way" id="why" aria-labelledby="h-why">
+  <div class="words" data-reveal>
+    <h2 id="h-why">왜 사람 같지 않았을까</h2>
+    <p>둘째, 사람이 하는 것을 많이 보고 배운 AI가 왜 사람처럼 하지 않았나?</p>
+    <blockquote><p>AI가 사람처럼 작업할 방법을 몰랐다 그리고 학습할 데이터가 너무 많아서</p><footer>이재엽, 첫 답</footer></blockquote>
+  </div>
+  <div class="fig" data-reveal>
+    <div class="panel">
+      <h3>AI가 원문에서 찾아 준 것</h3>
+      <table class="tools kv">
+        <caption class="vh">둘째 답에서 원문과 맞은 곳과 다른 곳, 논문이 다음 일로 든 것</caption>
+        <thead><tr><th scope="col">견준 것</th><th scope="col">원문</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">맞은&nbsp;곳</th><td>AI가 배운 것은 다음 조작 맞히기였다. 논문도 그것만으로는 사람과 저절로 비슷해지지 않을 수 있다고 했다</td></tr>
+          <tr><th scope="row">다른&nbsp;곳</th><td>'데이터가 너무 많아서'는 논문이 든 까닭이 아니다. 자료를 한 바퀴 다 못 돌렸다고는 적었다</td></tr>
+          <tr><th scope="row">다음&nbsp;일</th><td>논문은 싸우는 쪽처럼 하는 방식에 따라 자료를 나눠, AI를 따로 더 가르치는 길을 들었다</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="sec" id="open" aria-labelledby="h-open">
+  <div class="wrap story">
+    <div class="l" data-reveal>
+      <h2 id="h-open">아직 모르는 것</h2>
+      <p>동료가 사람처럼 반응했다면, AI는 그래도 혼자 다녔을까요? 이 논문만으로는 알 수 없습니다.</p>
+      <div class="acts"><a class="btn" href="/study/#ai">AI를 공부해 온 길로</a></div>
+    </div>
+    <ol class="rows" role="list" aria-label="이 쪽을 쓴 방법과 출처" data-reveal>
+      <li><span class="n">방법</span><b>어떻게 공부했나</b><p>AI가 낸 물음에 제 생각을 먼저 말하면, AI가 원문에서 맞는 곳과 다른 곳을 찾아 주었습니다</p></li>
+      <li><span class="n">원문</span><b>읽은 논문</b><p><a href="https://arxiv.org/html/2402.03575" rel="noopener" hreflang="en" lang="en">Toward Human-AI Alignment in Large-Scale Multi-Player Games</a> (2024)</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="small">
+      <span><b>gamercross</b><span>이재엽 · 2026 · <span lang="en">MAKE, FIX, GO HIGH.</span></span></span>
+      <nav aria-label="맺음 이동">
+        <a href="/#work">만든 것</a><a href="/design/">디자인</a><a href="/how-i-work/">일하는 법</a><a href="/career-roadmap/">커리어 로드맵</a>
+      </nav>
+      <nav class="links" aria-label="바깥 계정">
+        <a href="https://github.com/gamercross" target="_blank" rel="me noopener">GitHub<span class="vh"> (새 창)</span></a><a href="https://www.linkedin.com/in/leejaeyeub/" target="_blank" rel="me noopener">LinkedIn<span class="vh"> (새 창)</span></a><a href="https://www.instagram.com/jaeyeob98/" target="_blank" rel="me noopener">Instagram @jaeyeob98<span class="vh"> (새 창)</span></a><a href="https://x.com/gamercross98" target="_blank" rel="me noopener">X @gamercross98<span class="vh"> (새 창)</span></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
