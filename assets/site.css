@@ -691,7 +691,7 @@ a.plate { display: block; cursor: zoom-in; }
 
 /* ── 첫 장 (2026-12-16 판 A-2 「한 층에 한 장」) ───────────────
    한 화면에 하나만: 첫 화면은 이름과 방향 · 단추 하나, 그 아래로 층마다 큰 그림 하나 · 제목 한 줄 · 말 두 줄 · 갈 곳 하나.
-   새 꼴은 모두 hm- 아래로 좁혀 쓴다(같이 쓰는 꼴을 건드리지 않는다). 진홍은 「다섯 층 보기」 단추 하나와 올렸을 때 밑줄 */
+   새 꼴은 모두 hm- 아래로 좁혀 쓴다(같이 쓰는 꼴을 건드리지 않는다). 진홍은 「archi-board 보기」 단추 하나와 올렸을 때 밑줄 */
 :root { --hm-col: 20px; --hm-gap: 176px; --hm-name: clamp(120px, 15vw, 248px); --hm-head: clamp(56px, 6vw, 96px); --hm-say: clamp(24px, 2.1vw, 32px); --hm-body: 18px; --hm-small: 15px; }
 .hm-hero .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hm-col); grid-template-rows: 1fr auto; row-gap: 48px; padding-top: 8px; min-height: calc(100dvh - 68px - 104px); }
 .hm-hero h1 { grid-column: 1 / span 7; align-self: end; font-size: var(--hm-name); font-weight: var(--weight-d); line-height: .92; letter-spacing: -0.05em; margin-left: -0.04em; text-wrap: nowrap; }
