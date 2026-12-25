@@ -58,6 +58,7 @@
 | 이름 | 이재엽 gamercross | Jae Yeup Lee gamercross |
 | 전공 | 우송대학교 IT융합학부 컴퓨터정보 · 보안전공 | Computer Information and Security, Woosong University |
 | 방향 한 줄 | AI 시대에 설계 · 문서 · 지식을 잇는 사람이 된다 | Become someone who connects design, documents, and knowledge in the age of AI |
+| 대표작 | 대표작은 archi-board · 진홍 단추 「archi-board 보기」 · 첫 화면을 새로 그려도 남긴다(2026-12-25 PR #45로 공개됨) | Featured work: archi-board · crimson button “See archi-board” |
 | 지금 한 줄 | 지금은 내 기록에 답하는 서비스를 다섯 층으로 짓고 있습니다. | Right now I am building a service that answers from my records, in five layers. |
 | 향하는 곳 | 내 기록에 답하는 서비스 · 아직 만드는 중 | A service that answers from my own records · Still in the making |
 
